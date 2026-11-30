@@ -1,0 +1,40 @@
+{
+  "dataset": "vic-state-forest-recreation-sites",
+  "version": "2026-12-01",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:44:58+00:00",
+  "sha256": "5c8aa868172321923a5551cb0591b6c2a892cf6c896a30222f2f2aeba2e395c8",
+  "bytes": 1366749,
+  "filename": "vic-state-forest-recreation-sites.geojson",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform:recweb_site&outputFormat=application/json&sortBy=serial_no",
+    "etag": "",
+    "http_last_modified": ""
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "Creative Commons Attribution 4.0 International",
+    "normalised": "CC-BY-4.0",
+    "title": "CC BY 4.0",
+    "url": "https://discover.data.vic.gov.au/dataset/recreation-sites",
+    "read_from": "https://discover.data.vic.gov.au/dataset/recreation-sites",
+    "read_at": "2026-11-30T19:44:58+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [
+    "The publisher's server states no change date, so this version is dated by the fetch."
+  ],
+  "rows_sha256": "21a756f7a1125563931bc790d74849278785800aec3358c694ad10041f0e60a7",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "serial_no"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
