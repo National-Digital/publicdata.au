@@ -1,0 +1,42 @@
+{
+  "dataset": "qld-tmr-contract-disclosure",
+  "version": "2026-11-30",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:45:45+00:00",
+  "sha256": "679e33871630a366a750ca747aa342d1588faf82f88a1566d4a953f28afad621",
+  "bytes": 500655,
+  "filename": "20261127-transport-and-main-roads_contract-disclosure-report-fy26-27.csv",
+  "encoding": "latin-1",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/21a0f174-2f9e-4b01-a73a-7569eefbb0c8/resource/e870926d-672e-4bad-b877-db75140c97ae/download/20261127-transport-and-main-roads_contract-disclosure-report-fy26-27.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "tmr-contract-disclosure",
+    "package_id": "21a0f174-2f9e-4b01-a73a-7569eefbb0c8",
+    "resource": "e870926d-672e-4bad-b877-db75140c97ae",
+    "resource_name": "Contract Disclosure report 2026-2027",
+    "resource_last_modified": "2026-11-30T01:48:22.433955",
+    "package_modified": "2026-11-30T01:48:22.516256",
+    "package_version": "September 2026",
+    "etag": "1ff9fc4c6885afc0a35e29813f9586e6",
+    "http_last_modified": "Mon, 30 Nov 2026 01:48:24 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=tmr-contract-disclosure",
+    "read_at": "2026-11-30T19:45:45+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "544a2795309acf64366c2225dd11abc79c1731592e4c217f455f07ed25bb3d7a",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
