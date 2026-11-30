@@ -1,0 +1,48 @@
+{
+  "dataset": "qld-lga-boundaries",
+  "version": "2026-12-01",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:49:18+00:00",
+  "sha256": "9d3b3c3d2787dfafc7cd4a6bf00c97bc78eb96ae9c982b69288a71d9a5da6917",
+  "bytes": 12751972,
+  "filename": "qld-lga-boundaries.geojson",
+  "encoding": "utf-8",
+  "source": {
+    "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdministrativeBoundaries/MapServer/1",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "local-government-area-boundaries-queensland",
+    "package_id": "91373c0b-7d98-4fea-8ef3-ad099c78d6ba",
+    "package_modified": "2026-11-30T15:19:59.220195",
+    "layer_name": "Local government",
+    "object_id_field": "objectid",
+    "last_edit_date": null,
+    "newest_record": null,
+    "features": 78,
+    "date_fields": []
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "CC-BY-4.0",
+    "normalised": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=local-government-area-boundaries-queensland",
+    "read_at": "2026-11-30T19:49:16+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [
+    "The layer states no edit date or dated records, so this version is dated by the portal record.",
+    "The publisher offers no file. These bytes are every feature of the layer as the service returned them in WGS84, ordered by its object id, so the same layer gives the same bytes."
+  ],
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "lga_code"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

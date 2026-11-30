@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-translink-taxi-subsidy",
+  "version": "2026-11-26",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:50:14+00:00",
+  "sha256": "e82331e92102fee420ab91fd9018b8d13093537de88015015caedaadd6936e79",
+  "bytes": 802,
+  "filename": "taxi-subsidy-scheme.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/b33b4ed9-0db4-4c1b-8f85-664ca0d42a54/resource/f1fe8df4-03ad-45af-bc28-ea09341b8dbf/download/taxi-subsidy-scheme.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "translink-monthly-performance-data",
+    "package_id": "b33b4ed9-0db4-4c1b-8f85-664ca0d42a54",
+    "resource": "f1fe8df4-03ad-45af-bc28-ea09341b8dbf",
+    "resource_name": "Taxi Subsidy Scheme",
+    "resource_last_modified": "2026-11-26T05:11:34.310952",
+    "package_modified": "2026-11-26T05:11:43.735466",
+    "package_version": "1",
+    "etag": "ff58ceeace07c599c96d833744172d5b",
+    "http_last_modified": "Thu, 26 Nov 2026 05:11:36 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-3.0",
+    "title": "Creative Commons Attribution 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=translink-monthly-performance-data",
+    "read_at": "2026-11-30T19:50:14+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "3344c8166eed4fa5f9b2cc1964725a45bb58d3ac46fd161d68909b0fa27c4daf",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

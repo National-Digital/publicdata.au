@@ -1,0 +1,45 @@
+{
+  "dataset": "qld-translink-patronage-seq",
+  "version": "2026-11-26",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:50:13+00:00",
+  "sha256": "01a4c740c27a2b5382ca75c3edf0c5ca88b0d45a246e89eb9da65706a76fef7d",
+  "bytes": 3211,
+  "filename": "patronage-southeast-queensland.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/b33b4ed9-0db4-4c1b-8f85-664ca0d42a54/resource/c49df919-5c0d-4bd2-9e43-776509b95ef6/download/patronage-southeast-queensland.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "translink-monthly-performance-data",
+    "package_id": "b33b4ed9-0db4-4c1b-8f85-664ca0d42a54",
+    "resource": "c49df919-5c0d-4bd2-9e43-776509b95ef6",
+    "resource_name": "Patronage - South East Queensland",
+    "resource_last_modified": "2026-11-26T05:04:28.391760",
+    "package_modified": "2026-11-26T05:11:43.735466",
+    "package_version": "1",
+    "etag": "43380a5a0687f9771e09a9b7922b686a",
+    "http_last_modified": "Thu, 26 Nov 2026 05:04:30 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-3.0",
+    "title": "Creative Commons Attribution 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=translink-monthly-performance-data",
+    "read_at": "2026-11-30T19:50:13+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "194392d066e61a622f8878a9e9b355668075f6593a380b94fa962afcab806222",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month",
+      "mode"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
