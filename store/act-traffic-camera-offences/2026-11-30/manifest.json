@@ -1,0 +1,40 @@
+{
+  "dataset": "act-traffic-camera-offences",
+  "version": "2026-11-30",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:52:48+00:00",
+  "sha256": "9f9ea726bef4769ab13d0ff6c72b3cc6918838bb6f4bb96ae2e948bf88d73147",
+  "bytes": 19977185,
+  "filename": "vr9h-djj8.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.act.gov.au/api/views/vr9h-djj8/rows.csv?accessType=DOWNLOAD",
+    "portal": "https://www.data.act.gov.au",
+    "package": "vr9h-djj8",
+    "resource_name": "Traffic and Camera Offences and Fines",
+    "rows_updated_at": 1795961382,
+    "etag": "aW5kaWEuOTI4OTRfNF8zNzBmakpmVGFWY3ZsUExlZDVtQ1BpcTFkRjhOYlU---gziqgcxSy03QpsuPFhuBPAHmyOSp1Ng--gzip--gzip",
+    "http_last_modified": "Sun, 29 Nov 2026 14:07:48 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "CC_40_BY",
+    "normalised": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+    "read_from": "https://www.data.act.gov.au/api/views/vr9h-djj8.json",
+    "read_at": "2026-11-30T19:52:36+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "5c939872926847bf253a0a778e1aa7789c676ac0eb427a8aa00a3490f6324202",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
