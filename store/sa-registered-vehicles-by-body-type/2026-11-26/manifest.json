@@ -1,0 +1,42 @@
+{
+  "dataset": "sa-registered-vehicles-by-body-type",
+  "version": "2026-11-26",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:51:56+00:00",
+  "sha256": "8dcd08981c7f4008c47267bdb2b3203964ef03ffab6647a9ffbe8118399a4626",
+  "bytes": 3868,
+  "filename": "registered-vehicles-by-body-type-q3-2026.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://data.sa.gov.au/data/dataset/c906fffd-6dc7-42d7-8618-e8b66d3c6fe0/resource/9db462f9-15b3-4fa5-a4a9-df9711295337/download/registered-vehicles-by-body-type-q3-2026.csv",
+    "portal": "https://data.sa.gov.au/data",
+    "package": "registered-vehicles-by-body-type",
+    "package_id": "c906fffd-6dc7-42d7-8618-e8b66d3c6fe0",
+    "resource": "9db462f9-15b3-4fa5-a4a9-df9711295337",
+    "resource_name": "Registered Vehicles by Body Type (Q2 2026)",
+    "resource_last_modified": "2026-11-26T03:02:25.818839",
+    "package_modified": "2026-11-26T03:02:30.586849",
+    "package_version": null,
+    "etag": "1795662147.137-3868-1254299921",
+    "http_last_modified": "Thu, 26 Nov 2026 03:02:27 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution",
+    "url": "http://creativecommons.org/licenses/by/4.0",
+    "read_from": "https://data.sa.gov.au/data/api/3/action/package_show?id=registered-vehicles-by-body-type",
+    "read_at": "2026-11-30T19:51:55+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "c181920fc7e8a21efafb55451a6bbfb0eafe8d46aadb20136724d76f34f0a6ef",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
