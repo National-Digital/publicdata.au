@@ -1,0 +1,47 @@
+{
+  "dataset": "au-settler-arrivals-by-country",
+  "version": "2026-11-27",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:32:24+00:00",
+  "sha256": "23efa397116200930a507e0a5508a20277e6da7b907acfb96d8d09a84d8b15ee",
+  "bytes": 392279,
+  "filename": "2025-26-historical-migration-statistics.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://data.gov.au/data/dataset/2fe5e2a9-8a3d-4dcf-baec-c5147d953150/resource/b59a15df-86ea-4c4c-95be-4dd9fc9f8ac4/download/2025-26-historical-migration-statistics.xlsx",
+    "portal": "https://data.gov.au/data",
+    "package": "historical-migration-statistics",
+    "package_id": "2fe5e2a9-8a3d-4dcf-baec-c5147d953150",
+    "resource": "b59a15df-86ea-4c4c-95be-4dd9fc9f8ac4",
+    "resource_name": "Historical Migration Statistics 2025-26",
+    "resource_last_modified": "2026-11-26T22:28:20.450052",
+    "package_modified": "2026-11-26T22:28:20.607858",
+    "package_version": null,
+    "etag": "1795732100.694-392279-3790934234",
+    "http_last_modified": "Thu, 26 Nov 2026 22:28:20 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 3.0 Australia",
+    "url": "http://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://data.gov.au/data/api/3/action/package_show?id=historical-migration-statistics",
+    "read_at": "2026-11-30T19:32:24+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "e0db3015fce6cfa39bd50dd1c3c084451fc52501ab27d3f11f078964b2bd4140",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "table",
+      "year",
+      "region",
+      "country"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

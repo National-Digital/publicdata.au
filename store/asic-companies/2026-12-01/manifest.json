@@ -1,0 +1,44 @@
+{
+  "dataset": "asic-companies",
+  "version": "2026-12-01",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:31:08+00:00",
+  "sha256": "ab4a7876f125e26e42aac98de37921717b5f598bd3aede573df9821624451166",
+  "bytes": 79488966,
+  "filename": "company_202612.zip",
+  "encoding": "zip",
+  "source": {
+    "url": "https://data.gov.au/data/dataset/7b8656f9-606d-4337-af29-66b89b2eeefb/resource/d6d03876-71a4-4e82-8c77-2e4df5da4236/download/company_202612.zip",
+    "portal": "https://data.gov.au/data",
+    "package": "asic-companies",
+    "package_id": "7b8656f9-606d-4337-af29-66b89b2eeefb",
+    "resource": "d6d03876-71a4-4e82-8c77-2e4df5da4236",
+    "resource_name": "Company Dataset - Current",
+    "resource_last_modified": "2026-11-30T17:59:57.046427",
+    "package_modified": "2026-11-30T18:32:35.120669",
+    "package_version": null,
+    "etag": "1796061597.571-79488966-3414298498",
+    "http_last_modified": "Mon, 30 Nov 2026 17:59:57 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 3.0 Australia",
+    "url": "http://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://data.gov.au/data/api/3/action/package_show?id=asic-companies",
+    "read_at": "2026-11-30T19:31:06+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "a23e9c46022f3130b4f2bc06f1fdb627e77423b90c2d5baab7c9956fff8ff5ec",
+  "parquet": {
+    "profile": "1",
+    "sort": [
+      "acn"
+    ],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
