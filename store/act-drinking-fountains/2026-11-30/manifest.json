@@ -1,0 +1,38 @@
+{
+  "dataset": "act-drinking-fountains",
+  "version": "2026-11-30",
+  "as_at": "",
+  "fetched_at": "2026-11-30T20:00:50+00:00",
+  "sha256": "67da3feeaaef66805e13ea93da99a5247e510694022da7def7e81d72ca8b762e",
+  "bytes": 183442,
+  "filename": "act-drinking-fountains.geojson",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Drinking_Fountain_Assets/FeatureServer/1/query?where=1%3D1&outFields=*&orderByFields=OBJECTID&outSR=4326&f=geojson",
+    "etag": "sd72601_1431201032",
+    "http_last_modified": "Sun, 29 Nov 2026 22:30:26 GMT"
+  },
+  "licence": {
+    "id": "ACTMAPI-TERMS-OF-USE",
+    "stated": "Creative Commons By Attribution 4.0 (Australian Capital Territory) Please read Data Terms and Conditions statement before data use (https://www.actmapi.act.gov.au/terms-and-conditions).",
+    "normalised": "ACTMAPI-TERMS-OF-USE",
+    "title": "CC BY 4.0 with the ACTmapi terms of use",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/3402be5e428445b6b80454bca2ff21e4?f=json",
+    "read_from": "https://www.arcgis.com/sharing/rest/content/items/3402be5e428445b6b80454bca2ff21e4?f=json",
+    "read_at": "2026-11-30T20:00:49+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "65660da1a500f4e65767ce3ba2b6f5c30381ceb6f2872a2430a4d73b14d72368",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "asset_id"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
