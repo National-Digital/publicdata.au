@@ -1,0 +1,42 @@
+{
+  "dataset": "wa-traffic-digest",
+  "version": "2026-11-26",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:59:02+00:00",
+  "sha256": "8454dc9dec85f7ffeb5d11fe8371e8ac896b95d555fd4b22960b80b9ab4d07a6",
+  "bytes": 363332,
+  "filename": "6114ced8bff94d23be2739d6ea9f30f4_27.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://portal-mainroads.opendata.arcgis.com/api/download/v1/items/6114ced8bff94d23be2739d6ea9f30f4/csv?layers=27",
+    "portal": "https://portal-mainroads.opendata.arcgis.com",
+    "package": "6114ced8bff94d23be2739d6ea9f30f4",
+    "resource": "27",
+    "resource_name": "Traffic Digest",
+    "service": "https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/27",
+    "etag": "01d947b75278455a61dc60161bba5f35",
+    "http_last_modified": "Mon, 30 Nov 2026 02:07:07 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "CC-BY-4.0",
+    "normalised": "CC-BY-4.0",
+    "title": "This work is licensed under a Creative Commons Attribution 4.0 International License .",
+    "url": "",
+    "read_from": "https://portal-mainroads.opendata.arcgis.com/api/search/v1/collections/dataset/items/6114ced8bff94d23be2739d6ea9f30f4",
+    "read_at": "2026-11-30T19:58:57+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "site_no"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
