@@ -1,0 +1,51 @@
+{
+  "dataset": "wa-road-stopping-places",
+  "version": "2026-11-29",
+  "as_at": "",
+  "fetched_at": "2026-11-30T20:00:44+00:00",
+  "sha256": "f137d6d1cda2b91111a4ecdfaa55a485708b8a19ff0ca61099d5e5f4bf4505ae",
+  "bytes": 1546501,
+  "filename": "wa-road-stopping-places.geojson",
+  "encoding": "utf-8",
+  "source": {
+    "url": "https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/19",
+    "portal": "https://catalogue.data.wa.gov.au",
+    "package": "mrwa-road-stopping-places",
+    "package_id": "662c5bbc-90b1-482a-a801-1c92e6d83eda",
+    "package_modified": "2026-11-29T03:09:16.787862",
+    "layer_name": "Road Stopping Place",
+    "object_id_field": "OBJECTID",
+    "last_edit_date": null,
+    "newest_record": null,
+    "features": 1678,
+    "date_fields": []
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "cc-by",
+    "normalised": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://catalogue.data.wa.gov.au/api/3/action/package_show?id=mrwa-road-stopping-places",
+    "read_at": "2026-11-30T20:00:44+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [
+    "The layer states no edit date or dated records, so this version is dated by the portal record.",
+    "The publisher offers no file. These bytes are every feature of the layer as the service returned them in WGS84, ordered by its object id, so the same layer gives the same bytes."
+  ],
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "road",
+      "start_slk",
+      "cwy",
+      "xsp"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
