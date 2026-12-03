@@ -54,7 +54,7 @@ jobs:
       - if: steps.check.outputs.exists == 'true'
         run: python -m publicdata spine install
       - if: steps.check.outputs.exists == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       # The explorer's browser libraries, copied into the build from the lockfile.
@@ -154,7 +154,7 @@ jobs:
       - if: steps.check.outputs.exists == 'true'
         run: python -m publicdata spine install
       - if: steps.check.outputs.exists == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       # The explorer's browser libraries, copied into the build from the lockfile.
@@ -242,7 +242,7 @@ jobs:
       - run: pip install -e './pipeline[dev,deploy]'
       # The place spine's joins and tiles run in DuckDB's spatial extension, fetched before the build.
       - run: python -m publicdata spine install
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       - run: npm ci --ignore-scripts --no-audit --no-fund
@@ -271,7 +271,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       - run: npm ci --ignore-scripts --no-audit --no-fund
