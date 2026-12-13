@@ -22,7 +22,7 @@
     "lighthouse": "13.6.0",
     "prettier": "3.9.10",
     "puppeteer-core": "25.16.0",
-    "wrangler": "4.158.0"
+    "wrangler": "4.172.1"
   },
   "overrides": {
     "sharp": "0.35.5"
