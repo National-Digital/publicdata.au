@@ -1,0 +1,40 @@
+{
+  "dataset": "au-myhospitals-reporting-units",
+  "version": "2026-12-01",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:59:45+00:00",
+  "sha256": "a0551d8ee96e43c79a1f69943fb11dcabfd833cffac00ef27dd1a2c8743e87c5",
+  "bytes": 2313046,
+  "filename": "au-myhospitals-reporting-units.json",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://myhospitalsapi.aihw.gov.au/api/v1/reporting-units",
+    "etag": "",
+    "http_last_modified": ""
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "has been released under a Creative Commons BY 4.0 (CC-BY 4.0) licence",
+    "normalised": "CC-BY-4.0",
+    "title": "CC BY 4.0",
+    "url": "https://www.aihw.gov.au/copyright",
+    "read_from": "https://www.aihw.gov.au/copyright",
+    "read_at": "2026-11-30T19:59:45+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [
+    "The publisher's server states no change date, so this version is dated by the fetch."
+  ],
+  "rows_sha256": "65527874d6ed00568e43bbad2882120a2a693f61146c14cff73910b460b52c7d",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "code"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
