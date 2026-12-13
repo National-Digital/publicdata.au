@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-social-housing-register",
+  "version": "2026-11-24",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:50:05+00:00",
+  "sha256": "0a696b05c71cac6ebfc571acd897a2f653c6c838eab61c588bdb35c546b351d9",
+  "bytes": 7677812,
+  "filename": "social-housing-register-at-30-september-2026.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/963c1f5e-3819-4b02-af0c-8695739ca4cf/resource/a8adf2cd-922f-48f0-95c3-f9c37bb8030d/download/social-housing-register-at-30-september-2026.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "social-housing-register",
+    "package_id": "963c1f5e-3819-4b02-af0c-8695739ca4cf",
+    "resource": "a8adf2cd-922f-48f0-95c3-f9c37bb8030d",
+    "resource_name": "Social housing register at 30 Sep 2026 - Data File",
+    "resource_last_modified": "2026-11-24T03:50:43.711141",
+    "package_modified": "2026-11-25T02:16:32.649769",
+    "package_version": "1.0",
+    "etag": "235fd2f4a9a21e1f9b581618125e7355",
+    "http_last_modified": "Tue, 24 Nov 2026 03:45:45 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=social-housing-register",
+    "read_at": "2026-11-30T19:50:04+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "6782b422ceee4a00d35e9a3aede9fdabdfab687572740f6e94a7121eb8ed8f65",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "row_id"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
