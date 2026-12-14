@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-prison-locations",
+  "version": "2026-12-08",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:10:55+00:00",
+  "sha256": "24dd52a6b77b260c5ed678cdcb2d3a456b8250ccd6d9e6fd7689b5f61e75fdfc",
+  "bytes": 80153,
+  "filename": "prison-locations.csv",
+  "encoding": "cp1252",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/98e4496b-b013-4093-82f5-5b8c9dad32cd/resource/27bdf47c-6bc8-4b1c-848b-4bcb88de6cb2/download/prison-locations.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "prison-locations",
+    "package_id": "98e4496b-b013-4093-82f5-5b8c9dad32cd",
+    "resource": "27bdf47c-6bc8-4b1c-848b-4bcb88de6cb2",
+    "resource_name": "Queensland prison locations",
+    "resource_last_modified": "2026-12-08T01:23:18.352594",
+    "package_modified": "2026-12-08T01:23:22.397530",
+    "package_version": "1.0",
+    "etag": "W/92acad6122832c4cba9f931ea4a0bb12",
+    "http_last_modified": "Tue, 08 Dec 2026 01:23:20 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=prison-locations",
+    "read_at": "2026-12-14T21:10:54+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "4324d0927e1e79f6b4fcf3c2386d408fac12a66ff55aa29b3be38d0c17fa8297",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "name"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
