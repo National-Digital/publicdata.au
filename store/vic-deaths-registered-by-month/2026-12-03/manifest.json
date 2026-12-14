@@ -1,0 +1,44 @@
+{
+  "dataset": "vic-deaths-registered-by-month",
+  "version": "2026-12-03",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:16:46+00:00",
+  "sha256": "70db66436604022b7d468ee469434dbced6c30f427dfee74c7d0b5f6395b7d46",
+  "bytes": 18919,
+  "filename": "Death-Registrations-by-Month-%283%29.XLSX",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://www.bdm.vic.gov.au/sites/default/files/2026-12/Death-Registrations-by-Month-%283%29.XLSX",
+    "portal": "https://discover.data.vic.gov.au",
+    "package": "deaths-registered-per-month",
+    "package_id": "5b2132c7-11c5-4e69-b7db-48ea884c88d4",
+    "resource": "ce04339c-3ee0-4eed-9f86-ac9df84973d2",
+    "resource_name": "Deaths registered per month",
+    "resource_last_modified": "2025-11-24T04:21:08.908978",
+    "package_modified": "2026-12-06T22:10:51.267858",
+    "package_version": null,
+    "etag": "6b10b3f4-49e7",
+    "http_last_modified": "Thu, 03 Dec 2026 00:12:36 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://discover.data.vic.gov.au/api/3/action/package_show?id=deaths-registered-per-month",
+    "read_at": "2026-12-14T21:16:46+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "3094a763018432cf34ecb825c0d73b56285ab22ecf803c64a3cef8d04eb4a96a",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
