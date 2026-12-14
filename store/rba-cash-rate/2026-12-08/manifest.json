@@ -1,0 +1,38 @@
+{
+  "dataset": "rba-cash-rate",
+  "version": "2026-12-08",
+  "as_at": "",
+  "fetched_at": "2026-12-14T20:50:24+00:00",
+  "sha256": "2693d0ec1166cf238f997c2598f975d2a2ad0ed4e7a392568a450cc81d8b2c84",
+  "bytes": 5324,
+  "filename": "a2-data.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.rba.gov.au/statistics/tables/csv/a2-data.csv",
+    "etag": "",
+    "http_last_modified": "Tue, 08 Dec 2026 04:43:51 GMT"
+  },
+  "licence": {
+    "id": "RBA-COPYRIGHT-NOTICE",
+    "stated": "may be used, reproduced, published, communicated to the public or otherwise referenced for personal or commercial use",
+    "normalised": "RBA-COPYRIGHT-NOTICE",
+    "title": "RBA copyright notice",
+    "url": "https://www.rba.gov.au/copyright/",
+    "read_from": "https://www.rba.gov.au/copyright/",
+    "read_at": "2026-12-14T20:50:24+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "8722a50058c287b661e9f4f89894291c791f8c7866abd1b57df75bf5f7bcf171",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "date"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

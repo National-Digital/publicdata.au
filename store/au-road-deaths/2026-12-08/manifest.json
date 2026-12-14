@@ -1,0 +1,42 @@
+{
+  "dataset": "au-road-deaths",
+  "version": "2026-12-08",
+  "as_at": "",
+  "fetched_at": "2026-12-14T20:43:57+00:00",
+  "sha256": "a341f2f44f75376a7097a86b120b8f5d8455f692c0cde5e382cf84367eaf596f",
+  "bytes": 6028548,
+  "filename": "bitre_fatalities_oct2026.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://aueprod01ckanstg.blob.core.windows.net/public-catalogue/fd0aa5d5-481d-4f52-91b7-41fa596b2e69/bitre_fatalities_oct2026.xlsx",
+    "portal": "https://catalogue.data.infrastructure.gov.au",
+    "package": "australian-road-deaths-database",
+    "package_id": "279ee848-55c0-4d7a-a926-02fb8fb93b0b",
+    "resource": "80091814-9a39-444c-a329-b27561d8fcc6",
+    "resource_name": "Fatalities 2026-10",
+    "resource_last_modified": null,
+    "package_modified": "2026-12-07T22:41:16.446989",
+    "package_version": null,
+    "etag": "0x8DF54B333088AD9",
+    "http_last_modified": "Mon, 07 Dec 2026 22:41:14 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution",
+    "url": "http://www.opendefinition.org/licenses/cc-by",
+    "read_from": "https://catalogue.data.infrastructure.gov.au/api/3/action/package_show?id=australian-road-deaths-database",
+    "read_at": "2026-12-14T20:43:56+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "78036db6e4485dca5cece0f24c0ed8b97023152f07d63d83795152a0a5d0f544",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

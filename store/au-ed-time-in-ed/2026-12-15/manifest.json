@@ -1,0 +1,43 @@
+{
+  "dataset": "au-ed-time-in-ed",
+  "version": "2026-12-15",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:43:01+00:00",
+  "sha256": "4cf59b7cde9fcd0dba1d8f756d9c8f3b500287a6138588bb63c91d99f412c711",
+  "bytes": 5540728,
+  "filename": "au-ed-time-in-ed.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://myhospitalsapi.aihw.gov.au/api/v1/measure-downloads/myh-ed",
+    "etag": "",
+    "http_last_modified": ""
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "has been released under a Creative Commons BY 4.0 (CC-BY 4.0) licence",
+    "normalised": "CC-BY-4.0",
+    "title": "CC BY 4.0",
+    "url": "https://www.aihw.gov.au/copyright",
+    "read_from": "https://www.aihw.gov.au/copyright",
+    "read_at": "2026-12-14T21:43:00+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [
+    "The publisher's server states no change date, so this version is dated by the fetch."
+  ],
+  "rows_sha256": "1f8e041d29175ab4cdccea331ee762f9f20f8473fb102e33666899dbf6add800",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "reporting_unit",
+      "reporting_unit_type",
+      "year",
+      "patient_cohort"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
