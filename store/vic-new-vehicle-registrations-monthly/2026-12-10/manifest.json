@@ -1,0 +1,42 @@
+{
+  "dataset": "vic-new-vehicle-registrations-monthly",
+  "version": "2026-12-10",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:16:58+00:00",
+  "sha256": "298608d4d8d374c0e3a0e74b085490955dbf86557f2c4fa2a258656e672f6f04",
+  "bytes": 98657,
+  "filename": "monthly_new_vehicle_registration_november_2026.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://opendata.transport.vic.gov.au/dataset/6a84d623-0e7f-4996-aa5c-090825e3ba7e/resource/799d4e7a-3500-40fe-9767-0f5ff2aa956f/download/monthly_new_vehicle_registration_november_2026.csv",
+    "portal": "https://discover.data.vic.gov.au",
+    "package": "monthly-new-vehicle-registration",
+    "package_id": "eae77e2c-c9ba-40fb-a063-352b253e5272",
+    "resource": "799d4e7a-3500-40fe-9767-0f5ff2aa956f",
+    "resource_name": "Monthly New Vehicle Registration November 2026",
+    "resource_last_modified": "2026-12-10T01:05:41.576151",
+    "package_modified": "2026-12-10T06:45:31.019705",
+    "package_version": null,
+    "etag": "1796864741.9513876-98657-1945899677",
+    "http_last_modified": "Thu, 10 Dec 2026 01:05:41 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://discover.data.vic.gov.au/api/3/action/package_show?id=monthly-new-vehicle-registration",
+    "read_at": "2026-12-14T21:16:58+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "9e8a0921e1a1d467a36009e96c7cd87c43b45ba7296dffee32616d42f6ba7b5c",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

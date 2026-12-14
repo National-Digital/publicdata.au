@@ -1,0 +1,42 @@
+{
+  "dataset": "vic-beach-report-enterococci",
+  "version": "2026-12-14",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:16:16+00:00",
+  "sha256": "27990c0d6c5deb29adcabab7bf76069ca43790a2761553cf838294f39430f209",
+  "bytes": 399563,
+  "filename": "Beach_Report_enterococci_data.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://apps.epa.vic.gov.au/datavic/Data_Vic/BeachReport/Beach_Report_enterococci_data.xlsx",
+    "portal": "https://discover.data.vic.gov.au",
+    "package": "beach-report-enterococci-data",
+    "package_id": "7dd33bd7-b820-4332-a273-7566fe7aa178",
+    "resource": "b4bc2d2b-6c20-4331-9069-baba2a1c4cdc",
+    "resource_name": "Beach Report enterococci data",
+    "resource_last_modified": "2026-06-29T04:32:04.058809",
+    "package_modified": "2026-07-06T23:38:27.239912",
+    "package_version": null,
+    "etag": "0x8DF596CD71D7228",
+    "http_last_modified": "Sun, 13 Dec 2026 23:00:11 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://discover.data.vic.gov.au/api/3/action/package_show?id=beach-report-enterococci-data",
+    "read_at": "2026-12-14T21:16:15+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "7295d68ac08bbe803a3d52a1d7f3d0a9ef9e02dc3b09fb422c6a6a235070e0b8",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

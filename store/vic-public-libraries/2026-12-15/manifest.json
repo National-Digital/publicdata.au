@@ -1,0 +1,40 @@
+{
+  "dataset": "vic-public-libraries",
+  "version": "2026-12-15",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:07:27+00:00",
+  "sha256": "1a67eb7fa9c585efa7cb5bb818d838c9be991af924688f3a3adf6d0efd93c911",
+  "bytes": 270014,
+  "filename": "vic-public-libraries.geojson",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform:foi_point&outputFormat=application/json&CQL_FILTER=feature_type%3D%27cultural%20centre%27%20AND%20feature_subtype%3D%27library%27&sortBy=pfi",
+    "etag": "",
+    "http_last_modified": ""
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "Creative Commons Attribution 4.0 International",
+    "normalised": "CC-BY-4.0",
+    "title": "CC BY 4.0",
+    "url": "https://discover.data.vic.gov.au/dataset/vicmap-features-features-of-interest-foi-point",
+    "read_from": "https://discover.data.vic.gov.au/dataset/vicmap-features-features-of-interest-foi-point",
+    "read_at": "2026-12-14T21:07:27+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [
+    "The publisher's server states no change date, so this version is dated by the fetch."
+  ],
+  "rows_sha256": "aa0e9df2f4196f61773c558bca38cd118ac3e515acc8041bff0c44952ab7e3da",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "pfi"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

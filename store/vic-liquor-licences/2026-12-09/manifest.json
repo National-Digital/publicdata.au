@@ -1,0 +1,44 @@
+{
+  "dataset": "vic-liquor-licences",
+  "version": "2026-12-09",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:16:50+00:00",
+  "sha256": "782d713f7b7ca15a8d1ed78d0aea95ee6bcaf858c582f49e2e9205c8c6997c71",
+  "bytes": 5012282,
+  "filename": "Current_Victorian_Licences_By_Location_30_November_2026.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://www.vic.gov.au/sites/default/files/2026-12/Current_Victorian_Licences_By_Location_30_November_2026.xlsx",
+    "portal": "https://discover.data.vic.gov.au",
+    "package": "victorian-liquor-licences-by-location",
+    "package_id": "6f1cc305-a8b2-4748-bd40-c00754ad6504",
+    "resource": "85117013-108b-42aa-8c68-d2375019d5b6",
+    "resource_name": "November 2026",
+    "resource_last_modified": null,
+    "package_modified": "2026-12-09T04:29:45.308282",
+    "package_version": null,
+    "etag": "6b0f5aa6-4c7b3a",
+    "http_last_modified": "Tue, 01 Dec 2026 23:39:18 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://discover.data.vic.gov.au/api/3/action/package_show?id=victorian-liquor-licences-by-location",
+    "read_at": "2026-12-14T21:16:50+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "765ee6bd7a3f1a5d5ca723b77e0554cdf10f97c693c17e9ccc13cd8a673d8ffd",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "licence_number"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

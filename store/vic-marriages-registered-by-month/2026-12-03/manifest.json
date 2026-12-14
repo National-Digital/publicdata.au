@@ -1,0 +1,44 @@
+{
+  "dataset": "vic-marriages-registered-by-month",
+  "version": "2026-12-03",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:16:47+00:00",
+  "sha256": "31c79bb83e79ffebea27469b69945a96a9db03ae99669463a162b3fd98bf0ebb",
+  "bytes": 20239,
+  "filename": "Marriage-Registrations-by-Month-%283%29.XLSX",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://www.bdm.vic.gov.au/sites/default/files/2026-12/Marriage-Registrations-by-Month-%283%29.XLSX",
+    "portal": "https://discover.data.vic.gov.au",
+    "package": "marriages-registered-per-month",
+    "package_id": "f4a06d50-d9e2-48ec-8d7a-18eb1b29a675",
+    "resource": "94c65704-40b5-4872-809f-27a40488ce6a",
+    "resource_name": "Marriages registered per month",
+    "resource_last_modified": "2025-11-24T04:16:13.538815",
+    "package_modified": "2026-12-06T22:10:43.281617",
+    "package_version": null,
+    "etag": "6b10b40a-4f0f",
+    "http_last_modified": "Thu, 03 Dec 2026 00:12:58 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://discover.data.vic.gov.au/api/3/action/package_show?id=marriages-registered-per-month",
+    "read_at": "2026-12-14T21:16:47+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "803af0e92543b547db578d60407744610331358eb760dc592a5f61be8166b797",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
