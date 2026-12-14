@@ -1,0 +1,42 @@
+{
+  "dataset": "act-licences-transferred-interstate",
+  "version": "2026-12-12",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:21:55+00:00",
+  "sha256": "c0f7f36cd9abfb0179cf3de8873381fe327844c5d6e71cda3c1aaa58785a1d74",
+  "bytes": 1309,
+  "filename": "97z4-7axj.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.act.gov.au/api/views/97z4-7axj/rows.csv?accessType=DOWNLOAD",
+    "portal": "https://www.data.act.gov.au",
+    "package": "97z4-7axj",
+    "resource_name": "ACT Driver Licences Transferred Interstate",
+    "rows_updated_at": 1797051923,
+    "etag": "anVsaWV0dC43MzMxNl8xXzIzMWNpb0NPZEdNa2RHU3cwWjBzUk05ZTEyTWgtcw---gzijggTqox9hdyl1aQNhFwW7Jnooxe--gzip--gzip",
+    "http_last_modified": "Sat, 12 Dec 2026 05:05:23 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "CC_40_BY",
+    "normalised": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+    "read_from": "https://www.data.act.gov.au/api/views/97z4-7axj.json",
+    "read_at": "2026-12-14T21:21:54+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "a6c3f2f1e17803ce5fa2c0ba76de806028d56ca3c06662a2f18c46baaefc58f4",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

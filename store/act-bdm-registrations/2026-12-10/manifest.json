@@ -1,0 +1,40 @@
+{
+  "dataset": "act-bdm-registrations",
+  "version": "2026-12-10",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:19:37+00:00",
+  "sha256": "909e6bf3f0885e50caa7f62f908674bd95c4fab2f4a8bb0f65af7754cb4d3004",
+  "bytes": 18716,
+  "filename": "2n27-ed2y.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.act.gov.au/api/views/2n27-ed2y/rows.csv?accessType=DOWNLOAD",
+    "portal": "https://www.data.act.gov.au",
+    "package": "2n27-ed2y",
+    "resource_name": "Registration data from the ACT Registry of Births, Deaths and Marriages",
+    "rows_updated_at": 1796847335,
+    "etag": "aW5kaWEuMTAyODUyXzJfMTg0Z1NyQzRWSnFUU3k3ZFJXT0QyVzVjOTlqY3Zn---gzipB6xXZpD80rywdCVU976w7taAT64--gzip--gzip",
+    "http_last_modified": "Wed, 09 Dec 2026 20:15:35 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "CC_40_BY",
+    "normalised": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+    "read_from": "https://www.data.act.gov.au/api/views/2n27-ed2y.json",
+    "read_at": "2026-12-14T21:19:36+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "601036ba7569726238fd306e158ec9fdbcc37a96a2568fd99e844dacb1719848",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
