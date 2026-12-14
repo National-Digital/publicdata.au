@@ -1,0 +1,45 @@
+{
+  "dataset": "nsw-bdm-registrations-monthly",
+  "version": "2026-12-04",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:15:32+00:00",
+  "sha256": "d211a15dd605bc55227c01315000c53bf4cc2f68d720867cc07280e8d6bf164a",
+  "bytes": 5350,
+  "filename": "bdmpermonthfrom2015.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://data.nsw.gov.au/data/dataset/942a99e0-d72d-4726-bf86-aa7b58323a36/resource/96d3ce10-63c5-407e-a185-dcafa28ed895/download/bdmpermonthfrom2015.csv",
+    "portal": "https://data.nsw.gov.au/data",
+    "package": "bdm-data",
+    "package_id": "942a99e0-d72d-4726-bf86-aa7b58323a36",
+    "resource": "96d3ce10-63c5-407e-a185-dcafa28ed895",
+    "resource_name": "REGISTERED Monthly Births, Deaths, and Marriages",
+    "resource_last_modified": "2026-12-03T22:51:41.230336",
+    "package_modified": "2026-12-03T22:52:48.824360",
+    "package_version": null,
+    "etag": "1796338301.6021795-5350-1229855131",
+    "http_last_modified": "Thu, 03 Dec 2026 22:51:41 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution",
+    "url": "http://www.opendefinition.org/licenses/cc-by",
+    "read_from": "https://data.nsw.gov.au/data/api/3/action/package_show?id=bdm-data",
+    "read_at": "2026-12-14T21:15:31+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "5aa114006b41203bd1498779586ca60f54d1a7dcf8bd7b5c6f1a49a167d32448",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "year",
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
