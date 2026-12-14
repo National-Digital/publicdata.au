@@ -1,0 +1,40 @@
+{
+  "dataset": "act-vehicles-registered",
+  "version": "2026-12-02",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:21:53+00:00",
+  "sha256": "ab0f17b569aba394c719cbb60256064af31da4f50ef56f0bb38437312ffdd196",
+  "bytes": 146892,
+  "filename": "x4hp-vihn.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.act.gov.au/api/views/x4hp-vihn/rows.csv?accessType=DOWNLOAD",
+    "portal": "https://www.data.act.gov.au",
+    "package": "x4hp-vihn",
+    "resource_name": "Total vehicles registered in the ACT",
+    "rows_updated_at": 1796137464,
+    "etag": "Z29sZi40MDc1N184XzE1MlYyQnU4eHJWSkJpSTR1cl9lbkttUThQckdkQQ---gziuis-AKSg_VMTObnttaC2R4MS00---gzip--gzip",
+    "http_last_modified": "Tue, 01 Dec 2026 15:04:24 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "CC_40_BY",
+    "normalised": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+    "read_from": "https://www.data.act.gov.au/api/views/x4hp-vihn.json",
+    "read_at": "2026-12-14T21:21:51+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "56caa0686e6389911d44f7ca32ce24529f7777c2f017264d89fe1f4eac0b1314",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

@@ -1,0 +1,40 @@
+{
+  "dataset": "act-licences-transferred-to-act",
+  "version": "2026-12-12",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:21:58+00:00",
+  "sha256": "04362cdc19d0afee5567e19794fb65114356c118476f47b5e9f07642d7b16738",
+  "bytes": 12889,
+  "filename": "i499-ptev.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.act.gov.au/api/views/i499-ptev/rows.csv?accessType=DOWNLOAD",
+    "portal": "https://www.data.act.gov.au",
+    "package": "i499-ptev",
+    "resource_name": "Interstate and Overseas Driver Licences Transferred to the ACT",
+    "rows_updated_at": 1797023309,
+    "etag": "aW5kaWEuODc0NjlfMV8yNjVlX3llcjdxU1pRQWJfcVNpV0I0c2JhYzFrbWM---gzipoaB7r3e0BgXEG-_g3SSZDoVJvIw--gzip--gzip",
+    "http_last_modified": "Fri, 11 Dec 2026 21:08:29 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "CC_40_BY",
+    "normalised": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+    "read_from": "https://www.data.act.gov.au/api/views/i499-ptev.json",
+    "read_at": "2026-12-14T21:21:57+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "e482b993266756dac05f9eb6f407f22209cff64a0cffe1d990f893642e85a562",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

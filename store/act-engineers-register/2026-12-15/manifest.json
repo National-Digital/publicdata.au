@@ -1,0 +1,42 @@
+{
+  "dataset": "act-engineers-register",
+  "version": "2026-12-15",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:22:01+00:00",
+  "sha256": "6dc03ff65cec7454d6e0ecf62a0e902357da4fc7ca1f11546541fb78966baad3",
+  "bytes": 108558,
+  "filename": "piuu-cqvu.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.act.gov.au/api/views/piuu-cqvu/rows.csv?accessType=DOWNLOAD",
+    "portal": "https://www.data.act.gov.au",
+    "package": "piuu-cqvu",
+    "resource_name": "Engineers Public Register",
+    "rows_updated_at": 1797260673,
+    "etag": "aW5kaWEuNzgyNTBfMV8xMzkzeTF3dzExaEVzTFFjQkpLMnlsQTBfdjA1Y29J---gzipbhf4xw6Mk7ucIR7RP8KxSUxP2zs--gzip--gzip",
+    "http_last_modified": "Mon, 14 Dec 2026 15:04:32 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "CC_40_BY",
+    "normalised": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "http://creativecommons.org/licenses/by/4.0/legalcode",
+    "read_from": "https://www.data.act.gov.au/api/views/piuu-cqvu.json",
+    "read_at": "2026-12-14T21:21:59+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "c20104511beaa9ed1506efe54f52f86b6b5bedb1fd270d083e8c677c0700a6b8",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "identifier"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
