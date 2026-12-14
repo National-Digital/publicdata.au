@@ -1,0 +1,38 @@
+{
+  "dataset": "rba-indicator-lending-rates",
+  "version": "2026-12-07",
+  "as_at": "",
+  "fetched_at": "2026-12-14T20:50:25+00:00",
+  "sha256": "025933bd4a198bf1dcc5f147d7b9a6efd048e8561472ad10ab71b26e9dc7482e",
+  "bytes": 73493,
+  "filename": "f5-data.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.rba.gov.au/statistics/tables/csv/f5-data.csv",
+    "etag": "",
+    "http_last_modified": "Mon, 07 Dec 2026 00:23:17 GMT"
+  },
+  "licence": {
+    "id": "RBA-COPYRIGHT-NOTICE",
+    "stated": "may be used, reproduced, published, communicated to the public or otherwise referenced for personal or commercial use",
+    "normalised": "RBA-COPYRIGHT-NOTICE",
+    "title": "RBA copyright notice",
+    "url": "https://www.rba.gov.au/copyright/",
+    "read_from": "https://www.rba.gov.au/copyright/",
+    "read_at": "2026-12-14T20:50:25+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "58525c17dda2e6c04b097ab38726fd6810d8feaa650a73e84feb78c2c300e224",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "date"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
