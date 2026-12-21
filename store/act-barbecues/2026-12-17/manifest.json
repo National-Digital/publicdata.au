@@ -1,0 +1,38 @@
+{
+  "dataset": "act-barbecues",
+  "version": "2026-12-17",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:28:11+00:00",
+  "sha256": "5a536a7bc0fb219ea95a0b48321ed6fc39410ab68f00d7ebff74107e075a59aa",
+  "bytes": 264891,
+  "filename": "qxhv-bxbv.geojson",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.act.gov.au/resource/qxhv-bxbv.geojson?$limit=50000&$order=:id",
+    "etag": "aW5kaWEuNDUyMThfMl8zMzNqNlp3SU9jRGlKa1BvWnV6Y0R3bmdLckk2Yw---gziqJtFpVJULkjjmR3E1V3rBAHZyds--gzip--gzip",
+    "http_last_modified": "Wed, 16 Dec 2026 17:10:16 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "Creative Commons Attribution 4.0 International",
+    "normalised": "CC-BY-4.0",
+    "title": "CC BY 4.0",
+    "url": "https://www.data.act.gov.au/d/qxhv-bxbv",
+    "read_from": "https://www.data.act.gov.au/d/qxhv-bxbv",
+    "read_at": "2026-12-21T20:28:10+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "53b7ca196dc9c761bcdafbf01c68d0a143b5c21fb3d40fd508bd0d3632370e36",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "asset_id"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
