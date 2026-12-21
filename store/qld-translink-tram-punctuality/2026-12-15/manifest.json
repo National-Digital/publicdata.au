@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-translink-tram-punctuality",
+  "version": "2026-12-15",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:26:03+00:00",
+  "sha256": "4fee0878e97aec1c1378e3dc1ccc102272cc471c828cc41e4471c222e3925d6c",
+  "bytes": 864,
+  "filename": "seq-tram-punctuality-and-reli.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/b33b4ed9-0db4-4c1b-8f85-664ca0d42a54/resource/549c7dde-ab85-45ba-8b56-ead8f2f31129/download/seq-tram-punctuality-and-reli.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "translink-monthly-performance-data",
+    "package_id": "b33b4ed9-0db4-4c1b-8f85-664ca0d42a54",
+    "resource": "549c7dde-ab85-45ba-8b56-ead8f2f31129",
+    "resource_name": "Punctuality and reliability - SEQ Tram",
+    "resource_last_modified": "2026-12-15T03:13:03.659881",
+    "package_modified": "2026-12-15T03:36:58.186837",
+    "package_version": "1",
+    "etag": "1c09df1b293ff4696a956db485da5eeb",
+    "http_last_modified": "Tue, 15 Dec 2026 03:13:05 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-3.0",
+    "title": "Creative Commons Attribution 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=translink-monthly-performance-data",
+    "read_at": "2026-12-21T20:26:03+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "60020ae71ff7873733e1021280aaac72e4a47c3605c67ca02ebf15ce6e559946",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

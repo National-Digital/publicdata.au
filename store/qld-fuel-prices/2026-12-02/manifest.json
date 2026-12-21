@@ -1,0 +1,42 @@
+{
+  "dataset": "qld-fuel-prices",
+  "version": "2026-12-02",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:20:12+00:00",
+  "sha256": "abbf792baad28279dbe6a60cca6653f999c5321777d095b6cb10a8834857c80a",
+  "bytes": 15036873,
+  "filename": "queensland-fuel-price-november-2026.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/0dfad294-f852-45a5-b86f-986773745fe2/resource/92666d04-099c-4943-81dc-3acdd435f513/download/queensland-fuel-price-november-2026.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "fuel-price-reporting-2026",
+    "package_id": "0dfad294-f852-45a5-b86f-986773745fe2",
+    "resource": "92666d04-099c-4943-81dc-3acdd435f513",
+    "resource_name": "Queensland Fuel Prices November 2026",
+    "resource_last_modified": "2026-12-01T23:12:34.737951",
+    "package_modified": "2026-12-01T23:27:07.504815",
+    "package_version": "1.0",
+    "etag": "8f32fd6adf4f8c87eaf9e1a588d5fdda",
+    "http_last_modified": "Tue, 01 Dec 2026 23:12:36 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=fuel-price-reporting-2026",
+    "read_at": "2026-12-21T20:20:12+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "44b28355646261fb275641f50fc7d2f169462e28291d3c1f904a67222b907e3c",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-translink-fines-warnings",
+  "version": "2026-12-15",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:26:00+00:00",
+  "sha256": "7ff998cebbbb35aa326734a03633450261712776570ca20a0273d0bcc4b826d6",
+  "bytes": 715,
+  "filename": "passenger-fines-and-warnings.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/b33b4ed9-0db4-4c1b-8f85-664ca0d42a54/resource/5b81fcf1-b80f-45e0-8d6d-8616807b85c7/download/passenger-fines-and-warnings.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "translink-monthly-performance-data",
+    "package_id": "b33b4ed9-0db4-4c1b-8f85-664ca0d42a54",
+    "resource": "5b81fcf1-b80f-45e0-8d6d-8616807b85c7",
+    "resource_name": "Passenger fines and warnings",
+    "resource_last_modified": "2026-12-15T03:13:57.771159",
+    "package_modified": "2026-12-15T03:36:58.186837",
+    "package_version": "1",
+    "etag": "3f20f5ce5fd6d6720bdd2ab3044798df",
+    "http_last_modified": "Tue, 15 Dec 2026 03:13:59 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-3.0",
+    "title": "Creative Commons Attribution 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=translink-monthly-performance-data",
+    "read_at": "2026-12-21T20:26:00+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "ba503e8beb0bcf7616f5499dba2930c60b3d7b4701ce0b32da299749c7e50974",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-gaming-machines-total",
+  "version": "2026-12-16",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:25:51+00:00",
+  "sha256": "9b11d23420c88b0ab6451dd64e2c5a052c68e48bd52c33dbb6fd3602d5834a81",
+  "bytes": 12944,
+  "filename": "monthly-gaming-machine-data-for-all-queensland.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/601c75df-8fe6-4f51-95a9-e3b8aa892c8d/resource/e8643f53-bd6f-480c-987f-6c5e8ea4bee6/download/monthly-gaming-machine-data-for-all-queensland.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "total-queensland-gaming-machine-data",
+    "package_id": "601c75df-8fe6-4f51-95a9-e3b8aa892c8d",
+    "resource": "e8643f53-bd6f-480c-987f-6c5e8ea4bee6",
+    "resource_name": "Total Queensland Gaming Machine Data",
+    "resource_last_modified": "2026-12-16T03:30:14.029858",
+    "package_modified": "2026-12-16T03:30:56.769257",
+    "package_version": "1.0",
+    "etag": "ca6f42ec08348fbb72c77c5d6066bd83",
+    "http_last_modified": "Wed, 16 Dec 2026 03:30:15 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-3.0",
+    "title": "Creative Commons Attribution 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=total-queensland-gaming-machine-data",
+    "read_at": "2026-12-21T20:25:51+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "30c18d2cf6c1798c88f64c388a5a3bf1ec1955506ec92978499b70b174e23498",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

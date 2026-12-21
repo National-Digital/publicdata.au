@@ -1,0 +1,42 @@
+{
+  "dataset": "qld-ehealth-contract-disclosure",
+  "version": "2026-12-09",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:20:22+00:00",
+  "sha256": "50719a15c27c949533d5795eabb0ce2d5c8297874976ea0ded2d6df40f30f8c1",
+  "bytes": 33748,
+  "filename": "ehealth-queensland-contract-disclosure-report-fy26-27.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/fd987949-51b9-4e9d-b1f6-dad9a9a80b37/resource/2df2c75e-b133-421c-a56c-a94546a3d52a/download/ehealth-queensland-contract-disclosure-report-fy26-27.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "ehealth-queensland-contract-disclosure-report",
+    "package_id": "fd987949-51b9-4e9d-b1f6-dad9a9a80b37",
+    "resource": "2df2c75e-b133-421c-a56c-a94546a3d52a",
+    "resource_name": "eHealth Queensland Contract Disclosure-Report-FY26-27",
+    "resource_last_modified": "2026-12-09T04:43:47.754981",
+    "package_modified": "2026-12-09T04:43:55.777894",
+    "package_version": "1.0",
+    "etag": "W/e1b8e84c0e7227245bf6c6541607fbea",
+    "http_last_modified": "Wed, 09 Dec 2026 04:43:49 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=ehealth-queensland-contract-disclosure-report",
+    "read_at": "2026-12-21T20:20:22+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "4fe18cfab147d3381b6f3f6c33fe706d11bd163189e0212400b0e1aa5d5f582c",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
