@@ -1,0 +1,51 @@
+{
+  "dataset": "nt-crime-statistics",
+  "version": "2026-12-17",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:12:28+00:00",
+  "sha256": "8a03453efdb28f1b0f83c1c3ee0d3d40629d4aaeeed75f3e939f7411735e2cfd",
+  "bytes": 1017687,
+  "filename": "nt_crime_statistics_oct_2026.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://data.nt.gov.au/dataset/4f05907b-ec47-495a-8953-989fb023dd99/resource/c0e00b7c-bc8f-48f5-8b7d-b1bd21a78ac9/download/nt_crime_statistics_oct_2026.csv",
+    "portal": "https://data.nt.gov.au",
+    "package": "current-nt-crime-statistics-october-2026",
+    "package_id": "4f05907b-ec47-495a-8953-989fb023dd99",
+    "resource": "c0e00b7c-bc8f-48f5-8b7d-b1bd21a78ac9",
+    "resource_name": "NT_crime_statistics_Oct_2026.csv",
+    "resource_last_modified": "2026-12-16T22:27:30.084706",
+    "package_modified": "2026-12-18T01:30:29.945930",
+    "package_version": "",
+    "etag": "1797460050.1848865-1017687-1200558685",
+    "http_last_modified": "Wed, 16 Dec 2026 22:27:30 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution",
+    "url": "http://www.opendefinition.org/licenses/cc-by",
+    "read_from": "https://data.nt.gov.au/api/3/action/package_show?id=current-nt-crime-statistics-october-2026",
+    "read_at": "2026-12-21T20:12:28+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "e844651d7c37ac015b4dc354ffec1fe859a346c810f5ff6f6e4c80e417d76592",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "year",
+      "month",
+      "offence_category",
+      "offence_type",
+      "alcohol_involvement",
+      "dv_involvement",
+      "reporting_region",
+      "sa2"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
