@@ -1,0 +1,42 @@
+{
+  "dataset": "sa-camera-expiation-offences",
+  "version": "2026-12-18",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:27:19+00:00",
+  "sha256": "27fec7c479ccf4ebce76125ecd80f28322340f097835fd3e5671ced0b89daf9a",
+  "bytes": 4077710,
+  "filename": "2026-2027-camera-offence-report.zip",
+  "encoding": "zip",
+  "source": {
+    "url": "https://data.sa.gov.au/data/dataset/f8647df4-617b-439c-8de2-6aadfc84826a/resource/62602309-d2ef-4816-b3d9-22976b3563e6/download/2026-2027-camera-offence-report.zip",
+    "portal": "https://data.sa.gov.au/data",
+    "package": "expiation-notice-system-data",
+    "package_id": "f8647df4-617b-439c-8de2-6aadfc84826a",
+    "resource": "62602309-d2ef-4816-b3d9-22976b3563e6",
+    "resource_name": "Expiation Notices 2026-2027 Camera Offence Report Zipped",
+    "resource_last_modified": "2026-12-17T21:51:00.863471",
+    "package_modified": "2026-12-17T21:51:01.009951",
+    "package_version": null,
+    "etag": "1797544261.487-4077710-902568062",
+    "http_last_modified": "Thu, 17 Dec 2026 21:51:01 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution",
+    "url": "http://creativecommons.org/licenses/by/4.0",
+    "read_from": "https://data.sa.gov.au/data/api/3/action/package_show?id=expiation-notice-system-data",
+    "read_at": "2026-12-21T20:27:19+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "42203ae1de66b37f35c0a75b175d7643722d35f8a9f80abd19cbde64ab125a57",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

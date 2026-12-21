@@ -1,0 +1,42 @@
+{
+  "dataset": "sa-camera-detections-not-accepted",
+  "version": "2026-12-17",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:27:21+00:00",
+  "sha256": "bc53cd850ccb6f0d4714de85816688de4f6f0413e375b755bf4ea407a81569a4",
+  "bytes": 81637,
+  "filename": "2026-2027-camera-not-accept-report.zip",
+  "encoding": "zip",
+  "source": {
+    "url": "https://data.sa.gov.au/data/dataset/f8647df4-617b-439c-8de2-6aadfc84826a/resource/2eb91cff-0853-41f9-8086-f592502a08cd/download/2026-2027-camera-not-accept-report.zip",
+    "portal": "https://data.sa.gov.au/data",
+    "package": "expiation-notice-system-data",
+    "package_id": "f8647df4-617b-439c-8de2-6aadfc84826a",
+    "resource": "2eb91cff-0853-41f9-8086-f592502a08cd",
+    "resource_name": "Expiation Notices 2026-2027 Camera Not Accept Report Zipped",
+    "resource_last_modified": "2026-12-16T22:59:09.046904",
+    "package_modified": "2026-12-17T21:51:01.009951",
+    "package_version": null,
+    "etag": "1797461949.348-81637-1190140173",
+    "http_last_modified": "Wed, 16 Dec 2026 22:59:09 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution",
+    "url": "http://creativecommons.org/licenses/by/4.0",
+    "read_from": "https://data.sa.gov.au/data/api/3/action/package_show?id=expiation-notice-system-data",
+    "read_at": "2026-12-21T20:27:21+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "7c4ceaf6c2ab8b53be4e351252c12e98a06b7934f332c841c1db9abc6f7cb6ca",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
