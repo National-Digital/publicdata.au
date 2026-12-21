@@ -1,0 +1,41 @@
+{
+  "dataset": "gnaf",
+  "version": "2026-12-01",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:09:05+00:00",
+  "sha256": "e3e7b2baef68c2fc0681231c0c0449a8c6b6b4fab6852399a99f2f94669cd05c",
+  "bytes": 1729231216,
+  "filename": "g-naf_nov26_allstates_gda2020_psv_121.zip",
+  "encoding": "zip",
+  "source": {
+    "url": "https://data.gov.au/data/dataset/19432f89-dc3a-4ef3-b943-5326ef1dbecc/resource/f489b44e-2ed5-4937-81e2-7d6808f9ac80/download/g-naf_nov26_allstates_gda2020_psv_121.zip",
+    "portal": "https://data.gov.au/data/",
+    "package": "geocoded-national-address-file-g-naf",
+    "package_id": "19432f89-dc3a-4ef3-b943-5326ef1dbecc",
+    "resource": "f489b44e-2ed5-4937-81e2-7d6808f9ac80",
+    "resource_name": "NOV 2026 - Geoscape G-NAF - GDA2020",
+    "resource_last_modified": "2026-12-01T00:47:12.307786",
+    "package_modified": "2026-12-01T00:57:14.446127",
+    "package_version": null,
+    "etag": "1796086056.992-1729231216-3481931666",
+    "http_last_modified": "Tue, 01 Dec 2026 00:47:36 GMT"
+  },
+  "licence": {
+    "id": "cc-by-4.0",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "http://creativecommons.org/licenses/by/4.0",
+    "read_from": "https://data.gov.au/data/api/3/action/package_show?id=geocoded-national-address-file-g-naf",
+    "read_at": "2026-12-21T20:08:06+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

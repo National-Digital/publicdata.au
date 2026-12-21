@@ -1,0 +1,37 @@
+{
+  "dataset": "rba-retail-deposit-rates",
+  "version": "2026-12-07",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:12:50+00:00",
+  "sha256": "118ec2445ba7361a7d120b4d5c730a1bc051e8d054ee2a55437ec1bdd24aa9f3",
+  "bytes": 51168,
+  "filename": "f4-data.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.rba.gov.au/statistics/tables/csv/f4-data.csv",
+    "etag": "",
+    "http_last_modified": "Mon, 07 Dec 2026 00:23:17 GMT"
+  },
+  "licence": {
+    "id": "RBA-COPYRIGHT-NOTICE",
+    "stated": "may be used, reproduced, published, communicated to the public or otherwise referenced for personal or commercial use",
+    "normalised": "RBA-COPYRIGHT-NOTICE",
+    "title": "RBA copyright notice",
+    "url": "https://www.rba.gov.au/copyright/",
+    "read_from": "https://www.rba.gov.au/copyright/",
+    "read_at": "2026-12-21T20:12:50+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "date"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
