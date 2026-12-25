@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-translink-complaints",
+  "version": "2026-11-26",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:50:11+00:00",
+  "sha256": "5457ef0cf1efefdd00b3dbb43c207175d27e2ee80f54a4b97910f5bcefda0fde",
+  "bytes": 681,
+  "filename": "customer-service-complaints.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/b33b4ed9-0db4-4c1b-8f85-664ca0d42a54/resource/ab02ebe6-b4bd-47b6-9ec1-78638ff05a2e/download/customer-service-complaints.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "translink-monthly-performance-data",
+    "package_id": "b33b4ed9-0db4-4c1b-8f85-664ca0d42a54",
+    "resource": "ab02ebe6-b4bd-47b6-9ec1-78638ff05a2e",
+    "resource_name": "Customer service complaints - South East Queensland",
+    "resource_last_modified": "2026-11-26T05:08:17.203695",
+    "package_modified": "2026-11-26T05:11:43.735466",
+    "package_version": "1",
+    "etag": "5673dde1cd3214a25eacb0ffee445595",
+    "http_last_modified": "Thu, 26 Nov 2026 05:08:19 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-3.0",
+    "title": "Creative Commons Attribution 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=translink-monthly-performance-data",
+    "read_at": "2026-11-30T19:50:10+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "5964328d112f0090133fca46b54512ed63f0fe45701c0c8dfceaa79d372a83ae",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
