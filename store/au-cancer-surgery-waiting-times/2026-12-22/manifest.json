@@ -1,0 +1,44 @@
+{
+  "dataset": "au-cancer-surgery-waiting-times",
+  "version": "2026-12-22",
+  "as_at": "2026-12-09",
+  "fetched_at": "2026-12-21T20:29:02+00:00",
+  "sha256": "f307ade2fe188d02202ca0f3df13dd012fee7e4942b1b1706937ca365e131862",
+  "bytes": 93414,
+  "filename": "au-cancer-surgery-waiting-times.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://myhospitalsapi.aihw.gov.au/api/v1/measure-downloads/myh-cancer",
+    "etag": "",
+    "http_last_modified": "",
+    "release": "2026120902"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "has been released under a Creative Commons BY 4.0 (CC-BY 4.0) licence",
+    "normalised": "CC-BY-4.0",
+    "title": "CC BY 4.0",
+    "url": "https://www.aihw.gov.au/copyright",
+    "read_from": "https://www.aihw.gov.au/copyright",
+    "read_at": "2026-12-21T20:29:02+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [
+    "The publisher's server states no change date, so this version is dated by the fetch."
+  ],
+  "rows_sha256": "3af629e1f651de2ef30cf2f902221557b64a0bb431031d09792d9b75afc56b2f",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "reporting_unit",
+      "reporting_unit_type",
+      "year",
+      "cancer_type"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

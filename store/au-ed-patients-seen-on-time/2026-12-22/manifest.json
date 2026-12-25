@@ -1,0 +1,42 @@
+{
+  "dataset": "au-ed-patients-seen-on-time",
+  "version": "2026-12-22",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:28:55+00:00",
+  "sha256": "14a663c7e906e80b6046bd34c6a2ce3c919cd50ae3cbc30462159743667874cd",
+  "bytes": 5540732,
+  "filename": "au-ed-patients-seen-on-time.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://myhospitalsapi.aihw.gov.au/api/v1/measure-downloads/myh-ed",
+    "etag": "",
+    "http_last_modified": ""
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "has been released under a Creative Commons BY 4.0 (CC-BY 4.0) licence",
+    "normalised": "CC-BY-4.0",
+    "title": "CC BY 4.0",
+    "url": "https://www.aihw.gov.au/copyright",
+    "read_from": "https://www.aihw.gov.au/copyright",
+    "read_at": "2026-12-21T20:28:54+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [
+    "The publisher's server states no change date, so this version is dated by the fetch."
+  ],
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "reporting_unit",
+      "reporting_unit_type",
+      "year",
+      "triage_category"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

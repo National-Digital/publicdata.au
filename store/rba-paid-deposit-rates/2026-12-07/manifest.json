@@ -1,0 +1,38 @@
+{
+  "dataset": "rba-paid-deposit-rates",
+  "version": "2026-12-07",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:12:50+00:00",
+  "sha256": "0db8ca09be439c0ec8f08971a818bfc5981f03fa46f52636cf94d37d289e271d",
+  "bytes": 9597,
+  "filename": "f4.1-data.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.rba.gov.au/statistics/tables/csv/f4.1-data.csv",
+    "etag": "",
+    "http_last_modified": "Mon, 07 Dec 2026 00:23:16 GMT"
+  },
+  "licence": {
+    "id": "RBA-COPYRIGHT-NOTICE",
+    "stated": "may be used, reproduced, published, communicated to the public or otherwise referenced for personal or commercial use",
+    "normalised": "RBA-COPYRIGHT-NOTICE",
+    "title": "RBA copyright notice",
+    "url": "https://www.rba.gov.au/copyright/",
+    "read_from": "https://www.rba.gov.au/copyright/",
+    "read_at": "2026-12-21T20:12:50+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "c5cb944f514079c4daae3e9863e33f1b376757b0521146ebc8a3a4d746d74ffe",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "date"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

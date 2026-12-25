@@ -1,0 +1,42 @@
+{
+  "dataset": "asic-business-names",
+  "version": "2026-12-18",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:09:41+00:00",
+  "sha256": "02d1d8f7199d9bd760b978a19080d03a005861c34d9f06de9788ba0579c8dd09",
+  "bytes": 72150010,
+  "filename": "business_names_202612.zip",
+  "encoding": "zip",
+  "source": {
+    "url": "https://data.gov.au/data/dataset/bc515135-4bb6-4d50-957a-3713709a76d3/resource/45eddcf9-07c1-4c5c-a1aa-ff109a033977/download/business_names_202612.zip",
+    "portal": "https://data.gov.au/data",
+    "package": "asic-business-names",
+    "package_id": "bc515135-4bb6-4d50-957a-3713709a76d3",
+    "resource": "45eddcf9-07c1-4c5c-a1aa-ff109a033977",
+    "resource_name": "Business Names Dataset - Current",
+    "resource_last_modified": "2026-12-17T23:43:40.782645",
+    "package_modified": "2026-12-18T01:20:03.903216",
+    "package_version": null,
+    "etag": "1797551021.269-72150010-3800371247",
+    "http_last_modified": "Thu, 17 Dec 2026 23:43:41 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 3.0 Australia",
+    "url": "http://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://data.gov.au/data/api/3/action/package_show?id=asic-business-names",
+    "read_at": "2026-12-21T20:09:38+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "35b54cf043c69c200c509acbcad3d6efc9f8ba9b2e9795376a164cfe57bfce12",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

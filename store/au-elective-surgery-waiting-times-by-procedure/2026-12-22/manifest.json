@@ -1,0 +1,44 @@
+{
+  "dataset": "au-elective-surgery-waiting-times-by-procedure",
+  "version": "2026-12-22",
+  "as_at": "2026-12-09",
+  "fetched_at": "2026-12-21T20:29:06+00:00",
+  "sha256": "dcc4ccecfafa235ead023b2cc6854cda43603589c64a4992e7a67424552c72b8",
+  "bytes": 19727247,
+  "filename": "au-elective-surgery-waiting-times-by-procedure.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://myhospitalsapi.aihw.gov.au/api/v1/measure-downloads/myh-es",
+    "etag": "",
+    "http_last_modified": "",
+    "release": "2026120902"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "has been released under a Creative Commons BY 4.0 (CC-BY 4.0) licence",
+    "normalised": "CC-BY-4.0",
+    "title": "CC BY 4.0",
+    "url": "https://www.aihw.gov.au/copyright",
+    "read_from": "https://www.aihw.gov.au/copyright",
+    "read_at": "2026-12-21T20:29:05+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [
+    "The publisher's server states no change date, so this version is dated by the fetch."
+  ],
+  "rows_sha256": "15edd1b0f23b9b1c87b03299cd0cbec4b4242f930f910b87196da69504fd9de1",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "reporting_unit",
+      "reporting_unit_type",
+      "year",
+      "intended_procedure"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
