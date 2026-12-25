@@ -1,0 +1,42 @@
+{
+  "dataset": "sa-police-expiation-offences",
+  "version": "2026-12-17",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:27:21+00:00",
+  "sha256": "bc14bdfa55f1ac22b6ef5ba5dc8acec49eb48771b0bc3037b84b4e668ab47302",
+  "bytes": 1534249,
+  "filename": "2026-2027-manual-notice-offence-report.zip",
+  "encoding": "zip",
+  "source": {
+    "url": "https://data.sa.gov.au/data/dataset/f8647df4-617b-439c-8de2-6aadfc84826a/resource/408a6933-daa8-4d85-a78c-3c90da501b02/download/2026-2027-manual-notice-offence-report.zip",
+    "portal": "https://data.sa.gov.au/data",
+    "package": "expiation-notice-system-data",
+    "package_id": "f8647df4-617b-439c-8de2-6aadfc84826a",
+    "resource": "408a6933-daa8-4d85-a78c-3c90da501b02",
+    "resource_name": "Expiation Notices 2026-2027 Manual Notice Offence Report Zipped",
+    "resource_last_modified": "2026-12-16T22:58:48.772039",
+    "package_modified": "2026-12-17T21:51:01.009951",
+    "package_version": null,
+    "etag": "1797461929.117-1534249-1145903402",
+    "http_last_modified": "Wed, 16 Dec 2026 22:58:49 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution",
+    "url": "http://creativecommons.org/licenses/by/4.0",
+    "read_from": "https://data.sa.gov.au/data/api/3/action/package_show?id=expiation-notice-system-data",
+    "read_at": "2026-12-21T20:27:20+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "4afb0177195870695ca924a1f55dc32a8256e4b4b29ad6d0e844b2e96fc4f040",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
