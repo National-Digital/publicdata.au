@@ -1,0 +1,44 @@
+{
+  "dataset": "au-homelessness-services-monthly",
+  "version": "2026-11-16",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:43:46+00:00",
+  "sha256": "ff1a040036ae0e1ba03481bd532aa9e87ccbb82c266b0e0dbd5f545bf7ef5b95",
+  "bytes": 1637706,
+  "filename": "aihw-hou-321-SHS-data-tables_September-2026.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://www.aihw.gov.au/getmedia/02d3860e-6cd3-41af-b560-0d97bdc66727/aihw-hou-321-SHS-data-tables_September-2026.xlsx",
+    "page": "https://www.aihw.gov.au/reports/homelessness-services/specialist-homelessness-services-monthly-data/data",
+    "resource_name": "Data tables: Specialist Homelessness Services monthly data",
+    "catalogue_number": "HOU 321",
+    "listed_date": "2026-11-27",
+    "etag": "639304158856604958",
+    "http_last_modified": "Sun, 15 Nov 2026 21:51:25 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "stated": "has been released under a Creative Commons BY 4.0 (CC-BY 4.0) licence",
+    "normalised": "CC-BY-4.0",
+    "title": "CC BY 4.0",
+    "url": "https://www.aihw.gov.au/copyright",
+    "read_from": "https://www.aihw.gov.au/copyright",
+    "read_at": "2026-11-30T19:43:43+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month",
+      "sex",
+      "age_group",
+      "state"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
