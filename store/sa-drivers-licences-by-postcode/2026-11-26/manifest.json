@@ -1,0 +1,42 @@
+{
+  "dataset": "sa-drivers-licences-by-postcode",
+  "version": "2026-11-26",
+  "as_at": "",
+  "fetched_at": "2026-11-30T19:51:56+00:00",
+  "sha256": "abd788e2456dc0803cdae28a4e8b26043c44671ef8243f6537b18e61dff29141",
+  "bytes": 817740,
+  "filename": "drivers-licences-by-postcode-age-and-sex-q3-2026.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://data.sa.gov.au/data/dataset/baf6bbfa-e04f-424f-8c92-9d302425634a/resource/5938db9e-fec9-4dfd-92db-902edd8fb6f9/download/drivers-licences-by-postcode-age-and-sex-q3-2026.csv",
+    "portal": "https://data.sa.gov.au/data",
+    "package": "drivers-licences-by-postcode-age-and-sex",
+    "package_id": "baf6bbfa-e04f-424f-8c92-9d302425634a",
+    "resource": "5938db9e-fec9-4dfd-92db-902edd8fb6f9",
+    "resource_name": "Drivers' Licences by postcode age and sex - Q3 2026",
+    "resource_last_modified": "2026-11-26T03:24:52.979331",
+    "package_modified": "2026-11-26T03:25:57.351429",
+    "package_version": null,
+    "etag": "1795663493.966-817740-1512512120",
+    "http_last_modified": "Thu, 26 Nov 2026 03:24:53 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution",
+    "url": "http://creativecommons.org/licenses/by/4.0",
+    "read_from": "https://data.sa.gov.au/data/api/3/action/package_show?id=drivers-licences-by-postcode-age-and-sex",
+    "read_at": "2026-11-30T19:51:56+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "e1cb2b7ba67dee3fb81930f95af005a07eeb64c451fefb44bc57b5baf117848b",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
