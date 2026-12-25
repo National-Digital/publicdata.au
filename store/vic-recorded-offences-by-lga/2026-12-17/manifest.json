@@ -1,0 +1,47 @@
+{
+  "dataset": "vic-recorded-offences-by-lga",
+  "version": "2026-12-17",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:11:58+00:00",
+  "sha256": "010ffd20ad439fe87c47e45ad2ed79e50cfb82b8b9bcebe8306a4bec409c1430",
+  "bytes": 29880847,
+  "filename": "Data_Tables_LGA_Recorded_Offences_Year_Ending_September_2026.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://files.crimestatistics.vic.gov.au/2026-12/Data_Tables_LGA_Recorded_Offences_Year_Ending_September_2026.xlsx",
+    "portal": "https://discover.data.vic.gov.au",
+    "package": "data-tables-recorded-offences",
+    "package_id": "523681f0-0e36-44bb-a5df-3c9f43af5816",
+    "resource": "4369f535-f9d8-458c-872a-04f2175b26f1",
+    "resource_name": "Recorded offences by LGA - Year ending Sept 2026",
+    "resource_last_modified": null,
+    "package_modified": "2026-12-16T23:59:41.240236",
+    "package_version": null,
+    "etag": "8cf6d80049551432d38faff291b795e2",
+    "http_last_modified": "Mon, 14 Dec 2026 08:03:37 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://discover.data.vic.gov.au/api/3/action/package_show?id=data-tables-recorded-offences",
+    "read_at": "2026-12-21T20:11:58+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "bb9e472470397cdd9b9cff6cd902827a6d7f309e8586e9039d17ef4d9cd970fd",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "year",
+      "police_service_area",
+      "lga",
+      "offence_subgroup"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
