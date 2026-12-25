@@ -1,0 +1,44 @@
+{
+  "dataset": "nsw-rest-areas",
+  "version": "2026-12-07",
+  "as_at": "",
+  "fetched_at": "2026-12-14T21:43:45+00:00",
+  "sha256": "e040770c6cae4b0e613c3d131328f46847f034c33c82112e63b28eded629b3f0",
+  "bytes": 275753,
+  "filename": "rest-areas-csv-format.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/37a56f96-feb7-49c4-9a7d-06957ccf7368/resource/6f2bcede-9d55-4315-b609-dffa30510894/download/rest-areas-csv-format.csv",
+    "portal": "https://opendata.transport.nsw.gov.au/data",
+    "package": "nsw-rest-areas",
+    "package_id": "37a56f96-feb7-49c4-9a7d-06957ccf7368",
+    "resource": "6f2bcede-9d55-4315-b609-dffa30510894",
+    "resource_name": "NSW Rest Areas - CSV Format",
+    "resource_last_modified": "2026-12-07T04:10:24.870743",
+    "package_modified": "2026-12-08T02:20:47.451337",
+    "package_version": "",
+    "etag": "1796616624.967-275753-2256212667",
+    "http_last_modified": "Mon, 07 Dec 2026 04:10:24 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution",
+    "url": "http://www.opendefinition.org/licenses/cc-by",
+    "read_from": "https://opendata.transport.nsw.gov.au/data/api/3/action/package_show?id=nsw-rest-areas",
+    "read_at": "2026-12-14T21:43:44+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "42ec5235cf7ca742fca9ac5aa1e08d1d79a33b0ee858c1b290b0fec39a242517",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "rest_area_number"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
