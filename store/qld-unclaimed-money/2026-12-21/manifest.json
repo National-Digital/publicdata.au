@@ -1,0 +1,42 @@
+{
+  "dataset": "qld-unclaimed-money",
+  "version": "2026-12-21",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:25:17+00:00",
+  "sha256": "c9ed902054caf4463af85ba0128e72c47974c8b6715b53d83c048a4a0fa5b314",
+  "bytes": 268815043,
+  "filename": "unclaimedmoneyopen.csv",
+  "encoding": "cp1252",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/1e0d2147-b526-470a-956c-b85b2963aaa4/resource/872065ae-ddfd-4b5f-ad15-e1935dadd883/download/unclaimedmoneyopen.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "unclaimed-monies",
+    "package_id": "1e0d2147-b526-470a-956c-b85b2963aaa4",
+    "resource": "872065ae-ddfd-4b5f-ad15-e1935dadd883",
+    "resource_name": "Unclaimed monies",
+    "resource_last_modified": "2026-12-20T21:01:01.094788",
+    "package_modified": "2026-12-20T21:19:19.194403",
+    "package_version": "1.0",
+    "etag": "a7e5034f0319b3eab972c2806ef2cdcf",
+    "http_last_modified": "Sun, 20 Dec 2026 21:01:02 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=unclaimed-monies",
+    "read_at": "2026-12-21T20:25:14+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "dda771a48ce0a05df00b64111b013b8b2619561f2cf6dcec7a7ad4a2359f1f93",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

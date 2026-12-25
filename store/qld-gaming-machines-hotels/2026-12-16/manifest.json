@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-gaming-machines-hotels",
+  "version": "2026-12-16",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:25:51+00:00",
+  "sha256": "1c4e440e185df8cd9666d4ee301e4b8c652fe407f0ea8dfb5f9c61d753c419bd",
+  "bytes": 12277,
+  "filename": "monthly-gaming-machine-data-for-all-hotels-in-queensland.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/15194f77-4ec6-4b7d-8def-875a4cc95e80/resource/1be684dd-eb15-431d-b719-7fbb21e0253b/download/monthly-gaming-machine-data-for-all-hotels-in-queensland.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "total-hotel-gaming-machine-data",
+    "package_id": "15194f77-4ec6-4b7d-8def-875a4cc95e80",
+    "resource": "1be684dd-eb15-431d-b719-7fbb21e0253b",
+    "resource_name": "Total Hotel Gaming Machine Data",
+    "resource_last_modified": "2026-12-16T03:24:25.942903",
+    "package_modified": "2026-12-16T03:24:31.466083",
+    "package_version": "1.0",
+    "etag": "560a7de798797085dd2c988f0f47deb0",
+    "http_last_modified": "Wed, 16 Dec 2026 03:24:27 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-3.0",
+    "title": "Creative Commons Attribution 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=total-hotel-gaming-machine-data",
+    "read_at": "2026-12-21T20:25:50+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "7b5674b8c74c9bad97933a1c49d8c4187d6286aebff1ec99ac6634916031adfb",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

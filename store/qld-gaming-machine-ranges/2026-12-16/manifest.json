@@ -1,0 +1,46 @@
+{
+  "dataset": "qld-gaming-machine-ranges",
+  "version": "2026-12-16",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:25:52+00:00",
+  "sha256": "7512d7e6501c9cb392639e077179d29fa56d0d87343145256d6fc45e49a0157c",
+  "bytes": 10639,
+  "filename": "monthly-gaming-machine-range-statistics-for-clubs-and-hotels.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/b01d1b3b-f771-4612-8586-ab3f992d9fe7/resource/5b31ec33-2f32-4cee-a2e2-741d7dde979b/download/monthly-gaming-machine-range-statistics-for-clubs-and-hotels.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "monthly-gaming-machine-range-statistics-for-clubs-and-hotels",
+    "package_id": "b01d1b3b-f771-4612-8586-ab3f992d9fe7",
+    "resource": "5b31ec33-2f32-4cee-a2e2-741d7dde979b",
+    "resource_name": "Monthly Gaming Machine range statistics for Clubs and Hotels",
+    "resource_last_modified": "2026-12-16T03:23:20.854716",
+    "package_modified": "2026-12-16T03:23:50.203627",
+    "package_version": "1.0",
+    "etag": "46fba9da4fa91b586690a116ee643fa9",
+    "http_last_modified": "Wed, 16 Dec 2026 03:23:22 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=monthly-gaming-machine-range-statistics-for-clubs-and-hotels",
+    "read_at": "2026-12-21T20:25:52+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "617d448dfb0639b833e16b7ce85a437407c0e3032e156029cb2968e767be52fe",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month",
+      "site_type",
+      "egm_range"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

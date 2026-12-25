@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-qbcc-licensed-contractors",
+  "version": "2026-12-21",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:20:07+00:00",
+  "sha256": "056ab78098c4e74155cc23feddca37cb538c4cffa1e2abc08102890d977aab44",
+  "bytes": 37297521,
+  "filename": "active_licensees.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/980b6499-c0b4-491b-ba9c-1c7506368a50/resource/25608781-b28c-44f8-8545-0ab18d84082f/download/active_licensees.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "qbcc-licensed-contractors-register",
+    "package_id": "980b6499-c0b4-491b-ba9c-1c7506368a50",
+    "resource": "25608781-b28c-44f8-8545-0ab18d84082f",
+    "resource_name": "QBCC register of licensed builders and contractors",
+    "resource_last_modified": "2026-12-20T21:00:21.196131",
+    "package_modified": "2026-12-20T21:02:54.787182",
+    "package_version": "2024.5",
+    "etag": "7c90eb4cf53d8a8bef67240b160af828",
+    "http_last_modified": "Sun, 20 Dec 2026 21:00:23 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=qbcc-licensed-contractors-register",
+    "read_at": "2026-12-21T20:20:06+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "86595d8ed8af54b9559c92d6d12054751486d35626bf22d6609c43f76ed79d6d",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "id"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

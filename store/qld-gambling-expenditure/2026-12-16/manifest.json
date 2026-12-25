@@ -1,0 +1,45 @@
+{
+  "dataset": "qld-gambling-expenditure",
+  "version": "2026-12-16",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:25:52+00:00",
+  "sha256": "36b29cd852860322e0504ba679c791809e04b0941f47073c062adc011d937369",
+  "bytes": 42141,
+  "filename": "monthly-player-expenditure-data-for-all-gaming-streams-in-queensland.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/143e6a32-b767-46ba-9191-0e210720fe2e/resource/25eacd43-e0ce-431e-8314-ab37d57ef645/download/monthly-player-expenditure-data-for-all-gaming-streams-in-queensland.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "all-gambling-data-queensland",
+    "package_id": "143e6a32-b767-46ba-9191-0e210720fe2e",
+    "resource": "25eacd43-e0ce-431e-8314-ab37d57ef645",
+    "resource_name": "All Gambling Data Queensland",
+    "resource_last_modified": "2026-12-16T03:33:06.986989",
+    "package_modified": "2026-12-16T03:33:21.941487",
+    "package_version": "1.0",
+    "etag": "1340c6438071d80610a995198158085f",
+    "http_last_modified": "Wed, 16 Dec 2026 03:33:08 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=all-gambling-data-queensland",
+    "read_at": "2026-12-21T20:25:51+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "281a79118ea35639dd497b80cd306573b168e32b77e38b30324b8ffcb4c90d20",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month",
+      "game_stream"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

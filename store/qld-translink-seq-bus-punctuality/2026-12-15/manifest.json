@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-translink-seq-bus-punctuality",
+  "version": "2026-12-15",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:26:02+00:00",
+  "sha256": "003775e1a86c2fc88f2de97bbb65766067a0b92fff85a060802c270fd0b43b9f",
+  "bytes": 638,
+  "filename": "seq-bus-punctuality.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/b33b4ed9-0db4-4c1b-8f85-664ca0d42a54/resource/e12aa967-e3ca-491f-9b70-60bbea3f296e/download/seq-bus-punctuality.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "translink-monthly-performance-data",
+    "package_id": "b33b4ed9-0db4-4c1b-8f85-664ca0d42a54",
+    "resource": "e12aa967-e3ca-491f-9b70-60bbea3f296e",
+    "resource_name": "Punctuality - SEQ Bus",
+    "resource_last_modified": "2026-12-15T03:13:31.805896",
+    "package_modified": "2026-12-15T03:36:58.186837",
+    "package_version": "1",
+    "etag": "28e9408ff1aa185bfee6533a0b702c2f",
+    "http_last_modified": "Tue, 15 Dec 2026 03:13:33 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-3.0",
+    "title": "Creative Commons Attribution 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=translink-monthly-performance-data",
+    "read_at": "2026-12-21T20:26:02+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "ddd78e8cba906c303ab2d1c4d56ff55bd33c1ebe75b1c4f6b76cce44e64d7b1f",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

@@ -1,0 +1,44 @@
+{
+  "dataset": "qld-translink-passenger-injuries",
+  "version": "2026-12-15",
+  "as_at": "",
+  "fetched_at": "2026-12-21T20:26:01+00:00",
+  "sha256": "7819276f298a0815df82545db564c7316b18bf95e30e0c1dec15c6b7bf66a4c3",
+  "bytes": 1038,
+  "filename": "safety.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/b33b4ed9-0db4-4c1b-8f85-664ca0d42a54/resource/e0c4aa24-3748-4c92-8cbe-19ad7dd55032/download/safety.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "translink-monthly-performance-data",
+    "package_id": "b33b4ed9-0db4-4c1b-8f85-664ca0d42a54",
+    "resource": "e0c4aa24-3748-4c92-8cbe-19ad7dd55032",
+    "resource_name": "Passenger injuries",
+    "resource_last_modified": "2026-12-15T03:14:40.089111",
+    "package_modified": "2026-12-15T03:36:58.186837",
+    "package_version": "1",
+    "etag": "25c5f5a8ebaa87f0fed1701075c0126c",
+    "http_last_modified": "Tue, 15 Dec 2026 03:14:41 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-3.0",
+    "title": "Creative Commons Attribution 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=translink-monthly-performance-data",
+    "read_at": "2026-12-21T20:26:01+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "86c74d08b0ee28ed2a67d7b4505f51ac9355b55bff24eaffbf36fac7bdf9ed46",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "month"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
