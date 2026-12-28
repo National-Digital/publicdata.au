@@ -1,0 +1,45 @@
+{
+  "dataset": "vic-traffic-infringements-vs-official-warnings",
+  "version": "2026-12-23",
+  "as_at": "",
+  "fetched_at": "2026-12-28T19:44:44+00:00",
+  "sha256": "c7a57b000fea276098f81ddecb324bfb826142270b290a00d5d9f8c1e511fa74",
+  "bytes": 20977,
+  "filename": "Quarter-3-jan-mar2026-Official-warnings-vs-fines.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://www.vic.gov.au/sites/default/files/2026-09/Quarter-3-jan-mar2026-Official-warnings-vs-fines.xlsx",
+    "portal": "https://discover.data.vic.gov.au",
+    "package": "road-safety-camera-network-official-warnings-vs-fines-quarterly",
+    "package_id": "66a4c32d-6da3-4750-ad65-cf49573a712a",
+    "resource": "4fe9adfa-9e5f-4eaa-9b46-d52cfc0a5604",
+    "resource_name": "Quarter 3 - 2025-26",
+    "resource_last_modified": null,
+    "package_modified": "2026-12-23T00:02:41.680493",
+    "package_version": null,
+    "etag": "6abb3f0d-51f1",
+    "http_last_modified": "Tue, 29 Sep 2026 04:31:09 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://discover.data.vic.gov.au/api/3/action/package_show?id=road-safety-camera-network-official-warnings-vs-fines-quarterly",
+    "read_at": "2026-12-28T19:44:44+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "07f59d4eeca418cfdf4a959f32cf93dadd2850852694e8d5c27d658c8aecdd42",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "quarter",
+      "issuing_agency"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
