@@ -1,0 +1,44 @@
+{
+  "dataset": "nt-crocodile-captures",
+  "version": "2026-12-28",
+  "as_at": "",
+  "fetched_at": "2026-12-28T19:46:16+00:00",
+  "sha256": "3cc1ef851a4ff6384b6d52b5b052a7d3d8d6f8c9fc1082981e155e8266bca865",
+  "bytes": 1393008,
+  "filename": "Wildlife_CrocCaptureZones.zip",
+  "encoding": "zip",
+  "source": {
+    "url": "https://ftp-dlrm.nt.gov.au/main.html?download&weblink=aac4c4e35e0b03678f586ccd8af0d034&realfilename=Wildlife_CrocCaptureZones.zip",
+    "portal": "https://data.nt.gov.au",
+    "package": "nt-crocodile-capture-zones-and-daily-count",
+    "package_id": "bfd6f824-14b1-435f-8e5b-1ced34fb97c4",
+    "resource": "53bf0127-f208-44b2-8340-ec79ce6e0a15",
+    "resource_name": "NT Crocodile Capture Zones and Daily Count",
+    "resource_last_modified": null,
+    "package_modified": "2025-10-15T00:55:31.219157",
+    "package_version": "",
+    "etag": "",
+    "http_last_modified": "Mon, 28 Dec 2026 05:30:21 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution",
+    "url": "http://www.opendefinition.org/licenses/cc-by",
+    "read_from": "https://data.nt.gov.au/api/3/action/package_show?id=nt-crocodile-capture-zones-and-daily-count",
+    "read_at": "2026-12-28T19:46:15+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "3afae20fef142a4197ae5ce91829f8f376242a1eba83edf73cb91cc1abfabe2e",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [
+      "object_id"
+    ],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}
