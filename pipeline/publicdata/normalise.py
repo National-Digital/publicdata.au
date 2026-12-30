@@ -250,8 +250,15 @@ def _distinct(header: list[str]) -> list[str]:
     return out
 
 
-def read_xlsx(data: bytes, sheet: str, header_row: int) -> pa.Table:
+def read_xlsx(data: bytes, sheet: str, header_row: int, sheet_match: str = "") -> pa.Table:
     wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True, keep_links=False)
+    if sheet_match:
+        # A sheet the publisher renames each release is found by pattern, and must be the only match.
+        found = [n for n in wb.sheetnames if re.search(sheet_match, n)]
+        if len(found) != 1:
+            msg = f"sheet_match '{sheet_match}' matches {found or 'no sheet'} in workbook: {wb.sheetnames}"
+            raise NormaliseError(msg)
+        sheet = found[0]
     if sheet and sheet not in wb.sheetnames:
         msg = f"sheet '{sheet}' not in workbook: {wb.sheetnames}"
         raise NormaliseError(msg)
@@ -689,7 +696,8 @@ def normalise(ds: Dataset, m: Manifest, data: bytes) -> Table:  # noqa: C901, PL
                 raise NormaliseError(msg)
             raw, held = read_wide(data, ds)
         elif ext in ("xlsx", "xlsm"):
-            raw = read_xlsx(data, ds.source.sheet, ds.source.header_row_for(m.version))
+            row = ds.source.header_row_for(m.version)
+            raw = read_xlsx(data, ds.source.sheet, row, ds.source.sheet_match)
         elif ext == "json" and ds.source.record:
             raw = read_json(data, ds.source.record, ds.source.explode)
         elif ext in ("geojson", "json"):

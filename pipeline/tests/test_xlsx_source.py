@@ -60,6 +60,15 @@ def test_xlsx_reads_the_named_sheet_from_its_header_row_as_text() -> None:
         normalise.read_xlsx(workbook(), "Missing", 4)
 
 
+def test_xlsx_finds_a_renamed_sheet_by_pattern_when_exactly_one_matches() -> None:
+    t = normalise.read_xlsx(workbook(), "", 4, "^Data$|-quarter-oral-health$")
+    assert t.column_names == ["Crash ID", "Speed Limit", "Bus", "Date", "Share"]
+    with pytest.raises(normalise.NormaliseError, match="matches no sheet"):
+        normalise.read_xlsx(workbook(), "", 4, "^Tables$")
+    with pytest.raises(normalise.NormaliseError, match=r"matches \['Notes', 'Data'\]"):
+        normalise.read_xlsx(workbook(), "", 4, "t")
+
+
 def test_declared_unknown_markers_become_null_and_others_still_fail() -> None:
     t = normalise.read_xlsx(workbook(), "Data", 4)
     speed, _ = normalise.convert(
