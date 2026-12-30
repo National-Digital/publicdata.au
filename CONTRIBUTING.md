@@ -645,6 +645,12 @@ rule carries `# nolint: <linter>. <reason>`.
   other would. `schema.json` gives the date under `publicdata:since`. A key or partition field
   cannot have `since`. Adding a field with `since` to an entry with stored versions changes their
   files, so raise its `rebuild` in the same pull request.
+- A database table's `until` is the date of the first version whose archive no longer carries it,
+  for a table the publisher drops partway through a dataset's history. A version dated before it
+  fails without the table's member, and a version on or after it is built without the table and
+  fails if the archive still has the member. A table that references one with `until` needs an
+  `until` no later, and a view cannot read one. Adding `until` for a date after every published
+  version changes none of their files, so it needs no `rebuild`.
 - When a publisher moves a file's header row, `source.header_row` gives the new row and
   `source.header_row_before` maps the first version with the new layout to the row before it, such as
   `'2026-10-30': 2`. Each stored version is then read from its own header row, so its files do not

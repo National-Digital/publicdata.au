@@ -62,6 +62,7 @@
 <div>
   <h2>What is in it</h2>
   <p>Column names are the publisher's own in <span class="mono">snake_case</span>, and the publisher's header is kept beside each one. Cells are typed. Blank cells are <span class="mono">null</span>. Nothing is added, removed, ranked or summarised{% if db.views %}; the view{{ '' if db.views|length == 1 else 's' }} below {{ 'is' if db.views|length == 1 else 'are' }} the publisher's own script{% endif %}.{% if ds.note %} {{ ds.note }}{% endif %}</p>
+  {% if left_release %}<p>{{ left_release }}</p>{% endif %}
   {% for t in db.tables %}
   <details class="faq qref" id="t-{{ t.name }}"{% if t.name == db.largest.name %} open{% endif %}><summary><span class="mono">{{ t.name }}</span> <span class="muted">{{ t.rows_fmt }} rows, {{ t.fields|length }} fields</span></summary>
   <p>{{ t.description }}{% if t.key %} The key is <span class="mono">{{ t.key|join(', ') }}</span>.{% endif %} Publisher's table <span class="mono">{{ t.source }}</span>. <a href="{{ t.parquet }}" class="mono">{{ t.name }}.parquet</a> ({{ t.size }}).</p>

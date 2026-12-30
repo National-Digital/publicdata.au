@@ -109,6 +109,7 @@ if TYPE_CHECKING:
         description: object
         fields: list[RawField]
         key: list[object]
+        until: object
 
     class RawView(TypedDict, total=False):
         name: object
@@ -412,6 +413,8 @@ class TableSpec:
     fields: tuple[Field, ...]
     description: str = ""
     key: tuple[str, ...] = ()
+    # The first version whose archive no longer carries the table.
+    until: str = ""
 
     def field(self, name: str) -> Field:
         for f in self.fields:
@@ -622,6 +625,8 @@ class Dataset:
     kind: Kind = "table"
     database: Database | None = None
     tables: tuple[TableSpec, ...] = ()
+    # Every table the entry declares, when `tables` holds only one version's.
+    every: tuple[TableSpec, ...] = field(default=(), repr=False)
     views: tuple[View, ...] = ()
     # The class decides when a fetch is cut as a snapshot and shapes no version's bytes. The
     # volatile columns decide which changed parts are revisions, so they stay in the key.
@@ -645,6 +650,19 @@ class Dataset:
             if f.name == name:
                 return f
         raise KeyError(name)
+
+    @property
+    def gone(self) -> tuple[TableSpec, ...]:
+        """The tables this version's release no longer carries."""
+        return tuple(t for t in self.every if t not in self.tables)
+
+    def at(self, version: str) -> Dataset:
+        """The entry as a version holds it: a database without the tables dropped by then."""
+        every = self.every or self.tables
+        kept = tuple(t for t in every if not t.until or version < t.until)
+        if kept == self.tables:
+            return self
+        return replace(self, tables=kept, every=every if len(kept) < len(every) else ())
 
     def table(self, name: str) -> TableSpec:
         for t in self.tables:
@@ -1263,6 +1281,10 @@ def _database(raw: RawEntry, ctx: str) -> _DatabaseParts:  # noqa: C901, PLR0912
             if k not in declared:
                 msg = f"{tctx}: key field '{k}' is not a declared field"
                 raise RegisterError(msg)
+        until = str(t.get("until") or "")
+        if until and not DATE_RE.match(until):
+            msg = f"{tctx}: until '{until}' is not a version date, YYYY-MM-DD"
+            raise RegisterError(msg)
         tables.append(
             TableSpec(
                 name=name,
@@ -1270,6 +1292,7 @@ def _database(raw: RawEntry, ctx: str) -> _DatabaseParts:  # noqa: C901, PLR0912
                 fields=tuple(fields),
                 description=str(t.get("description", "")).strip(),
                 key=key,
+                until=until,
             )
         )
     by_name = {t.name: t for t in tables}
@@ -1281,6 +1304,10 @@ def _database(raw: RawEntry, ctx: str) -> _DatabaseParts:  # noqa: C901, PLR0912
             if target not in by_name or column not in {x.name for x in by_name[target].fields}:
                 msg = f"{ctx}.tables: {spec.name}.{f.name} references '{f.references}', which is not a table.field here"
                 raise RegisterError(msg)
+            until = by_name[target].until
+            if until and not (spec.until and spec.until <= until):
+                msg = f"{ctx}.tables: {spec.name}.{f.name} references {target}, which ends before {until}, so {spec.name} needs an until no later"
+                raise RegisterError(msg)
     views = []
     for i, v in enumerate(raw.get("views") or []):
         vctx = f"{ctx}.views[{i}]"
@@ -1289,10 +1316,15 @@ def _database(raw: RawEntry, ctx: str) -> _DatabaseParts:  # noqa: C901, PLR0912
             msg = f"{vctx}: bad or duplicate view name '{name}'"
             raise RegisterError(msg)
         names.add(name)
+        sql = str(_req(v, "sql", vctx)).strip()
+        for spec in tables:
+            if spec.until and re.search(rf"\b{spec.name}\b", sql, re.IGNORECASE):
+                msg = f"{vctx}: reads {spec.name}, which has until, so later versions could not create it"
+                raise RegisterError(msg)
         views.append(
             View(
                 name=name,
-                sql=str(_req(v, "sql", vctx)).strip(),
+                sql=sql,
                 description=str(v.get("description", "")).strip(),
                 example=str(v.get("example", "")).strip(),
             )

@@ -216,11 +216,12 @@ the build, with nothing written by hand:
 A register entry with `kind: database` is a publisher's release of several related tables, such
 as G-NAF: an archive of delimited files, which `database.member_match` groups into tables by a
 named pattern, each table with its own field allow-list, key and `references` (table.field), and
-the publisher's views as SQL. The build reads the archive a table at a time through DuckDB, so a
-release of gigabytes builds within a few gigabytes of memory, and writes one `data.duckdb` with
-every table, view, key and reference (and `publicdata`, `fields`, `tables` and `relations`
-tables), one Parquet file per table under `tables/`, `schema.json` with every table's Table
-Schema and keys, and `schema.sql` with the CREATE TABLE statements, references and views. A
+the publisher's views as SQL. A table's `until` ends it: versions from that date are built and
+described without it, and earlier versions keep it. The build reads the archive a table at a
+time through DuckDB, so a release of gigabytes builds within a few gigabytes of memory, and writes
+one `data.duckdb` with every table, view, key and reference (and `publicdata`, `fields`, `tables`
+and `relations` tables), one Parquet file per table under `tables/`, `schema.json` with every
+table's Table Schema and keys, and `schema.sql` with the CREATE TABLE statements, references and views. A
 database has no JSON, CSV, Excel or SQLite files, no partitions, no query API and no explorer; its
 page lists the tables and shows how to attach the file from R, Python and DuckDB, and two versions
 are compared table by table by row count. The DuckDB file's bytes are not reproducible, since its
