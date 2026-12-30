@@ -91,7 +91,9 @@ fields:
 - name: incident_month
   label: Incident (m)onth
   source: Incident.month
-  type: integer
+  type: string
+  description: The month as the publisher writes it, which is a number from 1 to 12 in versions before 2026-12-04
+    and the month's name, such as January, from that version on.
 - name: incident_year
   label: Incident year
   source: Incident.year
@@ -152,8 +154,10 @@ fields:
   type: string
 - name: provoked_unprovoked
   label: Provoked or unprovoked
-  source: Provoked/unprovoked
+  source: Provoked.unprovoked
   type: string
+  was:
+  - Provoked/unprovoked
 - name: provocative_act
   label: Provocative act
   source: Provocative.act
@@ -325,3 +329,4 @@ fields:
   label: Reference
   source: Reference
   type: string
+rebuild: 1
