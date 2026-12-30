@@ -88,6 +88,22 @@ def test_since_is_a_version_date_and_not_on_a_key() -> None:
         parse(_raw(fields=[{"name": "a", "source": "A", "since": "2026-10-24"}], key=["a"]), "x")
 
 
+def test_until_is_a_version_date_after_since_and_not_on_a_key() -> None:
+    ds = parse(_raw(fields=[{"name": "a", "source": "A", "until": "2026-11-26"}]), "x")
+    assert ds.fields[0].until == "2026-11-26"
+    with pytest.raises(RegisterError, match="not a version date"):
+        parse(_raw(fields=[{"name": "a", "source": "A", "until": "November 2026"}]), "x")
+    with pytest.raises(RegisterError, match="cannot have until"):
+        parse(_raw(fields=[{"name": "a", "source": "A", "until": "2026-11-26"}], key=["a"]), "x")
+    with pytest.raises(RegisterError, match="is not after since"):
+        parse(
+            _raw(
+                fields=[{"name": "a", "source": "A", "since": "2026-10-24", "until": "2026-10-24"}]
+            ),
+            "x",
+        )
+
+
 def test_header_row_before_gives_each_version_its_own_header_row() -> None:
     before = {"2026-10-30": 2, "2025-01-01": 3}
     s = parse(_raw(source={"url": "u", "header_row": 1, "header_row_before": before}), "x").source

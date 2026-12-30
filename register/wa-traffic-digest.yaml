@@ -161,3 +161,6 @@ fields:
   label: Global ID
   source: GlobalID
   type: string
+  until: '2026-11-26'
+  description: The portal's download stopped carrying a GlobalID in the version of 26 November 2026, and the
+    column is null from that version on.
