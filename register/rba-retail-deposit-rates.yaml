@@ -79,7 +79,7 @@ fields:
   label: Date
   source: Series ID
   type: date
-  date_format: '%d/%m/%Y'
+  date_format: '%d-%b-%Y|%d/%m/%Y'
   description: The date of the observation.
 - name: transaction_banks_5k
   label: Transaction accounts, banks, $5,000

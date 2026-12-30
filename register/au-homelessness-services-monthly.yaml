@@ -67,6 +67,11 @@ faq:
   a: The Institute releases the monthly tables every few months, each release replacing the workbook with
     a new file that runs to the latest month. Each version here is one release. Recent months are revised
     in later releases as agencies finalise their reporting.
+- q: What does a blank count with `suppressed` mean?
+  a: The Institute wrote `n.p.`, not published, in place of the number. Its September 2026 figures for
+    Tasmania are `n.p.` because of data supply issues while the state moved to a new client management
+    system, and its national figures for that month leave Tasmania out. Each such cell is null here and
+    the row's `suppressed` column names it.
 - q: Why does the attribution say "based on" AIHW material?
   a: The Institute publishes its data tables under CC BY 4.0 and asks that material adapted from them,
     which republishing in other formats is, carry the words "Based on Australian Institute of Health and
@@ -88,6 +93,8 @@ wide:
   header_row: 4
   header_rows: 1
   row_headers: 3
+suppression:
+- n.p.
 key:
 - month
 - sex
