@@ -331,6 +331,19 @@ def test_thousands_separators_are_read_as_the_figure_they_write() -> None:
     assert [r["code"] for r in rows] == ["1,2", "x"]
 
 
+def test_a_figure_written_with_a_dollar_sign_is_read_as_the_number() -> None:
+    data = b'Id,Cost,Code\n1,43698.28,$5\n2,"$1,210",a\n3,$55,b\n4,"$2,679,161.50",c\n5,-$7,d\n'
+    fields = [Field("id", "Id", "integer"), Field("cost", "Cost", "number"), Field("code", "Code")]
+    t = normalise(make_dataset(fields), make_manifest(data), data)
+    rows = t.table.to_pylist()
+    assert [r["cost"] for r in rows] == [43698.28, 1210.0, 55.0, 2679161.5, -7.0]
+    # A string keeps its dollar sign.
+    assert rows[0]["code"] == "$5"
+    for bad in (b"Id,Cost\n1,$ 5\n", b"Id,Cost\n1,US$5\n", b'Id,Cost\n1,"$1,21"\n'):
+        with pytest.raises(NormaliseError, match="cannot type as number"):
+            normalise(make_dataset(fields[:2]), make_manifest(bad), bad)
+
+
 def test_a_date_may_come_in_any_of_several_declared_formats() -> None:
     data = b"Id,When\n1,2023-07-01\n2,1/07/2023 12:00:00 AM\n3,\n"
     fields = [

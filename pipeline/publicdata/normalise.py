@@ -542,17 +542,20 @@ def _examples(arr: Arr, mask: Arr, n: int = 5) -> list[str]:
 
 
 THOUSANDS = r"^-?\d{1,3}(,\d{3})+(\.\d+)?$"
+DOLLARS = r"^-?\$(\d+|\d{1,3}(,\d{3})+)(\.\d+)?$"
 
 
 def _plain_number(arr: Arr) -> Arr:
-    """A figure a publisher wrote with thousands separators, 19,918, as 19918.
+    """A figure a publisher wrote with thousands separators or a dollar sign, as the number.
 
-    Only a cell that is wholly such a figure is touched.
+    19,918 is read as 19918 and $1,210 as 1210. Only a cell that is wholly such a figure is touched.
     """
     grouped = fill_null(pc.match_substring_regex(arr, THOUSANDS), fill=False)
-    if not pc.any(grouped).as_py():
+    dollars = fill_null(pc.match_substring_regex(arr, DOLLARS), fill=False)
+    written = pc.or_(grouped, dollars)
+    if not pc.any(written).as_py():
         return arr
-    out: Arr = pc.if_else(grouped, pc.replace_substring(arr, ",", ""), arr)
+    out: Arr = pc.if_else(written, pc.replace_substring_regex(arr, r"[$,]", ""), arr)
     return out
 
 
