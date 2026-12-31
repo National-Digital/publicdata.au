@@ -160,27 +160,35 @@ fields:
   type: string
 - name: create_date_pfi
   label: Feature created
-  source: create_date_pfi
+  source: pfi_created
   type: string
   description: The timestamp the service gives, kept as its text.
+  was:
+  - create_date_pfi
 - name: superceded_pfi
   label: Superseded identifier
-  source: superceded_pfi
+  source: pfi_old
   type: integer
+  was:
+  - superceded_pfi
 - name: create_date_ufi
   label: Record created
-  source: create_date_ufi
+  source: ufi_created
   type: string
   description: The timestamp the service gives, kept as its text.
+  was:
+  - create_date_ufi
 - name: feature_ufi
   label: Feature record identifier
   source: feature_ufi
   type: integer
 - name: feature_create_date_ufi
   label: Feature record created
-  source: feature_create_date_ufi
+  source: feature_ufi_created
   type: string
   description: The timestamp the service gives, kept as its text.
+  was:
+  - feature_create_date_ufi
 - name: longitude
   label: Longitude
   source: (longitude)

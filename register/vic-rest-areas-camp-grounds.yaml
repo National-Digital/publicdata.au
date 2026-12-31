@@ -166,13 +166,17 @@ fields:
   type: string
 - name: create_date_pfi
   label: Feature created
-  source: create_date_pfi
+  source: pfi_created
   type: string
   description: The timestamp the service gives, kept as its text.
+  was:
+  - create_date_pfi
 - name: superceded_pfi
   label: Superseded identifier
-  source: superceded_pfi
+  source: pfi_old
   type: integer
+  was:
+  - superceded_pfi
 - name: longitude
   label: Longitude
   source: (longitude)
@@ -188,6 +192,10 @@ omit:
   create_date_ufi: The date Vicmap issued the current version of the record. Vicmap issued 1,546 of the 2,261
     records in October 2026, and keeping the date would make a new version for a reload that changes nothing
     about the site.
+  ufi_created: The date Vicmap issued the current version of the record. Vicmap issued 1,546 of the 2,261
+    records in October 2026, and keeping the date would make a new version for a reload that changes nothing
+    about the site.
   feature_create_date_ufi: A copy of create_date_ufi in every row but one.
+  feature_ufi_created: A copy of ufi_created in every row but one.
   auth_org_verified: The date Vicmap last checked the responsible authority, which moves with a record review
     that changes nothing about the site.
