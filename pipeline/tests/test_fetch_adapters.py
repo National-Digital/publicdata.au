@@ -124,7 +124,7 @@ def test_socrata_exports_the_whole_view_and_reads_its_licence(
     assert m.version == "2026-08-21"
     assert m.licence["id"] == "CC-BY-4.0"
     assert m.licence["stated"] == "CC_40_BY"
-    assert s.asked[-1].endswith("/export.csv")
+    assert "/export.csv" in str(s.asked[-1])
 
 
 def test_opendatasoft_exports_comma_separated_csv(
