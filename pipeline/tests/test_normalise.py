@@ -189,6 +189,27 @@ def test_a_column_first_published_later_is_null_before_its_since_version() -> No
         normalise(ds, make_manifest(old, version="2026-11-01"), old)
 
 
+def test_a_column_the_publisher_dropped_is_null_from_its_until_version() -> None:
+    fields = [Field("id", "ID", "integer"), Field("globalid", "GlobalID", until="2026-11-26")]
+    ds = make_dataset(fields, key=("id",))
+    old = b"ID,GlobalID\n1,{a1}\n"
+    got = normalise(ds, make_manifest(old, version="2026-10-29"), old)
+    assert got.table.to_pylist() == [{"id": 1, "globalid": "{a1}"}]
+    assert "publicdata:until" not in table_schema(got)["fields"][1]  # type: ignore[index, operator]
+    new = b"ID\n1\n2\n"
+    got = normalise(ds, make_manifest(new, version="2026-11-26"), new)
+    assert got.table.to_pylist() == [{"id": 1, "globalid": None}, {"id": 2, "globalid": None}]
+    assert got.table.schema.field("globalid").type == pa.string()
+    assert got.unknown_columns == []
+    schema = table_schema(got)
+    assert schema["fields"][1]["publicdata:until"]["version"] == "2026-11-26"  # type: ignore[index, call-overload]
+    with pytest.raises(NormaliseError, match=r"absent upstream: \['GlobalID'\]"):
+        normalise(ds, make_manifest(new, version="2026-11-25"), new)
+    # A later version that carries the column again publishes it.
+    got = normalise(ds, make_manifest(old, version="2026-12-24"), old)
+    assert got.table.to_pylist() == [{"id": 1, "globalid": "{a1}"}]
+
+
 def test_a_moved_header_row_is_read_from_each_versions_own_row() -> None:
     src = Source(
         adapter="ckan-resource", url="u", header_row=1, header_row_before=(("2026-10-30", 2),)

@@ -245,6 +245,17 @@ def _since(f: Field) -> JSONObject:
     return {"publicdata:since": {"version": f.since, "note": note}}
 
 
+def _until(f: Field, version: str) -> JSONObject:
+    """The schema's word on a column the source stopped carrying, from the version that lacks it.
+
+    An earlier version's schema says nothing, so its file stays as it was published.
+    """
+    if not f.until or version < f.until:
+        return {}
+    note = f"The source stopped carrying this column in version {f.until}. It is null from that version on."
+    return {"publicdata:until": {"version": f.until, "note": note}}
+
+
 def table_schema(tbl: Table) -> JSONObject:  # noqa: C901 - one branch per field type
     ds = tbl.dataset
     used = {p["layer"]: p for p in tbl.places}
@@ -269,6 +280,7 @@ def table_schema(tbl: Table) -> JSONObject:  # noqa: C901 - one branch per field
         if f.note:
             d["publicdata:note"] = f.note
         d |= _since(f)
+        d |= _until(f, tbl.manifest.version)
         fields.append(d)
     if "suppressed" in tbl.table.column_names:
         fields.append(
