@@ -56,7 +56,7 @@ source:
   adapter: ckan-resource
   portal: https://data.nsw.gov.au/data
   package: 2-nsw-boat-registrations-and-licences
-  resource: 9218bde0-4d3d-4a50-a54a-f335fda8756d
+  resource_match: ^NSW Boat Licences & Registrations by Display Name and Postcode$
   url: https://data.nsw.gov.au/data/dataset/2-nsw-boat-registrations-and-licences
   cadence: monthly
 wide:
