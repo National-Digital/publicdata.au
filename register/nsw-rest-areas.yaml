@@ -8,6 +8,7 @@ example:
   metric: count
   label: Rest areas in each category
 order: 531
+rebuild: 1
 search_title: NSW rest areas map with toilets and facilities (Transport for NSW)
 also_known_as:
 - NSW Rest Areas
@@ -27,6 +28,8 @@ faq:
   a: One rest area in New South Wales, with its rest area number, name, road, suburb, local government area
     and region, its category and the vehicles it takes, its status, its latitude and longitude, the number of
     toilets and the facilities the publisher records there.
+- q: Which column identifies a rest area between releases?
+  a: The rest area number identifies a rest area, and it stays the same from one release to the next.
 - q: Who manages these rest areas?
   a: The list covers rest areas managed by Transport for NSW and by other authorities, including local
     councils and the National Parks and Wildlife Service. The responsible authority column names the manager
@@ -343,6 +346,6 @@ fields:
 omit:
   cartodb_id: A row number the publisher's hosting platform assigns to each row.
   _ds_write_method: A marker the publisher's hosting platform writes, empty in every row.
-  guid: A checksum column the publisher leaves empty.
+  guid: The publisher's Guide Posts yes/no field, which is empty in every row.
   link_no: The publisher's internal road network link number.
   ne_unique: The publisher's internal road network element identifiers.
