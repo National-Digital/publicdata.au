@@ -60,7 +60,7 @@ source:
   portal: https://data.sa.gov.au/data
   package: dogs and cats online data
   package_match: ^dogs-and-cats-online-data-\d{4}-\d{4}$
-  resource_match: ^DATA_SA_Incidents
+  resource_match: ^(DATA_SA_)?Incidents[ _]
   url: https://data.sa.gov.au/data/dataset/dogs-and-cats-online-data-2024-2025
   cadence: yearly
 partition_by:
