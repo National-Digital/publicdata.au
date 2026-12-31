@@ -66,7 +66,8 @@ geometry:
   crs_note: Shapes in GDA2020 (EPSG:7844), from the GDA2020 layer the publisher ships beside a GDA94 copy.
   maxzoom: 10
 key:
-- suburb_number
+- suburb
+- postcode
 row_label: Suburbs
 fields:
 - name: suburb
@@ -82,6 +83,9 @@ fields:
   label: Suburb number
   source: suburb_num
   type: integer
+  description: The publisher gives the same number to two suburbs in three places, Hackham and Onkaparinga
+    Heights, Mil-Lel and Worrolong, and Billeroo West and Mulyungarie, so the suburb and postcode
+    together identify a row.
 - name: legal_start
   label: Legal start date
   source: legalstart
@@ -89,3 +93,4 @@ fields:
 omit:
   shape_Leng: The perimeter in degrees from the publisher's GIS; the shape carries it.
   shape_Area: The area in square degrees from the publisher's GIS; the shape carries it.
+rebuild: 1
