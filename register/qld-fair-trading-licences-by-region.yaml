@@ -69,6 +69,8 @@ source:
   header_row: 1
   header_row_before:
     '2026-10-30': 2
+omit:
+  Validation: A check column the office added in its 30 September 2026 file. It repeats the Grand Total in every row.
 key:
 - licence_type
 row_label: Types

@@ -19,7 +19,7 @@ keywords:
 faq:
 - q: What is in each row?
   a: Each row is one regional bus contract area outside South East Queensland and its operator, with a point
-    for the town and the number of passenger trips in each financial year from 2012/13 to 2022/23.
+    for the town and the number of passenger trips in each financial year from 2012/13 to 2025/26.
 - q: Is there a breakdown by route?
   a: The publisher also gives one file per contract area with patronage by route. Those files are on the same
     portal page and are not part of this table.
@@ -28,10 +28,10 @@ faq:
     that ended or a ticketing problem. Read the Regional Bus Patronage Notes file on the portal page before
     comparing years.
 summary: Passenger trips on each regional urban bus service in Queensland outside the south-east, by contract
-  area and operator, for each financial year from 2012/13 to 2022/23.
+  area and operator, for each financial year from 2012/13 to 2025/26.
 description: 'One row per regional urban bus contract area and operator in Queensland outside South East Queensland,
   with the latitude and longitude of the town and the number of passenger trips in each financial year from
-  2012/13 to 2022/23. Each financial year is its own column, as the publisher lays it out.
+  2012/13 to 2025/26. Each financial year is its own column, as the publisher lays it out.
 
 
   The publisher''s notes file on the same page records part-year figures and operator changes.
@@ -60,7 +60,7 @@ source:
   resource: 08ee7c48-a6b3-4ac9-b5c2-da50c159c14f
   url: https://www.data.qld.gov.au/dataset/qconnect-urban-bus-patronage
   encoding: utf-8-sig
-  cadence: annually, last updated for 2022/23
+  cadence: annually, last updated for 2025/26
 key:
 - region
 - operator
@@ -132,3 +132,19 @@ fields:
   label: Trips 2022/23
   source: 2022/23
   type: integer
+- name: trips_2023_24
+  label: Trips 2023/24
+  source: 2023/24
+  type: integer
+  since: '2026-11-05'
+- name: trips_2024_25
+  label: Trips 2024/25
+  source: 2024/25
+  type: integer
+  since: '2026-11-05'
+- name: trips_2025_26
+  label: Trips 2025/26
+  source: 2025/26
+  type: integer
+  since: '2026-11-05'
+rebuild: 1
