@@ -171,3 +171,4 @@ fields:
   type: number
   description: 'Retail deposit and investment rates; Banks'' term deposits ($10000); Average rate (all
     terms). Units: Per cent per annum. RBA series FRDIRBTD10KAR, source RBA.'
+rebuild: 1

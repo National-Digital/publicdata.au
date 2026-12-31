@@ -130,3 +130,4 @@ fields:
   source: (cell)
   type: integer
   description: People who received support in the month.
+rebuild: 1
