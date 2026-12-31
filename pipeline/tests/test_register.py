@@ -113,6 +113,15 @@ def test_header_row_before_gives_each_version_its_own_header_row() -> None:
             parse(_raw(source={"url": "u", "header_row_before": bad}), "x")
 
 
+def test_sheet_match_is_a_pattern_and_stands_in_place_of_a_sheet() -> None:
+    s = parse(_raw(source={"url": "u", "sheet_match": "-quarter$"}), "x").source
+    assert (s.sheet, s.sheet_match) == ("", "-quarter$")
+    with pytest.raises(RegisterError, match="not a valid pattern"):
+        parse(_raw(source={"url": "u", "sheet_match": "("}), "x")
+    with pytest.raises(RegisterError, match="a sheet or a sheet_match, not both"):
+        parse(_raw(source={"url": "u", "sheet": "Data", "sheet_match": "^Data$"}), "x")
+
+
 def test_live_needs_the_search_fields(tmp_path: Path) -> None:
     live = _raw(
         status="live",

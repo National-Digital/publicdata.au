@@ -72,7 +72,7 @@ source:
   resource_match: Public dental waiting list
   url: https://www.data.qld.gov.au/dataset/public-dental-waiting-lists-2025-2026
   cadence: quarterly
-  sheet: Data
+  sheet_match: ^Data$|-quarter-oral-health$
 key:
 - clinic_id
 - wait_list
@@ -82,18 +82,24 @@ row_label: Clinic waiting lists
 fields:
 - name: date
   label: Waiting as at
-  source: date
+  source: Date
   type: date
   date_format: '%Y-%m-%d'
   description: The date the waiting counts were taken, the last day of the quarter.
+  was:
+  - date
 - name: clinic_id
   label: Clinic ID
-  source: clinicID
+  source: ClinicID
   type: integer
+  was:
+  - clinicID
 - name: clinic_name
   label: Clinic
-  source: clinicName
+  source: ClinicName
   type: string
+  was:
+  - clinicName
 - name: hospital_and_health_service
   label: Hospital and Health Service
   source: Hospital and Health Service

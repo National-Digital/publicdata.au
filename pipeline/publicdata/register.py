@@ -50,6 +50,7 @@ if TYPE_CHECKING:
         as_at_regex: object
         release_regex: object
         sheet: object
+        sheet_match: object
         header_row: int
         package_match: object
         resource_match: object
@@ -488,6 +489,8 @@ class Source:
     as_at_regex: str = ""
     release_regex: str = ""
     sheet: str = ""
+    # A sheet the publisher renames each release, found by pattern; exactly one sheet matches.
+    sheet_match: str = ""
     header_row: int = 1
     # A publisher that adds a file (or a package) for each release instead of replacing one is
     # followed by name: the newest match is fetched.
@@ -522,6 +525,19 @@ class Source:
     def header_row_for(self, version: str) -> int:
         """The header row of the source file of one version."""
         return next((r for v, r in self.header_row_before if version < v), self.header_row)
+
+
+def _sheet_match(src: RawSource, ctx: str) -> str:
+    pattern = str(src.get("sheet_match", ""))
+    if pattern and src.get("sheet"):
+        msg = f"{ctx}: source names a sheet or a sheet_match, not both"
+        raise RegisterError(msg)
+    try:
+        re.compile(pattern)
+    except re.error as e:
+        msg = f"{ctx}: source.sheet_match is not a valid pattern: {e}"
+        raise RegisterError(msg) from e
+    return pattern
 
 
 def _header_rows_before(raw: object, ctx: str) -> tuple[tuple[str, int], ...]:
@@ -766,6 +782,7 @@ def parse(raw: RawEntry, ctx: str) -> Dataset:  # noqa: C901, PLR0912, PLR0915 -
         as_at_regex=str(src.get("as_at_regex", "")),
         release_regex=str(src.get("release_regex", "")),
         sheet=str(src.get("sheet", "")),
+        sheet_match=_sheet_match(src, ctx),
         header_row=int(src.get("header_row", 1)),
         package_match=str(src.get("package_match", "")),
         resource_match=str(src.get("resource_match", "")),
