@@ -88,15 +88,6 @@ def test_since_is_a_version_date_and_not_on_a_key() -> None:
         parse(_raw(fields=[{"name": "a", "source": "A", "since": "2026-10-24"}], key=["a"]), "x")
 
 
-def test_sheet_match_is_a_pattern_and_stands_in_place_of_a_sheet() -> None:
-    s = parse(_raw(source={"url": "u", "sheet_match": "-quarter$"}), "x").source
-    assert (s.sheet, s.sheet_match) == ("", "-quarter$")
-    with pytest.raises(RegisterError, match="not a valid pattern"):
-        parse(_raw(source={"url": "u", "sheet_match": "("}), "x")
-    with pytest.raises(RegisterError, match="a sheet or a sheet_match, not both"):
-        parse(_raw(source={"url": "u", "sheet": "Data", "sheet_match": "^Data$"}), "x")
-
-
 def test_header_row_before_gives_each_version_its_own_header_row() -> None:
     before = {"2026-10-30": 2, "2025-01-01": 3}
     s = parse(_raw(source={"url": "u", "header_row": 1, "header_row_before": before}), "x").source
@@ -104,6 +95,15 @@ def test_header_row_before_gives_each_version_its_own_header_row() -> None:
     for bad in ({"October 2026": 2}, {"2026-10-30": 0}, {"2026-10-30": "2"}, [2], {}):
         with pytest.raises(RegisterError, match="header_row_before"):
             parse(_raw(source={"url": "u", "header_row_before": bad}), "x")
+
+
+def test_sheet_match_is_a_pattern_and_stands_in_place_of_a_sheet() -> None:
+    s = parse(_raw(source={"url": "u", "sheet_match": "-quarter$"}), "x").source
+    assert (s.sheet, s.sheet_match) == ("", "-quarter$")
+    with pytest.raises(RegisterError, match="not a valid pattern"):
+        parse(_raw(source={"url": "u", "sheet_match": "("}), "x")
+    with pytest.raises(RegisterError, match="a sheet or a sheet_match, not both"):
+        parse(_raw(source={"url": "u", "sheet": "Data", "sheet_match": "^Data$"}), "x")
 
 
 def test_live_needs_the_search_fields(tmp_path: Path) -> None:

@@ -69,6 +69,11 @@ def test_xlsx_finds_a_renamed_sheet_by_pattern_when_exactly_one_matches() -> Non
         normalise.read_xlsx(workbook(), "", 4, "t")
 
 
+def test_the_words_above_the_header_come_from_the_sheet_the_pattern_finds() -> None:
+    assert "Data current to June 2026" in fetch.workbook_head(workbook(), "", 4, "^Data$")
+    assert fetch.workbook_head(workbook(), "", 4) == "ignore me"
+
+
 def test_declared_unknown_markers_become_null_and_others_still_fail() -> None:
     t = normalise.read_xlsx(workbook(), "Data", 4)
     speed, _ = normalise.convert(
