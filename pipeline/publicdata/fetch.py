@@ -770,7 +770,7 @@ def socrata_view(
         ds,
         store_dir,
         s,
-        f"{base}/api/views/{ds.source.package}/rows.csv?accessType=DOWNLOAD",
+        f"{base}/api/v3/views/{ds.source.package}/export.csv",
         _changed(ds, view.get("rowsUpdatedAt") or view.get("viewLastModified"), 1),
         filename=f"{ds.source.package}.csv",
         source={
