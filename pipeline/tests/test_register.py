@@ -464,6 +464,30 @@ def test_a_database_entry_is_checked_for_its_pattern_references_and_shape() -> N
         parse(bad, "x")
 
 
+def test_a_database_tables_until_is_a_date_that_nothing_staying_reads() -> None:
+    bad = _database()
+    bad["tables"][0]["until"] = "November 2026"
+    with pytest.raises(RegisterError, match="not a version date"):
+        parse(bad, "x")
+    bad = _database()
+    bad["tables"][1]["until"] = "2026-11-16"
+    with pytest.raises(RegisterError, match="thing needs an until no later"):
+        parse(bad, "x")
+    bad["tables"][0]["until"] = "2026-12-01"
+    with pytest.raises(RegisterError, match="thing needs an until no later"):
+        parse(bad, "x")
+    bad["tables"][0]["until"] = "2026-11-16"
+    with pytest.raises(RegisterError, match="reads thing, which has until"):
+        parse(bad, "x")
+    bad["views"] = []
+    ds = parse(bad, "x")
+    assert ds.at("2026-11-15") is ds
+    later = ds.at("2026-11-16")
+    assert (later.tables, later.field_count) == ((), 0)
+    assert [t.name for t in later.gone] == ["thing", "kind_aut"]
+    assert later.at("2026-08-17") == ds
+
+
 def test_a_licence_with_a_condition_is_open_and_states_it() -> None:
     assert set(LICENCE_CONDITIONS) <= set(OPEN_LICENCES)
     ds = parse(_raw(licence={"id": "OPEN-GNAF-EULA"}), "x")

@@ -46,8 +46,9 @@ keywords:
 - Australia
 row_label: Rows
 summary: 'Every physical address in Australia with its geocode, street, locality, postcode and mesh block,
-  as Geoscape''s quarterly G-NAF release: 37 related tables with about 131 million rows in all, including
-  about 17 million addresses, served as one DuckDB database and one Parquet file per table.'
+  as Geoscape''s quarterly G-NAF release of related tables, including about 17 million addresses, served
+  as one DuckDB database and one Parquet file per table. Releases from November 2026 have 35 tables and
+  earlier releases have 37.'
 description: |-
   G-NAF is the Geocoded National Address File, the address database Geoscape Australia builds from the address data of the states, territories and the Commonwealth and publishes each quarter on data.gov.au. Each release is a set of pipe-separated files that make up a relational database: addresses, the sites and geocodes behind them, aliases, streets, localities, states and the ABS mesh block each address falls in, with lookup tables for every code.
 
@@ -67,9 +68,9 @@ faq:
     with every field and the keys into the other tables. Every code column has a lookup table ending in
     _aut.
 - q: Why is there no CSV or Excel file?
-  a: A release is 37 tables and about 131 million rows, which is not one spreadsheet. The DuckDB file
-    holds every table and attaches over HTTPS, and each table is also a Parquet file that pandas, R, Spark
-    and DuckDB read directly. The publisher's pipe-separated files are beside every version as source.zip.
+  a: A release is dozens of tables, and the August 2026 release has about 131 million rows, which is not
+    one spreadsheet. The DuckDB file holds every table and attaches over HTTPS, and each table is also
+    a Parquet file that pandas, R, Spark and DuckDB read directly. The publisher's pipe-separated files are beside every version as source.zip.
 - q: Does it include G-NAF Core?
   a: No. G-NAF Core is a flattened single-table cut Geoscape publishes on its own site. The address view
     here serves the same purpose from the full release.
@@ -887,6 +888,7 @@ tables:
     description: The ABS 2021 mesh block code.
 - name: address_mesh_block_2016
   source: ADDRESS_MESH_BLOCK_2016
+  until: '2026-11-16'
   description: The ABS 2016 mesh block each address falls in, with how the match was made.
   key:
   - address_mesh_block_2016_pid
@@ -920,6 +922,7 @@ tables:
     references: mb_2016.mb_2016_pid
 - name: mb_2016
   source: MB_2016
+  until: '2026-11-16'
   description: The ABS 2016 mesh block codes referred to by address_mesh_block_2016.
   key:
   - mb_2016_pid

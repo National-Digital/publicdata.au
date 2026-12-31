@@ -723,6 +723,12 @@ rule carries `# nolint: <linter>. <reason>`.
   follows the edit from the next deploy, which writes each copy again in R2. Each copy records
   its own order in its footer (`sorting_columns`), so a reader takes the order from the file.
   None of the three applies to a `kind: database` entry.
+- A database table's `until` is the date of the first version whose archive no longer carries it,
+  for a table the publisher drops partway through a dataset's history. A version dated before it
+  fails without the table's member, and a version on or after it is built without the table and
+  fails if the archive still has the member. A table that references one with `until` needs an
+  `until` no later, and a view cannot read one. Adding `until` for a date after every published
+  version changes none of their files, so it needs no `rebuild`.
 - The fetch checks every `int32` field against a new version before it stores it, and holds the
   dataset with an error naming the field when a value does not fit. Before declaring `int32` on
   a field, run `python -m publicdata register validate`, which checks the stored versions whose

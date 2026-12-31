@@ -78,6 +78,20 @@ def members(ds: Dataset, names: list[str]) -> dict[str, list[str]]:
     return out
 
 
+def _expected(ds: Dataset, names: list[str], version: str) -> dict[str, list[str]]:
+    """The members by upstream table, holding every table this version has and none it dropped."""
+    by_source = members(ds, names)
+    missing = [t.source for t in ds.tables if t.source not in by_source]
+    if missing:
+        msg = f"{ds.slug}: the archive has no member for {missing}"
+        raise NormaliseError(msg)
+    back = [t.source for t in ds.gone if t.source in by_source]
+    if back:
+        msg = f"{ds.slug}: {version} has a member for {back}, which the register's until says it no longer carries"
+        raise NormaliseError(msg)
+    return by_source
+
+
 def _header(z: zipfile.ZipFile, member: str, encoding: str, delimiter: str) -> list[str]:
     with z.open(member) as f:
         line = f.readline().decode(encoding).lstrip("﻿").rstrip("\r\n")
@@ -260,17 +274,14 @@ def build_database(  # noqa: PLR0915 - a database's build steps, read in order
         msg = f"{ds.slug}: a database source is a zip, not .{m.ext}"
         raise NormaliseError(msg)
     db = ds.database_spec()
+    ds = ds.at(m.version)
     (vdir / "tables").mkdir(parents=True, exist_ok=True)
     out = DatabaseOut(0, {})
     with zipfile.ZipFile(src) as z, tempfile.TemporaryDirectory(prefix="publicdata-db-") as tmpdir:
         tmp = Path(tmpdir)
-        by_source = members(ds, z.namelist())
+        by_source = _expected(ds, z.namelist(), m.version)
         declared = {t.source for t in ds.tables}
         out.unknown_tables = sorted(s for s in by_source if s not in declared)
-        missing = [t.source for t in ds.tables if t.source not in by_source]
-        if missing:
-            msg = f"{ds.slug}: the archive has no member for {missing}"
-            raise NormaliseError(msg)
         con = duckdb_connect(vdir / "data.duckdb", None, threads=None)
         try:
             con.execute(f"SET memory_limit = '{MEMORY_LIMIT}'")

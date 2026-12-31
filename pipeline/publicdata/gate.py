@@ -407,7 +407,7 @@ def checked(  # noqa: C901, PLR0912, PLR0915 - one check per rule the gate holds
                 "data.duckdb",
                 "schema.json",
                 "schema.sql",
-                *(f"tables/{t.name}.parquet" for t in ds.tables),
+                *(f"tables/{t.name}.parquet" for t in ds.at(version).tables),
             )
         elif m.get("whole", True) is False:
             # Written as parts alone: the DuckDB file over them, and each part this version wrote.

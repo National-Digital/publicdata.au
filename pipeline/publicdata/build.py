@@ -327,11 +327,12 @@ def write_formats(tbl: Table, fmts: list[str], hdr: HeaderFor, vdir: Path) -> No
 
 
 def as_fetched(ds: Dataset, m: store.Manifest) -> Dataset:
-    """The entry as this version's fetch joined it: the spine layers its manifest pins.
+    """The entry as this version holds it: its tables, and the spine layers its manifest pins.
 
     A version fetched before an `enrich` edit keeps the layers and the fields it was joined with,
     and one whose manifest pins none was fetched unjoined and stays so.
     """
+    ds = ds.at(m.version)
     keys = tuple(p["layer"] for p in m.spine or [])
     if keys == ds.enrich:
         return ds
