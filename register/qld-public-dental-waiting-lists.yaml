@@ -73,6 +73,9 @@ source:
   url: https://www.data.qld.gov.au/dataset/public-dental-waiting-lists-2025-2026
   cadence: quarterly
   sheet_match: ^Data$|-quarter-oral-health$
+omit:
+  HHS_ID: A short code for the Hospital and Health Service, added in the June 2026 quarter file. The row
+    already names the service.
 key:
 - clinic_id
 - wait_list
