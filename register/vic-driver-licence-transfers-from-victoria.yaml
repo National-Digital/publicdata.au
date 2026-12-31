@@ -58,7 +58,7 @@ source:
   adapter: ckan-resource
   portal: https://discover.data.vic.gov.au
   package: quarterly-driver-licence-transfers-from-victoria
-  resource: 0770c646-487b-467a-b5d7-1dc9ecc82a9a
+  resource_match: ^Quarterly Driver Licence Transfers from Victoria$
   url: https://discover.data.vic.gov.au/dataset/quarterly-driver-licence-transfers-from-victoria
   cadence: quarterly
   encoding: utf-8-sig
