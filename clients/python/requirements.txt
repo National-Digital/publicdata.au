@@ -22,7 +22,7 @@ pandas-stubs==3.1.2.261202; python_version >= '3.11'
 pandas-stubs==2.3.3.260113; python_version < '3.11'  # renovate:ignore
 pathspec==1.1.1
 pluggy==1.7.0
-pyarrow==26.0.1; python_version >= '3.11'
+pyarrow==27.0.0; python_version >= '3.11'
 pyarrow==25.0.1; python_version < '3.11'  # renovate:ignore
 pyarrow-stubs==26.0.1.20261230
 pygments==2.21.1
