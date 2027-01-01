@@ -1,0 +1,21 @@
+slug: declared-hospitals
+title: Commonwealth declared hospitals, Australia
+status: backlog
+topics:
+- health
+order: 538
+summary: Public and private hospitals declared under the Private Health Insurance Act 2007, with
+  provider number, hospital class, street address, state and parent operator, published as XLSX.
+publisher:
+  name: Department of Health, Disability and Ageing
+  short: Health
+  jurisdiction: Cth
+  url: https://www.health.gov.au/
+licence:
+  id: CC-BY-4.0
+  reviewed: '2027-01-01'
+  evidence: https://www.health.gov.au/using-our-websites/copyright
+source:
+  adapter: none
+  url: https://www.health.gov.au/resources/publications/list-of-declared-hospitals
+planned: Needs an XLSX adapter for the periodically updated Commonwealth declared hospitals workbook.
