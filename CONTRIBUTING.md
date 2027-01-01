@@ -424,7 +424,9 @@ per group and each major raise in a pull request of its own. The groups are the 
 runner image, the pipeline's packages, the client's packages, the npm packages, R and its
 snapshot, and duckdb with the spatial extension's pin; Python, Node and uv each get their own.
 Security fixes come as soon as GitHub's advisories or the OSV database name them. The last two rows' tools are raised
-by hand, since a raise needs the new hash. A runner image raise must also change the Ubuntu codename
+by hand, since a raise needs the new hash. Renovate raises the exact pins in a `pyproject.toml` in
+the same pull request as its `requirements.txt`. The client's lines for Python below 3.11 are
+marked `renovate:ignore` and raised by hand, security fixes included. A runner image raise must also change the Ubuntu codename
 in the R snapshot's URL in `clients.yml`. Check a change to `renovate.json` with
 `npx --yes --package renovate@44.143.0 -- renovate-config-validator --strict`.
 
