@@ -2380,9 +2380,11 @@ def _md_twin_dataset(  # noqa: C901, PLR0912, PLR0913 - the page's sections in o
     lines += [
         "## What this site did to the data",
         "",
-        "Cells were typed, headers were renamed to snake_case and the encoding was made UTF-8. Rows were left alone. Nothing is derived. The publisher's file is beside every version as `source."
-        + m.ext
-        + "`.",
+        "Cells were typed, headers were renamed to snake_case and the encoding was made UTF-8. Rows were left alone. Nothing is derived. "
+        + (
+            ds.withholds(m.version)
+            or f"The publisher's file is beside every version as `source.{m.ext}`."
+        ),
         "",
         "## Improve this dataset",
         "",

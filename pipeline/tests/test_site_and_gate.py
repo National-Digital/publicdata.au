@@ -930,6 +930,9 @@ def test_a_withheld_source_is_left_out_listed_and_not_expected(
     assert "Its terms are unclear." in (out / "d" / slug / "index.html").read_text("utf-8")
     package = json.loads((out / "d" / slug / "datapackage.json").read_text("utf-8"))
     assert "source" not in {r["name"] for r in package["resources"]}
+    md = (out / "d" / slug / "index.md").read_text("utf-8")
+    assert "Nothing is derived. Its terms are unclear." in md
+    assert "source.csv`" not in md
     assert check(out, reg) == []
 
 
@@ -973,6 +976,7 @@ def test_a_source_withheld_from_a_date_keeps_the_versions_before(
     for page in pages(after, version):
         assert why not in page
         assert "source.csv" in page
+    assert "`source.csv`" in (after / "d" / slug / "index.md").read_text("utf-8")
 
     on, version = build(version)
     m = json.loads((on / "d" / slug / "v" / version / "manifest.json").read_text("utf-8"))
