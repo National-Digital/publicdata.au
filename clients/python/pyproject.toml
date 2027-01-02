@@ -23,7 +23,7 @@ geo = ["geopandas>=0.14", "pyogrio>=0.7"]
 dev = [
   "pytest>=8",
   "ruff==0.17.8",
-  "mypy==2.4.1",
+  "mypy==2.5.0",
   # pandas-stubs 3, pyarrow-stubs 26 and types-shapely 2.2 need Python 3.11; mypy runs on a newer Python and checks against 3.10.
   "pandas-stubs==3.1.2.261202; python_version >= '3.11'",
   "pyarrow-stubs==26.0.1.20261230; python_version >= '3.11'",
