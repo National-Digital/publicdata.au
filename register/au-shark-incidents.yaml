@@ -170,6 +170,14 @@ fields:
   label: Victim activity
   source: Victim.activity
   type: string
+- name: former_victim_activity
+  label: Former victim activity
+  source: Former.Victim.activity
+  type: string
+  since: '2026-12-04'
+  description: The activity under the database's earlier categories, such as boarding where victim_activity
+    now gives surfing, surf ski or body boarding. In most records it matches what victim_activity held
+    in the version of 2026-09-03. Blank where the publisher gives none.
 - name: fish_speared
   label: Fish speared?
   source: Fish.speared?
