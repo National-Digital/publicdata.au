@@ -82,6 +82,7 @@ if TYPE_CHECKING:
         was: list[object]
         since: object
         until: object
+        by_date: bool
 
     class RawUnpivot(TypedDict, total=False):
         headers: object
@@ -337,6 +338,8 @@ class Field:
     since: str = ""
     # The first version whose source no longer carries the column; it and later ones hold null.
     until: str = ""
+    # since and until also empty the field where the source has its column.
+    by_date: bool = False
 
     @property
     def display(self) -> str:
@@ -1223,6 +1226,14 @@ def _span(f: RawField, fctx: str) -> tuple[str, str]:
     return since, until
 
 
+def _by_date(f: RawField, fctx: str) -> bool:
+    v = f.get("by_date", False)
+    if not isinstance(v, bool) or (v and not (f.get("since") or f.get("until"))):
+        msg = f"{fctx}: by_date is true or false, and needs a since or an until"
+        raise RegisterError(msg)
+    return v
+
+
 def _fields(raw: list[RawField], ctx: str) -> list[Field]:
     fields = []
     seen = set()
@@ -1257,6 +1268,7 @@ def _fields(raw: list[RawField], ctx: str) -> list[Field]:
                 was=tuple(str(v) for v in f.get("was") or ()),
                 since=since,
                 until=until,
+                by_date=_by_date(f, fctx),
             )
         )
     labels = [f.display for f in fields]

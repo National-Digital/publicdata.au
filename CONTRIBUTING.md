@@ -654,6 +654,10 @@ rule carries `# nolint: <linter>. <reason>`.
   From that version on, `schema.json` gives the date under `publicdata:until`. A key or partition
   field cannot have `until`. The versions before it keep their files, so the entry needs no
   `rebuild`.
+- `by_date: true` on a field makes its `since` and `until` apply even where the source has the
+  column, for a column whose values a publisher starts writing in a form the field's type cannot
+  hold. One field ends with `until` and another, reading the same column, starts with `since` on the
+  same date. `schema.json` words its notes by the dates and says nothing about the source's columns.
 - When a publisher moves a file's header row, `source.header_row` gives the new row and
   `source.header_row_before` maps the first version with the new layout to the row before it, such as
   `'2026-10-30': 2`. Each stored version is then read from its own header row, so its files do not

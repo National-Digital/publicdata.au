@@ -91,9 +91,18 @@ fields:
 - name: incident_month
   label: Incident (m)onth
   source: Incident.month
+  type: integer
+  until: '2026-12-04'
+  by_date: true
+  description: The month as a number from 1 to 12, as the publisher wrote it before the version of 2026-12-04.
+    It is empty from that version on, where incident_month_name holds the month.
+- name: incident_month_name
+  label: Incident month name
+  source: Incident.month
   type: string
-  description: The month as the publisher writes it, which is a number from 1 to 12 in versions before 2026-12-04
-    and the month's name, such as January, from that version on.
+  since: '2026-12-04'
+  by_date: true
+  description: The month's name, such as January, as the publisher writes it from the version of 2026-12-04.
 - name: incident_year
   label: Incident year
   source: Incident.year
