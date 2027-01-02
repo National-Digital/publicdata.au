@@ -57,7 +57,7 @@ jobs:
       - id: py
         run: echo "version=$(cat .python-version)" >> "$GITHUB_OUTPUT"
         working-directory: .
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ steps.py.outputs.version }}
           activate-environment: true
@@ -101,11 +101,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           r-version: 4.6.2
           use-public-rspm: true
-      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           working-directory: clients/r
           # Exact versions, since .lintr turns on every linter and a new release would fail
@@ -127,7 +127,7 @@ jobs:
         run: |
           Rscript -e 'roxygen2::roxygenise()'
           git diff --exit-code -- man NAMESPACE DESCRIPTION || { echo "::error::run roxygen2::roxygenise() in clients/r and commit man/, NAMESPACE and DESCRIPTION"; exit 1; }
-      - uses: r-lib/actions/check-r-package@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/check-r-package@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         env:
           PUBLICDATA_LIVE: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && '1' || '' }}
         with:
@@ -151,7 +151,7 @@ jobs:
           persist-credentials: false
       - id: py
         run: echo "version=$(cat .python-version)" >> "$GITHUB_OUTPUT"
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ steps.py.outputs.version }}
       - name: Is this version on PyPI yet
