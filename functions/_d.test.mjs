@@ -318,6 +318,33 @@ test("a version's manifest withholds its source even when withheld.json cannot b
   }
 });
 
+test('no path reaches a withheld file where the raw store keeps it', async () => {
+  const asked = [];
+  const record = async (k) => {
+    asked.push(k);
+    return obj(k, 'src');
+  };
+  const e = {
+    ...fromEnv(() => Response.json([]), asWritten),
+    RAW: { get: record, head: record },
+  };
+  const { onRequestGet: fresh } = await import('./d/[[path]].js?withheld-keys');
+  for (const path of [
+    '/d/x/v/2026-12-04/source.xlsx',
+    '/d/_withheld/x/v/2026-12-04/source.xlsx',
+    '/d/%5Fwithheld/x/v/2026-12-04/source.xlsx',
+    '/d/x/v/2026-12-04/_withheld/source.xlsx',
+    '/d/x/latest/_withheld/x/2026-12-04/source.xlsx',
+    '/_withheld/x/2026-12-04/source.xlsx',
+    '/d/x/v/2026-09-03/source.xlsx',
+  ]) {
+    for (const method of ['GET', 'HEAD']) {
+      await fresh({ request: new Request(`https://publicdata.au${path}`, { method }), env: e });
+    }
+  }
+  assert.deepEqual([...new Set(asked)], ['x/2026-09-03/source.xlsx']);
+});
+
 test('the refusal of one source says so and points at its version', async () => {
   const listed = () => Response.json(['/d/x/v/2026-09-03/source.xlsx']);
   const { onRequestGet: fresh } = await import('./d/[[path]].js?listed');
