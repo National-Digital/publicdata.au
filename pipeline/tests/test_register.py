@@ -88,6 +88,22 @@ def test_since_is_a_version_date_and_not_on_a_key() -> None:
         parse(_raw(fields=[{"name": "a", "source": "A", "since": "2026-10-24"}], key=["a"]), "x")
 
 
+def test_until_is_a_version_date_after_since_and_not_on_a_key() -> None:
+    ds = parse(_raw(fields=[{"name": "a", "source": "A", "until": "2026-11-26"}]), "x")
+    assert ds.fields[0].until == "2026-11-26"
+    with pytest.raises(RegisterError, match="not a version date"):
+        parse(_raw(fields=[{"name": "a", "source": "A", "until": "November 2026"}]), "x")
+    with pytest.raises(RegisterError, match="cannot have until"):
+        parse(_raw(fields=[{"name": "a", "source": "A", "until": "2026-11-26"}], key=["a"]), "x")
+    with pytest.raises(RegisterError, match="is not after since"):
+        parse(
+            _raw(
+                fields=[{"name": "a", "source": "A", "since": "2026-10-24", "until": "2026-10-24"}]
+            ),
+            "x",
+        )
+
+
 def test_header_row_before_gives_each_version_its_own_header_row() -> None:
     before = {"2026-10-30": 2, "2025-01-01": 3}
     s = parse(_raw(source={"url": "u", "header_row": 1, "header_row_before": before}), "x").source
@@ -95,6 +111,15 @@ def test_header_row_before_gives_each_version_its_own_header_row() -> None:
     for bad in ({"October 2026": 2}, {"2026-10-30": 0}, {"2026-10-30": "2"}, [2], {}):
         with pytest.raises(RegisterError, match="header_row_before"):
             parse(_raw(source={"url": "u", "header_row_before": bad}), "x")
+
+
+def test_sheet_match_is_a_pattern_and_stands_in_place_of_a_sheet() -> None:
+    s = parse(_raw(source={"url": "u", "sheet_match": "-quarter$"}), "x").source
+    assert (s.sheet, s.sheet_match) == ("", "-quarter$")
+    with pytest.raises(RegisterError, match="not a valid pattern"):
+        parse(_raw(source={"url": "u", "sheet_match": "("}), "x")
+    with pytest.raises(RegisterError, match="a sheet or a sheet_match, not both"):
+        parse(_raw(source={"url": "u", "sheet": "Data", "sheet_match": "^Data$"}), "x")
 
 
 def test_live_needs_the_search_fields(tmp_path: Path) -> None:
@@ -437,6 +462,30 @@ def test_a_database_entry_is_checked_for_its_pattern_references_and_shape() -> N
     bad["tables"] = []
     with pytest.raises(RegisterError, match="field allow-list"):
         parse(bad, "x")
+
+
+def test_a_database_tables_until_is_a_date_that_nothing_staying_reads() -> None:
+    bad = _database()
+    bad["tables"][0]["until"] = "November 2026"
+    with pytest.raises(RegisterError, match="not a version date"):
+        parse(bad, "x")
+    bad = _database()
+    bad["tables"][1]["until"] = "2026-11-16"
+    with pytest.raises(RegisterError, match="thing needs an until no later"):
+        parse(bad, "x")
+    bad["tables"][0]["until"] = "2026-12-01"
+    with pytest.raises(RegisterError, match="thing needs an until no later"):
+        parse(bad, "x")
+    bad["tables"][0]["until"] = "2026-11-16"
+    with pytest.raises(RegisterError, match="reads thing, which has until"):
+        parse(bad, "x")
+    bad["views"] = []
+    ds = parse(bad, "x")
+    assert ds.at("2026-11-15") is ds
+    later = ds.at("2026-11-16")
+    assert (later.tables, later.field_count) == ((), 0)
+    assert [t.name for t in later.gone] == ["thing", "kind_aut"]
+    assert later.at("2026-08-17") == ds
 
 
 def test_a_licence_with_a_condition_is_open_and_states_it() -> None:

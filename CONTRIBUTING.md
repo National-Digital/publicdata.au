@@ -424,7 +424,9 @@ per group and each major raise in a pull request of its own. The groups are the 
 runner image, the pipeline's packages, the client's packages, the npm packages, R and its
 snapshot, and duckdb with the spatial extension's pin; Python, Node and uv each get their own.
 Security fixes come as soon as GitHub's advisories or the OSV database name them. The last two rows' tools are raised
-by hand, since a raise needs the new hash. A runner image raise must also change the Ubuntu codename
+by hand, since a raise needs the new hash. Renovate raises the exact pins in a `pyproject.toml` in
+the same pull request as its `requirements.txt`. The client's lines for Python below 3.11 are
+marked `renovate:ignore` and raised by hand, security fixes included. A runner image raise must also change the Ubuntu codename
 in the R snapshot's URL in `clients.yml`. Check a change to `renovate.json` with
 `npx --yes --package renovate@44.143.0 -- renovate-config-validator --strict`.
 
@@ -645,10 +647,20 @@ rule carries `# nolint: <linter>. <reason>`.
   other would. `schema.json` gives the date under `publicdata:since`. A key or partition field
   cannot have `since`. Adding a field with `since` to an entry with stored versions changes their
   files, so raise its `rebuild` in the same pull request.
+- A field's `until` is the date of the first version whose source no longer carries its column,
+  for a column the publisher drops partway through a dataset's history. That version and every
+  later one hold the column as null, and a version dated before it whose source lacks the column
+  fails as any other would. A later version that carries the column again publishes it.
+  From that version on, `schema.json` gives the date under `publicdata:until`. A key or partition
+  field cannot have `until`. The versions before it keep their files, so the entry needs no
+  `rebuild`.
 - When a publisher moves a file's header row, `source.header_row` gives the new row and
   `source.header_row_before` maps the first version with the new layout to the row before it, such as
   `'2026-10-30': 2`. Each stored version is then read from its own header row, so its files do not
   change.
+- When a publisher renames a workbook's sheet from one release to the next, `source.sheet_match`
+  gives a pattern in place of `source.sheet`, such as `^Data$|-quarter-oral-health$`. Exactly one
+  sheet of each version's workbook must match it, and a version where none or several match fails.
 - An XML file is read one row per element named in `source.record`: its attributes as `@name`, each
   child's text by the child's name, and a child that repeats joined by ` | `.
 - A JSON file that is not GeoJSON is read one row per object in the list at the dotted path in
@@ -713,6 +725,12 @@ rule carries `# nolint: <linter>. <reason>`.
   follows the edit from the next deploy, which writes each copy again in R2. Each copy records
   its own order in its footer (`sorting_columns`), so a reader takes the order from the file.
   None of the three applies to a `kind: database` entry.
+- A database table's `until` is the date of the first version whose archive no longer carries it,
+  for a table the publisher drops partway through a dataset's history. A version dated before it
+  fails without the table's member, and a version on or after it is built without the table and
+  fails if the archive still has the member. A table that references one with `until` needs an
+  `until` no later, and a view cannot read one. Adding `until` for a date after every published
+  version changes none of their files, so it needs no `rebuild`.
 - The fetch checks every `int32` field against a new version before it stores it, and holds the
   dataset with an error naming the field when a value does not fit. Before declaring `int32` on
   a field, run `python -m publicdata register validate`, which checks the stored versions whose

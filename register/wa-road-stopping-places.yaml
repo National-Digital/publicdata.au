@@ -38,7 +38,8 @@ summary: The road stopping places and rest areas on Western Australia's state ro
 description: The Road Stopping Places layer of Main Roads Western Australia, read from the layer on the publisher's
   own map service. Each row is one stopping place on a state road, with the road and straight line kilometre, the local
   government area and region, the rest area type and name, the 24 hour stay rule, the surface and the facilities
-  the publisher records, the publisher's GlobalID for the site, and the point's longitude and latitude.
+  the publisher records, and the point's longitude and latitude. Versions before 2026-11-29 also carry the
+  publisher's GlobalID for the site.
 publisher:
   name: Main Roads Western Australia
   short: Main Roads WA
@@ -95,9 +96,11 @@ fields:
   label: Global id
   source: GlobalID
   type: string
+  until: '2026-11-29'
   description: The publisher issues a new GlobalID for every site each time it republishes the layer,
     so a site's GlobalID differs from one version to the next. The road, start straight line kilometre,
-    carriageway and cross section position together identify a site.
+    carriageway and cross section position together identify a site. The layer stopped carrying a GlobalID in
+    the version of 29 November 2026, and the column is null from that version on.
 - name: road
   label: Road number
   source: ROAD
@@ -262,4 +265,4 @@ fields:
   label: Route network element id
   source: ROUTE_NE_ID
   type: number
-rebuild: 2
+rebuild: 3

@@ -50,6 +50,7 @@ if TYPE_CHECKING:
         as_at_regex: object
         release_regex: object
         sheet: object
+        sheet_match: object
         header_row: int
         package_match: object
         resource_match: object
@@ -80,6 +81,7 @@ if TYPE_CHECKING:
         references: object
         was: list[object]
         since: object
+        until: object
 
     class RawUnpivot(TypedDict, total=False):
         headers: object
@@ -109,6 +111,7 @@ if TYPE_CHECKING:
         description: object
         fields: list[RawField]
         key: list[object]
+        until: object
 
     class RawView(TypedDict, total=False):
         name: object
@@ -332,6 +335,8 @@ class Field:
     was: tuple[str, ...] = ()
     # The first version whose source carries the column; earlier versions hold it as null.
     since: str = ""
+    # The first version whose source no longer carries the column; it and later ones hold null.
+    until: str = ""
 
     @property
     def display(self) -> str:
@@ -412,6 +417,8 @@ class TableSpec:
     fields: tuple[Field, ...]
     description: str = ""
     key: tuple[str, ...] = ()
+    # The first version whose archive no longer carries the table.
+    until: str = ""
 
     def field(self, name: str) -> Field:
         for f in self.fields:
@@ -485,6 +492,8 @@ class Source:
     as_at_regex: str = ""
     release_regex: str = ""
     sheet: str = ""
+    # A sheet the publisher renames each release, found by pattern; exactly one sheet matches.
+    sheet_match: str = ""
     header_row: int = 1
     # A publisher that adds a file (or a package) for each release instead of replacing one is
     # followed by name: the newest match is fetched.
@@ -519,6 +528,19 @@ class Source:
     def header_row_for(self, version: str) -> int:
         """The header row of the source file of one version."""
         return next((r for v, r in self.header_row_before if version < v), self.header_row)
+
+
+def _sheet_match(src: RawSource, ctx: str) -> str:
+    pattern = str(src.get("sheet_match", ""))
+    if pattern and src.get("sheet"):
+        msg = f"{ctx}: source names a sheet or a sheet_match, not both"
+        raise RegisterError(msg)
+    try:
+        re.compile(pattern)
+    except re.error as e:
+        msg = f"{ctx}: source.sheet_match is not a valid pattern: {e}"
+        raise RegisterError(msg) from e
+    return pattern
 
 
 def _header_rows_before(raw: object, ctx: str) -> tuple[tuple[str, int], ...]:
@@ -622,6 +644,8 @@ class Dataset:
     kind: Kind = "table"
     database: Database | None = None
     tables: tuple[TableSpec, ...] = ()
+    # Every table the entry declares, when `tables` holds only one version's.
+    every: tuple[TableSpec, ...] = field(default=(), repr=False)
     views: tuple[View, ...] = ()
     # The class decides when a fetch is cut as a snapshot and shapes no version's bytes. The
     # volatile columns decide which changed parts are revisions, so they stay in the key.
@@ -645,6 +669,19 @@ class Dataset:
             if f.name == name:
                 return f
         raise KeyError(name)
+
+    @property
+    def gone(self) -> tuple[TableSpec, ...]:
+        """The tables this version's release no longer carries."""
+        return tuple(t for t in self.every if t not in self.tables)
+
+    def at(self, version: str) -> Dataset:
+        """The entry as a version holds it: a database without the tables dropped by then."""
+        every = self.every or self.tables
+        kept = tuple(t for t in every if not t.until or version < t.until)
+        if kept == self.tables:
+            return self
+        return replace(self, tables=kept, every=every if len(kept) < len(every) else ())
 
     def table(self, name: str) -> TableSpec:
         for t in self.tables:
@@ -763,6 +800,7 @@ def parse(raw: RawEntry, ctx: str) -> Dataset:  # noqa: C901, PLR0912, PLR0915 -
         as_at_regex=str(src.get("as_at_regex", "")),
         release_regex=str(src.get("release_regex", "")),
         sheet=str(src.get("sheet", "")),
+        sheet_match=_sheet_match(src, ctx),
         header_row=int(src.get("header_row", 1)),
         package_match=str(src.get("package_match", "")),
         resource_match=str(src.get("resource_match", "")),
@@ -832,6 +870,9 @@ def parse(raw: RawEntry, ctx: str) -> Dataset:  # noqa: C901, PLR0912, PLR0915 -
             raise RegisterError(msg)
         if any(f.name == k and f.since for f in fields):
             msg = f"{ctx}: key/partition field '{k}' cannot have since, as its earlier versions hold null"
+            raise RegisterError(msg)
+        if any(f.name == k and f.until for f in fields):
+            msg = f"{ctx}: key/partition field '{k}' cannot have until, as its later versions hold null"
             raise RegisterError(msg)
     unpivot = str((raw.get("unpivot") or {}).get("headers", "")) if raw.get("unpivot") else ""
     if unpivot and raw.get("wide"):
@@ -1168,6 +1209,20 @@ def _period(
 LABEL_MAX = 60
 
 
+def _span(f: RawField, fctx: str) -> tuple[str, str]:
+    """A field's since and until: the versions whose source carries its column."""
+    since = str(f.get("since") or "")
+    until = str(f.get("until") or "")
+    for word, v in (("since", since), ("until", until)):
+        if v and not DATE_RE.match(v):
+            msg = f"{fctx}: {word} '{v}' is not a version date, YYYY-MM-DD"
+            raise RegisterError(msg)
+    if since and until and until <= since:
+        msg = f"{fctx}: until '{until}' is not after since '{since}'"
+        raise RegisterError(msg)
+    return since, until
+
+
 def _fields(raw: list[RawField], ctx: str) -> list[Field]:
     fields = []
     seen = set()
@@ -1185,10 +1240,7 @@ def _fields(raw: list[RawField], ctx: str) -> list[Field]:
         if ftype not in TYPES:
             msg = f"{fctx}: type '{ftype}' not one of {TYPES}"
             raise RegisterError(msg)
-        since = str(f.get("since") or "")
-        if since and not DATE_RE.match(since):
-            msg = f"{fctx}: since '{since}' is not a version date, YYYY-MM-DD"
-            raise RegisterError(msg)
+        since, until = _span(f, fctx)
         fields.append(
             Field(
                 name=name,
@@ -1204,6 +1256,7 @@ def _fields(raw: list[RawField], ctx: str) -> list[Field]:
                 references=str(f.get("references", "")).strip(),
                 was=tuple(str(v) for v in f.get("was") or ()),
                 since=since,
+                until=until,
             )
         )
     labels = [f.display for f in fields]
@@ -1263,6 +1316,10 @@ def _database(raw: RawEntry, ctx: str) -> _DatabaseParts:  # noqa: C901, PLR0912
             if k not in declared:
                 msg = f"{tctx}: key field '{k}' is not a declared field"
                 raise RegisterError(msg)
+        until = str(t.get("until") or "")
+        if until and not DATE_RE.match(until):
+            msg = f"{tctx}: until '{until}' is not a version date, YYYY-MM-DD"
+            raise RegisterError(msg)
         tables.append(
             TableSpec(
                 name=name,
@@ -1270,6 +1327,7 @@ def _database(raw: RawEntry, ctx: str) -> _DatabaseParts:  # noqa: C901, PLR0912
                 fields=tuple(fields),
                 description=str(t.get("description", "")).strip(),
                 key=key,
+                until=until,
             )
         )
     by_name = {t.name: t for t in tables}
@@ -1281,6 +1339,10 @@ def _database(raw: RawEntry, ctx: str) -> _DatabaseParts:  # noqa: C901, PLR0912
             if target not in by_name or column not in {x.name for x in by_name[target].fields}:
                 msg = f"{ctx}.tables: {spec.name}.{f.name} references '{f.references}', which is not a table.field here"
                 raise RegisterError(msg)
+            until = by_name[target].until
+            if until and not (spec.until and spec.until <= until):
+                msg = f"{ctx}.tables: {spec.name}.{f.name} references {target}, which ends before {until}, so {spec.name} needs an until no later"
+                raise RegisterError(msg)
     views = []
     for i, v in enumerate(raw.get("views") or []):
         vctx = f"{ctx}.views[{i}]"
@@ -1289,10 +1351,15 @@ def _database(raw: RawEntry, ctx: str) -> _DatabaseParts:  # noqa: C901, PLR0912
             msg = f"{vctx}: bad or duplicate view name '{name}'"
             raise RegisterError(msg)
         names.add(name)
+        sql = str(_req(v, "sql", vctx)).strip()
+        for spec in tables:
+            if spec.until and re.search(rf"\b{spec.name}\b", sql, re.IGNORECASE):
+                msg = f"{vctx}: reads {spec.name}, which has until, so later versions could not create it"
+                raise RegisterError(msg)
         views.append(
             View(
                 name=name,
-                sql=str(_req(v, "sql", vctx)).strip(),
+                sql=sql,
                 description=str(v.get("description", "")).strip(),
                 example=str(v.get("example", "")).strip(),
             )

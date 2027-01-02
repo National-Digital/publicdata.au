@@ -250,8 +250,15 @@ def _distinct(header: list[str]) -> list[str]:
     return out
 
 
-def read_xlsx(data: bytes, sheet: str, header_row: int) -> pa.Table:
+def read_xlsx(data: bytes, sheet: str, header_row: int, sheet_match: str = "") -> pa.Table:
     wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True, keep_links=False)
+    if sheet_match:
+        # A sheet the publisher renames each release is found by pattern, and must be the only match.
+        found = [n for n in wb.sheetnames if re.search(sheet_match, n)]
+        if len(found) != 1:
+            msg = f"sheet_match '{sheet_match}' matches {found or 'no sheet'} in workbook: {wb.sheetnames}"
+            raise NormaliseError(msg)
+        sheet = found[0]
     if sheet and sheet not in wb.sheetnames:
         msg = f"sheet '{sheet}' not in workbook: {wb.sheetnames}"
         raise NormaliseError(msg)
@@ -542,17 +549,20 @@ def _examples(arr: Arr, mask: Arr, n: int = 5) -> list[str]:
 
 
 THOUSANDS = r"^-?\d{1,3}(,\d{3})+(\.\d+)?$"
+DOLLARS = r"^-?\$(\d+|\d{1,3}(,\d{3})+)(\.\d+)?$"
 
 
 def _plain_number(arr: Arr) -> Arr:
-    """A figure a publisher wrote with thousands separators, 19,918, as 19918.
+    """A figure a publisher wrote with thousands separators or a dollar sign, as the number.
 
-    Only a cell that is wholly such a figure is touched.
+    19,918 is read as 19918 and $1,210 as 1210. Only a cell that is wholly such a figure is touched.
     """
     grouped = fill_null(pc.match_substring_regex(arr, THOUSANDS), fill=False)
-    if not pc.any(grouped).as_py():
+    dollars = fill_null(pc.match_substring_regex(arr, DOLLARS), fill=False)
+    written = pc.or_(grouped, dollars)
+    if not pc.any(written).as_py():
         return arr
-    out: Arr = pc.if_else(grouped, pc.replace_substring(arr, ",", ""), arr)
+    out: Arr = pc.if_else(written, pc.replace_substring_regex(arr, r"[$,]", ""), arr)
     return out
 
 
@@ -689,7 +699,8 @@ def normalise(ds: Dataset, m: Manifest, data: bytes) -> Table:  # noqa: C901, PL
                 raise NormaliseError(msg)
             raw, held = read_wide(data, ds)
         elif ext in ("xlsx", "xlsm"):
-            raw = read_xlsx(data, ds.source.sheet, ds.source.header_row_for(m.version))
+            row = ds.source.header_row_for(m.version)
+            raw = read_xlsx(data, ds.source.sheet, row, ds.source.sheet_match)
         elif ext == "json" and ds.source.record:
             raw = read_json(data, ds.source.record, ds.source.explode)
         elif ext in ("geojson", "json"):
@@ -708,9 +719,15 @@ def normalise(ds: Dataset, m: Manifest, data: bytes) -> Table:  # noqa: C901, PL
 
     upstream = {c.strip(): c for c in raw.column_names}
     own = [_as_read(f, upstream) for f in ds.fields if not is_spine(f.source)]
-    # A column the source first carries in a later version is null in the versions before it.
-    before = {f.name for f in own if f.source not in upstream and f.since and m.version < f.since}
-    missing = [f.source for f in own if f.source not in upstream and f.name not in before]
+    # A column the source first carries in a later version is null in the versions before it,
+    # and one the publisher dropped is null from the version that first lacks it.
+    absent = {
+        f.name
+        for f in own
+        if f.source not in upstream
+        and ((f.since and m.version < f.since) or (f.until and m.version >= f.until))
+    }
+    missing = [f.source for f in own if f.source not in upstream and f.name not in absent]
     if missing:
         msg = f"{ds.slug}: columns named in the register are absent upstream: {missing}"
         raise NormaliseError(msg)
@@ -718,7 +735,7 @@ def normalise(ds: Dataset, m: Manifest, data: bytes) -> Table:  # noqa: C901, PL
         # The schema names the column this version's source held.
         read = {f.name: f for f in own}
         ds = replace(ds, fields=tuple(read.get(f.name, f) for f in ds.fields))
-    declared = {f.source for f in own if f.name not in before}
+    declared = {f.source for f in own if f.name not in absent}
     extra = [c for c in upstream if c not in declared] + held
     unknown = [c for c in extra if c not in ds.omit]
     omitted = [c for c in extra if c in ds.omit]
@@ -726,7 +743,7 @@ def normalise(ds: Dataset, m: Manifest, data: bytes) -> Table:  # noqa: C901, PL
     names: list[str] = []
     masks: dict[str, Arr] = {}
     for f in own:
-        if f.name in before:
+        if f.name in absent:
             cols.append(pa.nulls(raw.num_rows).cast(ARROW_TYPES[f.type]))
             names.append(f.name)
             continue
@@ -745,7 +762,7 @@ def normalise(ds: Dataset, m: Manifest, data: bytes) -> Table:  # noqa: C901, PL
                     suppressed += 1
         cols.append(pa.array(flags, pa.list_(pa.string())))
         names.append("suppressed")
-    present = [f for f in own if f.name not in before]
+    present = [f for f in own if f.name not in absent]
     marks = markers_column(raw, upstream, ds, present) if ds.markers else None
     if marks is not None:
         cols.append(marks)

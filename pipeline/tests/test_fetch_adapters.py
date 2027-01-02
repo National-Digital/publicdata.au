@@ -114,7 +114,7 @@ def test_socrata_exports_the_whole_view_and_reads_its_licence(
         ds,
         {
             f"{base}/api/views/426s-vdu4.json": Resp(view),
-            f"{base}/api/views/426s-vdu4/rows.csv": Resp(CSV),
+            f"{base}/api/v3/views/426s-vdu4/export.csv": Resp(CSV),
         },
         tmp_path,
         monkeypatch,
@@ -124,7 +124,7 @@ def test_socrata_exports_the_whole_view_and_reads_its_licence(
     assert m.version == "2026-08-21"
     assert m.licence["id"] == "CC-BY-4.0"
     assert m.licence["stated"] == "CC_40_BY"
-    assert "accessType=DOWNLOAD" in s.asked[-1]
+    assert "/export.csv" in str(s.asked[-1])
 
 
 def test_opendatasoft_exports_comma_separated_csv(
@@ -258,7 +258,7 @@ def test_an_entry_that_names_the_portals_own_licence_code_is_checked_against_it(
 
     routes = {
         f"{base}/api/views/426s-vdu4.json": Resp(view("CC_40_BY")),
-        f"{base}/api/views/426s-vdu4/rows.csv": Resp(CSV),
+        f"{base}/api/v3/views/426s-vdu4/export.csv": Resp(CSV),
     }
     _, m, _ = run("socrata", ds, routes, tmp_path, monkeypatch)
     assert m.licence["id"] == "CC_40_BY"

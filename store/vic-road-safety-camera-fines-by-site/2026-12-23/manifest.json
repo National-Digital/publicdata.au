@@ -1,0 +1,42 @@
+{
+  "dataset": "vic-road-safety-camera-fines-by-site",
+  "version": "2026-12-23",
+  "as_at": "",
+  "fetched_at": "2026-12-28T19:44:44+00:00",
+  "sha256": "4287d78899ce3c192a4e7bfb655547c203b12fa488211a2419ee15f942b94235",
+  "bytes": 45341,
+  "filename": "Q3_Mar_2026_fines-by-camera-and-system.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://www.vic.gov.au/sites/default/files/2026-09/Q3_Mar_2026_fines-by-camera-and-system.xlsx",
+    "portal": "https://discover.data.vic.gov.au",
+    "package": "road-safety-camera-network-fines-by-camera-system-quarterly",
+    "package_id": "804192f6-868a-47d5-af1e-4a573badb59d",
+    "resource": "8f1f03a7-c7a7-4b16-9c17-8508752fb0e4",
+    "resource_name": "Quarter 3 - 2025 - 26",
+    "resource_last_modified": null,
+    "package_modified": "2026-12-23T00:22:02.293562",
+    "package_version": null,
+    "etag": "6abb1c06-b11d",
+    "http_last_modified": "Tue, 29 Sep 2026 02:01:42 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://discover.data.vic.gov.au/api/3/action/package_show?id=road-safety-camera-network-fines-by-camera-system-quarterly",
+    "read_at": "2026-12-28T19:44:43+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "3283209fb19b0bd6b48906e0d2fd39b089191d0d214e8de8ff191b173b9d8e30",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

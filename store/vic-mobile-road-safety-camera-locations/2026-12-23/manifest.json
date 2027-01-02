@@ -1,0 +1,42 @@
+{
+  "dataset": "vic-mobile-road-safety-camera-locations",
+  "version": "2026-12-23",
+  "as_at": "",
+  "fetched_at": "2026-12-28T19:44:50+00:00",
+  "sha256": "4495d631752db4d46006e4814bf941f809efa2b85e87566fcc8026f06b18ab66",
+  "bytes": 176264,
+  "filename": "Mobile-Camera-Locations-December-2026.xlsx",
+  "encoding": "xlsx",
+  "source": {
+    "url": "https://www.vic.gov.au/sites/default/files/2026-12/Mobile-Camera-Locations-December-2026.xlsx",
+    "portal": "https://discover.data.vic.gov.au",
+    "package": "road-safety-camera-network-mobile-camera-locations",
+    "package_id": "0934b636-39de-4d00-b1f9-f58b6873e99f",
+    "resource": "03d31a16-ff5a-44ce-a1b1-0f500dcd8d26",
+    "resource_name": "Mobile Camera Locations - December 2026",
+    "resource_last_modified": null,
+    "package_modified": "2026-12-22T20:59:22.853855",
+    "package_version": null,
+    "etag": "6b1b756a-2b088",
+    "http_last_modified": "Fri, 11 Dec 2026 04:00:42 GMT"
+  },
+  "licence": {
+    "id": "cc-by",
+    "title": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://discover.data.vic.gov.au/api/3/action/package_show?id=road-safety-camera-network-mobile-camera-locations",
+    "read_at": "2026-12-28T19:44:49+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "rows_sha256": "b6f12ebbe9bc3d4e15b369782eba334920f6658d1142390f291f1f5558dc75d2",
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

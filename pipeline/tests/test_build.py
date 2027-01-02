@@ -1,5 +1,6 @@
 import filecmp
 import gzip
+import hashlib
 import io
 import json
 import shutil
@@ -11,6 +12,7 @@ from typing import TYPE_CHECKING
 import duckdb
 import pyarrow.feather as pf
 import pyarrow.parquet as pq
+import pytest
 
 from publicdata import build, serialise
 from publicdata.__main__ import main
@@ -18,6 +20,7 @@ from publicdata.build import build_dataset
 from publicdata.database import build_database
 from publicdata.dbcheck import compare
 from publicdata.gate import check
+from publicdata.normalise import NormaliseError
 from publicdata.provenance import header as prov_header
 from publicdata.register import load, parse
 from publicdata.serialise import (
@@ -34,8 +37,6 @@ from publicdata.store import Manifest
 from .conftest import arr, make_dataset, make_manifest, obj, read_json
 
 if TYPE_CHECKING:
-    import pytest
-
     from publicdata.jsontypes import JSON
     from publicdata.register import RawEntry
 
@@ -467,6 +468,103 @@ def test_a_database_fixture_builds_one_duckdb_and_a_parquet_per_table(  # noqa: 
     assert dig(pkg, "licenses", 0, "publicdata:condition")
     versions = read_json(a / "d" / ds.slug / "versions.json")
     assert dig(versions, "versions", 0, "tables", "locality") == 19
+
+
+DROPPED = ("address_mesh_block_2016", "mb_2016")
+
+
+def _gnaf_release(store_dir: Path, fixtures: Path, version: str, *, dropped: bool) -> None:
+    """The G-NAF fixture stored as a version, with or without the 2016 mesh block members."""
+    src = fixtures / "gnaf" / "2026-08-17"
+    vdir = store_dir / "gnaf" / version
+    vdir.mkdir(parents=True)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(src / "source.zip") as old, zipfile.ZipFile(buf, "w") as new:
+        for n in old.namelist():
+            if not (dropped and n.endswith(("_MB_2016_psv.psv", "_MESH_BLOCK_2016_psv.psv"))):
+                new.writestr(n, old.read(n))
+    data = buf.getvalue()
+    (vdir / "source.zip").write_bytes(data)
+    man = read_json(src / "manifest.json")
+    man |= {"version": version, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+    (vdir / "manifest.json").write_text(json.dumps(man), encoding="utf-8")
+
+
+def test_a_database_release_is_built_without_a_table_from_its_until(
+    register_dir: Path, fixture_store: Path, tmp_path: Path
+) -> None:
+    store_dir, out = tmp_path / "store", tmp_path / "dist"
+    _gnaf_release(store_dir, fixture_store, "2026-08-17", dropped=False)
+    _gnaf_release(store_dir, fixture_store, "2026-11-16", dropped=True)
+    # The home page draws a table dataset, so the site is built with one beside the database.
+    other = "qld-road-crash-factors"
+    shutil.copytree(fixture_store / other, store_dir / other)
+    assert main(["build", "gnaf", other, "--store", str(store_dir), "--out", str(out)]) == 0
+    ddir = out / "d" / "gnaf"
+    for version, count, held in (("2026-08-17", 37, True), ("2026-11-16", 35, False)):
+        vdir = ddir / "v" / version
+        man = read_json(vdir / "manifest.json")
+        assert len(obj(man["tables"])) == count
+        assert number(man["rows"]) == sum(number(n) for n in obj(man["tables"]).values())
+        schema = (vdir / "schema.json").read_text(encoding="utf-8")
+        sql = (vdir / "schema.sql").read_text(encoding="utf-8")
+        con = duckdb.connect()
+        con.execute(f"ATTACH '{vdir / 'data.duckdb'}' AS g (READ_ONLY)")
+        names = {r[0] for r in con.execute("SELECT name FROM g.tables").fetchall()}
+        names |= {r[0] for r in con.execute('SELECT "table" FROM g.fields').fetchall()}
+        names |= {
+            r[0]
+            for r in con.execute(
+                "SELECT table_name FROM information_schema.tables WHERE table_catalog = 'g'"
+            ).fetchall()
+        }
+        con.close()
+        meta = pq.read_metadata(vdir / "tables" / "address_detail.parquet").metadata
+        assert meta is not None
+        listed = arr(obj(json.loads(meta[b"publicdata"]))["tables"])
+        for t in DROPPED:
+            assert (t in obj(man["tables"])) is held
+            assert (vdir / "tables" / f"{t}.parquet").exists() is held
+            assert (f'"{t}"' in schema) is held
+            assert (f'"{t}"' in sql) is held
+            assert (t in names) is held
+            assert (t in listed) is held
+    versions = read_json(ddir / "versions.json")
+    older, newer = (dig(versions, "versions", i, "fields") for i in (0, 1))
+    assert number(older) > number(newer)
+    diff = read_json(ddir / "diff" / "2026-08-17..2026-11-16.json")
+    assert sorted(str(t) for t in arr(dig(diff, "schema", "tables_removed"))) == sorted(DROPPED)
+    left = (
+        "From version 2026-11-16 the publisher's release has no address_mesh_block_2016 or "
+        "mb_2016 table. Versions dated before it still hold them."
+    )
+    page = (ddir / "index.html").read_text(encoding="utf-8")
+    assert left.replace("'", "&#39;") in page
+    assert 'id="t-mb_2016"' not in page
+    assert "<span>Tables <b>35</b></span>" in page
+    md = (ddir / "index.md").read_text(encoding="utf-8")
+    assert left in md
+    assert "tables: 35" in md
+    assert "- mb_2016 (" not in md
+    package = (ddir / "datapackage.json").read_text(encoding="utf-8")
+    assert "mb_2016.parquet" not in package
+    old_page = (ddir / "v" / "2026-08-17" / "index.html").read_text(encoding="utf-8")
+    assert "tables/mb_2016.parquet" in old_page
+    assert check(out, register_dir) == []
+
+
+def test_a_database_table_is_required_before_its_until_and_refused_from_it(
+    register_dir: Path, fixture_store: Path, tmp_path: Path
+) -> None:
+    ds = {d.slug: d for d in load(register_dir)}["gnaf"]
+    for version, dropped, why in (
+        ("2026-08-17", True, "the archive has no member for"),
+        ("2026-11-16", False, "it no longer carries"),
+    ):
+        store_dir = tmp_path / version
+        _gnaf_release(store_dir, fixture_store, version, dropped=dropped)
+        with pytest.raises(NormaliseError, match=why):
+            build_dataset(ds, store_dir, tmp_path / f"out-{version}")
 
 
 def test_a_table_version_carries_a_duckdb_file_with_typed_columns_and_provenance(

@@ -1,0 +1,41 @@
+{
+  "dataset": "qld-social-housing-maintenance",
+  "version": "2026-12-23",
+  "as_at": "",
+  "fetched_at": "2026-12-28T19:43:44+00:00",
+  "sha256": "433bbad72b92407418fec0f65fcceecb0e5a93587519552ab29e7a51b58b864e",
+  "bytes": 421614,
+  "filename": "open-data-2025-26-final.csv",
+  "encoding": "utf-8-sig",
+  "source": {
+    "url": "https://www.data.qld.gov.au/dataset/fdea78e6-5371-4bad-bae3-91b112ad1a9b/resource/9ea9bf21-7b3e-40b8-aea2-c15a83e78e12/download/open-data-2025-26-final.csv",
+    "portal": "https://www.data.qld.gov.au",
+    "package": "property-management-government-owned-assets",
+    "package_id": "fdea78e6-5371-4bad-bae3-91b112ad1a9b",
+    "resource": "9ea9bf21-7b3e-40b8-aea2-c15a83e78e12",
+    "resource_name": "Social housing maintenance and modification expenditure-financial year 2025-26",
+    "resource_last_modified": "2026-12-23T03:40:24.192627",
+    "package_modified": "2026-12-23T03:42:37.320525",
+    "package_version": "2.1",
+    "etag": "25428a49c7dd91dc3ea1fe91c98026ca",
+    "http_last_modified": "Wed, 23 Dec 2026 03:39:44 GMT"
+  },
+  "licence": {
+    "id": "CC-BY-4.0",
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "read_from": "https://www.data.qld.gov.au/api/3/action/package_show?id=property-management-government-owned-assets",
+    "read_at": "2026-12-28T19:43:43+00:00"
+  },
+  "backfilled": false,
+  "tombstone": null,
+  "notes": [],
+  "parquet": {
+    "profile": "1",
+    "sort": [],
+    "key": [],
+    "lookup": [],
+    "int32": []
+  },
+  "caps": 1
+}

@@ -66,9 +66,9 @@ description: Moving annual median weekly rents for new leases in each Victorian 
 source:
   adapter: ckan-resource
   portal: https://discover.data.vic.gov.au
-  package: rental-report-quarterly-moving-annual-rents-by-suburb
+  package: rental-report-quarterly-moving-annual-rents-by-suburb-and-town
   resource_match: Moving Annual Rents
-  url: https://discover.data.vic.gov.au/dataset/rental-report-quarterly-moving-annual-rents-by-suburb
+  url: https://discover.data.vic.gov.au/dataset/rental-report-quarterly-moving-annual-rents-by-suburb-and-town
   cadence: quarterly
 wide:
   sheets:

@@ -22,13 +22,13 @@ duckdb = ["duckdb>=1.1"]
 geo = ["geopandas>=0.14", "pyogrio>=0.7"]
 dev = [
   "pytest>=8",
-  "ruff==0.17.3",
-  "mypy==2.4.1",
-  # pandas-stubs 3 needs Python 3.11; mypy runs on a newer Python and checks against 3.10.
-  "pandas-stubs==3.1.0.261029; python_version >= '3.11'",
-  "pyarrow-stubs==20.0.0.20260819",
-  "types-geopandas==1.2.0.20261029",
-  "types-shapely==2.1.0.20261030",
+  "ruff==0.17.8",
+  "mypy==2.5.0",
+  # pandas-stubs 3, pyarrow-stubs 26 and types-shapely 2.2 need Python 3.11; mypy runs on a newer Python and checks against 3.10.
+  "pandas-stubs==3.1.2.261202; python_version >= '3.11'",
+  "pyarrow-stubs==26.0.1.20261230; python_version >= '3.11'",
+  "types-geopandas==1.2.1.20261226",
+  "types-shapely==2.2.0.20261229; python_version >= '3.11'",
 ]
 
 [project.urls]

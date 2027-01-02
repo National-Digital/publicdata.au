@@ -287,10 +287,13 @@ def _month_end(s: str) -> str:
     return (dt.date(year + month // 12, month % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
 
 
-def workbook_head(data: bytes, sheet: str, header_row: int) -> str:
+def workbook_head(data: bytes, sheet: str, header_row: int, sheet_match: str = "") -> str:
     """The words above a workbook's header row, where a publisher may state its data's date."""
     wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True, keep_links=False)
     try:
+        if sheet_match:
+            # The same single sheet the build reads; it fails a workbook with none or several.
+            sheet = next(iter([n for n in wb.sheetnames if re.search(sheet_match, n)]), sheet)
         ws = wb[sheet] if sheet in wb.sheetnames else wb.worksheets[0]
         rows = ws.iter_rows(max_row=header_row - 1, values_only=True) if header_row > 1 else []
         return "\n".join(_cell(v) for row in rows for v in row if v is not None)
@@ -770,7 +773,7 @@ def socrata_view(
         ds,
         store_dir,
         s,
-        f"{base}/api/views/{ds.source.package}/rows.csv?accessType=DOWNLOAD",
+        f"{base}/api/v3/views/{ds.source.package}/export.csv",
         _changed(ds, view.get("rowsUpdatedAt") or view.get("viewLastModified"), 1),
         filename=f"{ds.source.package}.csv",
         source={
@@ -1374,7 +1377,7 @@ def http_file(ds: Dataset, store_dir: Path, session: requests.Session | None = N
         "xlsx",
         "xlsm",
     ):
-        head = workbook_head(data, ds.source.sheet, ds.source.header_row)
+        head = workbook_head(data, ds.source.sheet, ds.source.header_row, ds.source.sheet_match)
         as_at = parse_as_at(head, ds.source.as_at_regex)
         found = re.search(ds.source.release_regex, head) if ds.source.release_regex else None
         release = found.group(1).strip() if found else ""

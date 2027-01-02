@@ -2059,6 +2059,19 @@ def _use_tabs(ds: Dataset, v: VersionOut, aggregate: str = "") -> list[dict[str,
     ]
 
 
+def _left_release(o: DatasetOut) -> str:
+    """What the newest version's release has dropped that an earlier version here still holds."""
+    by_date: dict[str, list[str]] = {}
+    for t in o.dataset.gone:
+        if any(t.name in v.tables for v in o.versions):
+            by_date.setdefault(t.until, []).append(t.name)
+    return " ".join(
+        f"From version {until} the publisher's release has no {' or '.join(names)} table. "
+        f"Versions dated before it still hold {'it' if len(names) == 1 else 'them'}."
+        for until, names in sorted(by_date.items())
+    )
+
+
 def _db_seo_title(ds: Dataset) -> str:
     lead = ds.search_title or ds.title
     return f"{lead}: DuckDB and Parquet | {HOST}"
@@ -2179,6 +2192,7 @@ def _md_twin_database(  # noqa: PLR0913 - the options are keyword-only and named
         "",
         "## Tables",
         "",
+        *([left, ""] if (left := _left_release(o)) else []),
     ]
     for t in ds.tables:
         lines.append(
@@ -4225,6 +4239,7 @@ def render_site(  # noqa: C901, PLR0912, PLR0913, PLR0915 - the site's pages in 
                 versions=views,
                 vbase=version_url(ds.slug, m.version),
                 db=_db_view(ds, latest),
+                left_release=_left_release(o),
                 use_tabs=_use_tabs(ds, latest),
                 mcp_add=at.spec()["mcp"]["add_command"],
                 jur_long=JUR_LONG[ds.publisher.jurisdiction],

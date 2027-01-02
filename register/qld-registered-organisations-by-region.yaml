@@ -63,7 +63,9 @@ source:
   url: https://www.data.qld.gov.au/dataset/number-of-registered-organisation-statistics-office-of-fair-trading
   cadence: twice a year
   encoding: utf-8-sig
-  header_row: 2
+  header_row: 1
+  header_row_before:
+    '2026-10-30': 2
 key:
 - organisation_type
 row_label: Types

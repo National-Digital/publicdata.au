@@ -216,11 +216,12 @@ the build, with nothing written by hand:
 A register entry with `kind: database` is a publisher's release of several related tables, such
 as G-NAF: an archive of delimited files, which `database.member_match` groups into tables by a
 named pattern, each table with its own field allow-list, key and `references` (table.field), and
-the publisher's views as SQL. The build reads the archive a table at a time through DuckDB, so a
-release of gigabytes builds within a few gigabytes of memory, and writes one `data.duckdb` with
-every table, view, key and reference (and `publicdata`, `fields`, `tables` and `relations`
-tables), one Parquet file per table under `tables/`, `schema.json` with every table's Table
-Schema and keys, and `schema.sql` with the CREATE TABLE statements, references and views. A
+the publisher's views as SQL. A table's `until` ends it: versions from that date are built and
+described without it, and earlier versions keep it. The build reads the archive a table at a
+time through DuckDB, so a release of gigabytes builds within a few gigabytes of memory, and writes
+one `data.duckdb` with every table, view, key and reference (and `publicdata`, `fields`, `tables`
+and `relations` tables), one Parquet file per table under `tables/`, `schema.json` with every
+table's Table Schema and keys, and `schema.sql` with the CREATE TABLE statements, references and views. A
 database has no JSON, CSV, Excel or SQLite files, no partitions, no query API and no explorer; its
 page lists the tables and shows how to attach the file from R, Python and DuckDB, and two versions
 are compared table by table by row count. The DuckDB file's bytes are not reproducible, since its
@@ -756,9 +757,11 @@ A plan job lists the versions the cache cannot serve, those with no entry and th
 would grow (`publicdata shards`), and packs their datasets by source bytes into at most four
 shard jobs; a dataset larger than a share builds alone, and a few small changes build in one job.
 Each shard pulls only the cache entries its datasets key to (`cache pull --only`), builds its datasets without pages (`build --no-site`, `gate --versions-only`), pushes their dated files to R2 (`dist-push --dated-only`) and
-hands over the cache entries it wrote, with the version files a preview serves. The deploy job
-then builds the whole site from the cache those entries filled, links the preview files in with
-`build --built`, and pushes the pages. A deploy therefore takes about as long as its largest
+hands over the cache entries it wrote. On a pull request it also hands over the version files the
+preview serves from Pages and the Parquet of those over the Pages limit; the other files over the
+limit stay in the shard, whose gate has checked them, since a preview never publishes them. The
+deploy job then builds the whole site from the cache those entries filled, links the handed-over
+files in with `build --built`, and pushes the pages. A deploy therefore takes about as long as its largest
 dataset takes to build.
 
 ### Checking a code change

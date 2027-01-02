@@ -189,6 +189,27 @@ def test_a_column_first_published_later_is_null_before_its_since_version() -> No
         normalise(ds, make_manifest(old, version="2026-11-01"), old)
 
 
+def test_a_column_the_publisher_dropped_is_null_from_its_until_version() -> None:
+    fields = [Field("id", "ID", "integer"), Field("globalid", "GlobalID", until="2026-11-26")]
+    ds = make_dataset(fields, key=("id",))
+    old = b"ID,GlobalID\n1,{a1}\n"
+    got = normalise(ds, make_manifest(old, version="2026-10-29"), old)
+    assert got.table.to_pylist() == [{"id": 1, "globalid": "{a1}"}]
+    assert "publicdata:until" not in table_schema(got)["fields"][1]  # type: ignore[index, operator]
+    new = b"ID\n1\n2\n"
+    got = normalise(ds, make_manifest(new, version="2026-11-26"), new)
+    assert got.table.to_pylist() == [{"id": 1, "globalid": None}, {"id": 2, "globalid": None}]
+    assert got.table.schema.field("globalid").type == pa.string()
+    assert got.unknown_columns == []
+    schema = table_schema(got)
+    assert schema["fields"][1]["publicdata:until"]["version"] == "2026-11-26"  # type: ignore[index, call-overload]
+    with pytest.raises(NormaliseError, match=r"absent upstream: \['GlobalID'\]"):
+        normalise(ds, make_manifest(new, version="2026-11-25"), new)
+    # A later version that carries the column again publishes it.
+    got = normalise(ds, make_manifest(old, version="2026-12-24"), old)
+    assert got.table.to_pylist() == [{"id": 1, "globalid": "{a1}"}]
+
+
 def test_a_moved_header_row_is_read_from_each_versions_own_row() -> None:
     src = Source(
         adapter="ckan-resource", url="u", header_row=1, header_row_before=(("2026-10-30", 2),)
@@ -329,6 +350,19 @@ def test_thousands_separators_are_read_as_the_figure_they_write() -> None:
     assert [r["amount"] for r in rows] == [1234.5, 8.5]
     # A string keeps its commas, and "1,2" is not a grouped figure.
     assert [r["code"] for r in rows] == ["1,2", "x"]
+
+
+def test_a_figure_written_with_a_dollar_sign_is_read_as_the_number() -> None:
+    data = b'Id,Cost,Code\n1,43698.28,$5\n2,"$1,210",a\n3,$55,b\n4,"$2,679,161.50",c\n5,-$7,d\n'
+    fields = [Field("id", "Id", "integer"), Field("cost", "Cost", "number"), Field("code", "Code")]
+    t = normalise(make_dataset(fields), make_manifest(data), data)
+    rows = t.table.to_pylist()
+    assert [r["cost"] for r in rows] == [43698.28, 1210.0, 55.0, 2679161.5, -7.0]
+    # A string keeps its dollar sign.
+    assert rows[0]["code"] == "$5"
+    for bad in (b"Id,Cost\n1,$ 5\n", b"Id,Cost\n1,US$5\n", b'Id,Cost\n1,"$1,21"\n'):
+        with pytest.raises(NormaliseError, match="cannot type as number"):
+            normalise(make_dataset(fields[:2]), make_manifest(bad), bad)
 
 
 def test_a_date_may_come_in_any_of_several_declared_formats() -> None:

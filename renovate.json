@@ -23,6 +23,7 @@
     "nodenv",
     "github-actions",
     "pip_requirements",
+    "pep621",
     "npm",
     "custom.regex"
   ],
@@ -88,6 +89,14 @@
   },
   "packageRules": [
     {
+      "description": "pyproject.toml's exact pins follow requirements.txt; its ranges stay open",
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchCurrentValue": "!/^==/",
+      "enabled": false
+    },
+    {
       "matchManagers": [
         "github-actions"
       ],
@@ -110,19 +119,23 @@
     },
     {
       "matchManagers": [
-        "pip_requirements"
+        "pip_requirements",
+        "pep621"
       ],
       "matchFileNames": [
-        "pipeline/requirements.txt"
+        "pipeline/requirements.txt",
+        "pipeline/pyproject.toml"
       ],
       "groupName": "pipeline"
     },
     {
       "matchManagers": [
-        "pip_requirements"
+        "pip_requirements",
+        "pep621"
       ],
       "matchFileNames": [
-        "clients/python/requirements.txt"
+        "clients/python/requirements.txt",
+        "clients/python/pyproject.toml"
       ],
       "groupName": "client"
     },
