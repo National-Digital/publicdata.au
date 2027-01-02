@@ -955,9 +955,9 @@ def _faq(
             f"Is this the official source for {short}?",
             f"No. The publisher is {ds.publisher.name}, and its page is {landing(ds)}. "
             + (
-                changes(ds)
-                if ds.source_withheld
-                else f"{changes(ds)} The original sits beside every version as source.{m.ext} with its SHA-256, so the two can be compared."
+                changes(ds, m.version)
+                if ds.withholds(m.version)
+                else f"{changes(ds, m.version)} The original sits beside every version as source.{m.ext} with its SHA-256, so the two can be compared."
             ),
         )
     )
@@ -2126,7 +2126,7 @@ def _db_faq(ds: Dataset, v: VersionOut) -> list[tuple[str, str]]:
         (
             f"Is this the official source for {short}?",
             (
-                f"No. The publisher is {ds.publisher.name}, and its page is {landing(ds)}. {changes(ds)} "
+                f"No. The publisher is {ds.publisher.name}, and its page is {landing(ds)}. {changes(ds, m.version)} "
                 f"The publisher's archive sits beside every version as source.{m.ext} with its SHA-256, so the two can be compared."
             ),
         )
@@ -2173,7 +2173,7 @@ def _md_twin_database(  # noqa: PLR0913 - the options are keyword-only and named
         "",
         ds.summary,
         "",
-        disclaimer(ds),
+        disclaimer(ds, m.version),
         "",
     ]
     if ds.licence.condition:
@@ -2265,7 +2265,7 @@ def _md_twin_dataset(  # noqa: C901, PLR0912, PLR0913 - the page's sections in o
         "",
         ds.summary,
         "",
-        disclaimer(ds),
+        disclaimer(ds, m.version),
         "",
         *([f"Condition of use: {ds.licence.condition}", ""] if ds.licence.condition else []),
         *([f"Also called: {', '.join(ds.also_known_as)}.", ""] if ds.also_known_as else []),
@@ -4650,7 +4650,7 @@ def render_site(  # noqa: C901, PLR0912, PLR0913, PLR0915 - the site's pages in 
             collection_paras=[x.strip() for x in desc.split("\n\n") if x.strip()],
             publisher=pub,
             licence=first.dataset.licence,
-            disclaimer_text=disclaimer(first.dataset),
+            disclaimer_text=disclaimer(first.dataset, m.version),
             version=m.version,
             as_at_long=long_date(m.as_at) if m.as_at else "",
             years=years,
@@ -5392,8 +5392,8 @@ def render_site(  # noqa: C901, PLR0912, PLR0913, PLR0915 - the site's pages in 
             sorted(
                 f"/d/{o.dataset.slug}/v/{v.manifest.version}/source.{v.manifest.ext}"
                 for o in live
-                if o.dataset.source_withheld
                 for v in o.versions
+                if o.dataset.withholds(v.manifest.version)
             )
         ),
     )

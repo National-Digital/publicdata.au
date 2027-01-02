@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { gzipSync } from 'node:zlib';
 import { onRequestGet } from './d/[[path]].js';
 import { disposition } from './_download.js';
 
@@ -229,7 +230,7 @@ test("a version's source is the raw store's copy, and only for a version that wa
   const published = ['d/x/v/2026-04-24/manifest.json', 'd/x/v/2026-03-01/manifest.json'];
   const dist = {
     ...env.DIST,
-    head: async (k) => (published.includes(k) ? obj(k, '') : env.DIST.head(k)),
+    get: async (k, o) => (published.includes(k) ? obj(k, '{}') : env.DIST.get(k, o)),
   };
   // A preview holds its new version's manifest on Pages.
   const pages = {
@@ -255,6 +256,80 @@ test("a version's source is the raw store's copy, and only for a version that wa
   assert.equal((await at('/d/x/v/2026-03-01/source.zip')).status, 404);
   // A register entry that withholds its source still refuses the raw store's copy.
   assert.equal((await at('/d/x/v/2026-04-24/source.csv')).status, 410);
+});
+
+// A dataset whose publisher file is withheld from its second version on, as its build writes it.
+const FROM = {
+  'd/x/v/2026-09-03/manifest.json': '{"rows":1}',
+  'd/x/v/2026-12-04/manifest.json': '{"rows":1,"source_withheld":"Not kept."}',
+};
+const RAW_FROM = {
+  get: async (k) => obj(k, 'src'),
+  head: async (k) => obj(k, 'src'),
+};
+const fromEnv = (listed, manifests) => ({
+  ...env,
+  RAW: RAW_FROM,
+  DIST: { ...env.DIST, get: async (k, o) => manifests(k) ?? env.DIST.get(k, o) },
+  ASSETS: {
+    fetch: async (r) =>
+      new URL(r.url || r).pathname === '/withheld.json' ? listed() : env.ASSETS.fetch(r),
+  },
+});
+const asWritten = (k) => (k in FROM ? obj(k, FROM[k]) : undefined);
+const zipped = (k) =>
+  k in FROM
+    ? {
+        ...obj(k, ''),
+        body: new Blob([gzipSync(FROM[k])]).stream(),
+        httpMetadata: { contentEncoding: 'gzip' },
+      }
+    : undefined;
+const onPages = (k) => (k in FROM ? null : undefined);
+
+test("a version's manifest withholds its source even when withheld.json cannot be read", async () => {
+  const unread = () => new Response('no', { status: 500 });
+  const pages = fromEnv(unread, onPages);
+  const fallback = pages.ASSETS.fetch;
+  pages.ASSETS = {
+    fetch: async (r) => {
+      const k = new URL(r.url || r).pathname.slice(1);
+      return k in FROM ? new Response(FROM[k]) : fallback(r);
+    },
+  };
+  for (const [name, e] of [
+    ['R2', fromEnv(unread, asWritten)],
+    ['R2, gzipped', fromEnv(unread, zipped)],
+    ['Pages', pages],
+  ]) {
+    // A new isolate, which has read no withheld.json yet.
+    const { onRequestGet: fresh } = await import(`./d/[[path]].js?${encodeURIComponent(name)}`);
+    for (const method of ['GET', 'HEAD']) {
+      const at = (v) =>
+        fresh({
+          request: new Request(`https://publicdata.au/d/x/v/${v}/source.xlsx`, { method }),
+          env: e,
+        });
+      assert.equal((await at('2026-09-03')).status, 200, name);
+      const refused = await at('2026-12-04');
+      assert.equal(refused.status, 410, `${name} ${method}`);
+      assert.match(await refused.text(), /publisher's file is withheld/);
+    }
+  }
+});
+
+test('the refusal of one source says so and points at its version', async () => {
+  const listed = () => Response.json(['/d/x/v/2026-09-03/source.xlsx']);
+  const { onRequestGet: fresh } = await import('./d/[[path]].js?listed');
+  const r = await fresh({
+    request: new Request('https://publicdata.au/d/x/v/2026-09-03/source.xlsx'),
+    env: fromEnv(listed, asWritten),
+  });
+  assert.equal(r.status, 410);
+  assert.equal(
+    await r.text(),
+    "The publisher's file is withheld for this version and is not served. See https://publicdata.au/d/x/v/2026-09-03/\n",
+  );
 });
 
 test('a path with escapes is sent to its plain form, where a withheld file is still refused', async () => {
@@ -311,7 +386,6 @@ test("a rolling source's latest/ is its newest fetch, served in place with a fiv
 });
 
 // A text file as dist-push stores it: gzipped, marked so, with its decoded size and hash.
-const { gzipSync } = await import('node:zlib');
 const CSV = 'a,b\n' + '1,2\n'.repeat(500);
 const STORED = {
   'd/x/v/2026-04-24/data.csv': gzipSync(CSV),

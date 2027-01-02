@@ -101,29 +101,62 @@ async function archivedOf(env, slug) {
 
 const SOURCE = /^d\/([a-z0-9-]+)\/v\/(\d{4}-\d{2}-\d{2})\/(source\.[a-z0-9]+)$/;
 
+// What rawSource answers for a file the version's manifest says is not republished.
+const NOT_SERVED = Symbol('not served');
+
 // The raw store also holds the bytes of a fetch that never became a version, so a file is served
-// only beside a published version's manifest: in R2, or on Pages for a preview.
+// only beside a published version's manifest: in R2, or on Pages for a preview. The manifest also
+// says when the file is withheld, so an unread withheld.json does not release it.
 async function rawSource(env, url, key, read) {
   const m = key.match(SOURCE);
   if (!m || !env.RAW) {
     return null;
   }
   const man = `d/${m[1]}/v/${m[2]}/manifest.json`;
-  let published = !!(await env.DIST.head(man));
-  if (!published) {
-    const r = await env.ASSETS.fetch(new Request(new URL('/' + man, url)));
-    if (r.body) {
-      await r.body.cancel();
-    }
-    published = r.ok;
+  const manifest = await manifestOf(env, url, man);
+  if (!manifest) {
+    return null;
+  }
+  if (manifest.source_withheld) {
+    return NOT_SERVED;
   }
   // Pages binds R2 read-write only, so the archive is handed on with its two read methods alone.
   const raw = { get: (k, o) => env.RAW.get(k, o), head: (k) => env.RAW.head(k) };
-  return published ? read(raw, `${m[1]}/${m[2]}/${m[3]}`) : null;
+  return read(raw, `${m[1]}/${m[2]}/${m[3]}`);
+}
+
+async function manifestOf(env, url, key) {
+  const obj = await env.DIST.get(key);
+  if (obj) {
+    return gzipped(obj) ? gunzip(obj.body).json() : new Response(obj.body).json();
+  }
+  const r = await env.ASSETS.fetch(new Request(new URL('/' + key, url)));
+  if (r.ok) {
+    return r.json();
+  }
+  if (r.body) {
+    await r.body.cancel();
+  }
+  return null;
 }
 
 const WITHHELD =
   'This file is withheld while its licence is reviewed. See https://publicdata.au/backlog/\n';
+
+const gone410 = (text) =>
+  new Response(text, {
+    status: 410,
+    headers: {
+      'content-type': 'text/plain; charset=utf-8',
+      'cache-control': 'public, max-age=300',
+    },
+  });
+
+// For one version's publisher file; the dataset and the version's other files are still served.
+const sourceWithheld = (pathname) =>
+  gone410(
+    `The publisher's file is withheld for this version and is not served. See https://publicdata.au${pathname.replace(/[^/]+$/, '')}\n`,
+  );
 
 // Every published key is plain, so a path with escapes is sent to its plain form, where the
 // withheld checks below read it as R2 and Pages would.
@@ -156,20 +189,12 @@ export async function onRequestGet({ request, env }) {
   // holding versions says the dataset was withheld, not that it never existed.
   const archived =
     gone && r.status === 404 && /\/latest\//.test(url.pathname) && (await archivedOf(env, slug));
-  if (
-    slug &&
-    (archived || (r.status < 400 && (gone || (await heldOf(env, url)).has(url.pathname))))
-  ) {
+  const listed = slug && r.status < 400 && !gone && (await heldOf(env, url)).has(url.pathname);
+  if (listed || archived || (gone && r.status < 400)) {
     if (r.body) {
       await r.body.cancel();
     }
-    return new Response(WITHHELD, {
-      status: 410,
-      headers: {
-        'content-type': 'text/plain; charset=utf-8',
-        'cache-control': 'public, max-age=300',
-      },
-    });
+    return listed ? sourceWithheld(url.pathname) : gone410(WITHHELD);
   }
   return r;
 }
@@ -263,6 +288,9 @@ async function fromR2(request, env, url, latest) {
   const read = (bucket, k) =>
     head ? bucket.head(k) : bucket.get(k, { range: request.headers, onlyIf: request.headers });
   let obj = (await read(env.DIST, key)) || (await rawSource(env, url, key, read));
+  if (obj === NOT_SERVED) {
+    return sourceWithheld(url.pathname);
+  }
   // A new version's data.csv.gz is not stored apart: its data.csv is stored as those very bytes.
   let alias = false;
   if (!obj && key.endsWith('.csv.gz') && DATED.test(key)) {

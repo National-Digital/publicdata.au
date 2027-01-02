@@ -559,8 +559,9 @@ that waits.
 
 A dataset missing from `latest.json` (the register withheld it)
 answers 410 for every file R2 still holds, `latest/` included, and so does each path in
-`withheld.json`, the publisher's files of an entry with `source_withheld`, which the build stops
-writing but R2 kept. Query copies (`_q/<slug>/<version>.parquet`) go to `publicdata-dist` alone:
+`withheld.json`, the publisher's files of each version an entry's `source_withheld` covers, which
+the build stops writing but R2 kept. The `/d/` function also refuses the raw store's copy when the
+version's manifest has `source_withheld`, so that does not depend on `withheld.json` being read. Query copies (`_q/<slug>/<version>.parquet`) go to `publicdata-dist` alone:
 split moves every one into the R2 tree whatever its size, no route or page reaches them, and
 nothing links them. They are stored as plain bytes, never gzipped, so a reader can take byte
 ranges. Beside each copy R2 holds a record of the layout it follows

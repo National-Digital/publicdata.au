@@ -654,6 +654,11 @@ rule carries `# nolint: <linter>. <reason>`.
   From that version on, `schema.json` gives the date under `publicdata:until`. A key or partition
   field cannot have `until`. The versions before it keep their files, so the entry needs no
   `rebuild`.
+- `source_withheld` gives the reason the publisher's file is not served beside a version, and the
+  pages and the version's manifest repeat it, so it is written for a reader. A
+  string applies to every version. `since` (a version date) with `reason` applies it from that
+  version on, and the versions before keep serving their `source.<ext>`. The converted files are
+  not changed by it, and the raw store keeps the file either way.
 - `by_date: true` on a field makes its `since` and `until` apply even where the source has the
   column, for a column whose values a publisher starts writing in a form the field's type cannot
   hold. One field ends with `until` and another, reading the same column, starts with `since` on the

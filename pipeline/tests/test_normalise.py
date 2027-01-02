@@ -483,7 +483,7 @@ def test_markers_reach_every_format_and_the_schema(tmp_path: Path) -> None:
     field = schema["fields"][-1]
     assert (field["name"], field["type"]) == ("markers", "object")
     assert '"-" means: No patients.' in field["description"]
-    assert "markers column" in changes(ds)
+    assert "markers column" in changes(ds, "2026-09-03")
 
 
 def test_the_rows_digest_leaves_the_markers_out() -> None:

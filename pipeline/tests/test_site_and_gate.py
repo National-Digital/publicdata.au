@@ -933,6 +933,60 @@ def test_a_withheld_source_is_left_out_listed_and_not_expected(
     assert check(out, reg) == []
 
 
+def test_a_source_withheld_from_a_date_keeps_the_versions_before(
+    register_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    slug, why = "qld-road-crash-factors", "Its terms are unclear."
+    reg = tmp_path / "register"
+    shutil.copytree(register_dir, reg)
+    (entry,) = reg.rglob(f"{slug}.yaml")
+    monkeypatch.setattr(cli, "REGISTER", reg)
+    text = entry.read_text("utf-8")
+
+    def build(since: str) -> tuple[Path, str]:
+        entry.write_text(
+            re.sub(
+                r"(?m)^status: live$",
+                f"status: live\nsource_withheld:\n  since: '{since}'\n  reason: {why}",
+                text,
+            ),
+            "utf-8",
+        )
+        out = tmp_path / since
+        assert cli.main(["build", "--fixtures", "--out", str(out)]) == 0
+        assert check(out, reg) == []
+        (vdir,) = (out / "d" / slug / "v").glob("*/")
+        return out, vdir.name
+
+    def pages(out: Path, version: str) -> tuple[str, str]:
+        d = out / "d" / slug
+        return (d / "index.html").read_text("utf-8"), (d / "v" / version / "index.html").read_text(
+            "utf-8"
+        )
+
+    after, version = build("9999-01-01")
+    m = json.loads((after / "d" / slug / "v" / version / "manifest.json").read_text("utf-8"))
+    assert "source_withheld" not in m
+    assert json.loads((after / "withheld.json").read_text("utf-8")) == []
+    package = json.loads((after / "d" / slug / "datapackage.json").read_text("utf-8"))
+    assert "source" in {r["name"] for r in package["resources"]}
+    for page in pages(after, version):
+        assert why not in page
+        assert "source.csv" in page
+
+    on, version = build(version)
+    m = json.loads((on / "d" / slug / "v" / version / "manifest.json").read_text("utf-8"))
+    assert m["source_withheld"] == why
+    assert json.loads((on / "withheld.json").read_text("utf-8")) == [
+        f"/d/{slug}/v/{version}/source.csv"
+    ]
+    package = json.loads((on / "d" / slug / "datapackage.json").read_text("utf-8"))
+    assert "source" not in {r["name"] for r in package["resources"]}
+    for page in pages(on, version):
+        assert why in page
+        assert "source.csv</" not in page
+
+
 def test_pages_invite_contributions_and_link_the_repository(fixture_site: Path) -> None:
     out = fixture_site
     for rel in ("index.html", "about/index.html", "backlog/index.html", "terms/index.html"):
@@ -1156,12 +1210,16 @@ def test_every_page_states_what_the_operator_changed(fixture_site: Path) -> None
 
 
 def test_the_changes_notice_follows_the_entry() -> None:
-    plain = changes(make_dataset([]))
+    plain = changes(make_dataset([]), "2026-09-03")
     assert plain.startswith("National Digital converted the publisher's file to other formats")
     assert plain.endswith(
         "National Digital made these changes, and the publisher is not responsible for them."
     )
     assert "suppressed" not in plain
-    assert "suppressed value a null" in changes(make_dataset([], suppression=("<5",)))
+    assert "suppressed value a null" in changes(make_dataset([], suppression=("<5",)), "2026-09-03")
     withheld = "The ICSEA column is left out for its terms."
-    assert withheld in changes(make_dataset([], source_withheld=withheld))
+    assert withheld in changes(make_dataset([], source_withheld=withheld), "2026-09-03")
+    later = make_dataset([], source_withheld=withheld, source_withheld_since="2026-12-04")
+    assert withheld not in changes(later, "2026-09-03")
+    assert withheld in changes(later, "2026-12-04")
+    assert withheld in changes(later, "2027-06-01")

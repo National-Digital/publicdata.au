@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block head %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endblock %}
-{% block disclaimer %}{{ disclaimer(ds) }}{% endblock %}
+{% block disclaimer %}{{ disclaimer(ds, latest.version) }}{% endblock %}
 {% block wrap %}
 <div class="site">
 <div class="crumbs"><a href="/">Datasets</a> / {% if jur_path %}<a href="{{ jur_path }}">{{ jur_long }}</a>{% else %}{{ jur_long }}{% endif %} / <a href="{{ base }}">{{ ds.title }}</a> / <span data-quoted>{{ place.value }}</span></div>
