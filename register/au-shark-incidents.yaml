@@ -337,4 +337,6 @@ fields:
   label: Reference
   source: Reference
   type: string
+omit:
+  Notes: The publisher's free-form working notes, with no stated definition or content rule.
 rebuild: 1
