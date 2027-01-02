@@ -113,7 +113,7 @@ def landing(ds: Dataset) -> str:
     return ds.landing or ds.licence.evidence or ds.source.url
 
 
-def changes(ds: Dataset) -> str:
+def changes(ds: Dataset, version: str) -> str:
     """What the operator changed in the publisher's release, which CC BY asks a reuser to state."""
     if ds.kind == "database":
         said = [
@@ -135,15 +135,15 @@ def changes(ds: Dataset) -> str:
         said.append(
             "It added place columns from ABS boundary layers, which the schema marks as joined."
         )
-    if ds.source_withheld:
-        said.append(ds.source_withheld)
+    if why := ds.withholds(version):
+        said.append(why)
     said.append(f"{OPERATOR} made these changes, and the publisher is not responsible for them.")
     return " ".join(said)
 
 
-def disclaimer(ds: Dataset) -> str:
+def disclaimer(ds: Dataset, version: str) -> str:
     who = ds.publisher.name
-    return f"Published by {who} under {ds.licence.title}. {changes(ds)} {who} has not endorsed this site."
+    return f"Published by {who} under {ds.licence.title}. {changes(ds, version)} {who} has not endorsed this site."
 
 
 def cite(ds: Dataset, m: Manifest, version_url: str) -> dict[str, str]:

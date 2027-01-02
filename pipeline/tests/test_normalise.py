@@ -210,6 +210,28 @@ def test_a_column_the_publisher_dropped_is_null_from_its_until_version() -> None
     assert got.table.to_pylist() == [{"id": 1, "globalid": "{a1}"}]
 
 
+def test_by_date_applies_since_and_until_where_the_source_has_the_column() -> None:
+    fields = [
+        Field("id", "ID", "integer"),
+        Field("month", "Month", "integer", until="2026-12-04", by_date=True),
+        Field("month_name", "Month", since="2026-12-04", by_date=True),
+    ]
+    ds = make_dataset(fields, key=("id",))
+    old = b"ID,Month\n1,7\n"
+    got = normalise(ds, make_manifest(old, version="2026-09-03"), old)
+    assert got.table.to_pylist() == [{"id": 1, "month": 7, "month_name": None}]
+    assert got.unknown_columns == []
+    schema = table_schema(got)
+    assert "publicdata:until" not in schema["fields"][1]  # type: ignore[index, operator]
+    assert "source" not in schema["fields"][2]["publicdata:since"]["note"]  # type: ignore[index, call-overload, operator]
+    new = b"ID,Month\n1,July\n"
+    got = normalise(ds, make_manifest(new, version="2026-12-04"), new)
+    assert got.table.to_pylist() == [{"id": 1, "month": None, "month_name": "July"}]
+    assert got.unknown_columns == []
+    note = table_schema(got)["fields"][1]["publicdata:until"]["note"]  # type: ignore[index, call-overload]
+    assert "source" not in note  # type: ignore[operator]
+
+
 def test_a_moved_header_row_is_read_from_each_versions_own_row() -> None:
     src = Source(
         adapter="ckan-resource", url="u", header_row=1, header_row_before=(("2026-10-30", 2),)
@@ -461,7 +483,7 @@ def test_markers_reach_every_format_and_the_schema(tmp_path: Path) -> None:
     field = schema["fields"][-1]
     assert (field["name"], field["type"]) == ("markers", "object")
     assert '"-" means: No patients.' in field["description"]
-    assert "markers column" in changes(ds)
+    assert "markers column" in changes(ds, "2026-09-03")
 
 
 def test_the_rows_digest_leaves_the_markers_out() -> None:

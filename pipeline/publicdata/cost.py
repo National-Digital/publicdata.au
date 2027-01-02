@@ -908,7 +908,7 @@ def build_version_bytes(ds: Dataset, v: VersionOut) -> int:
     files = {k: n for k in v.files if (n := v.size(k)) is not None}
     if "data.duckdb" in v.files:
         files["data.duckdb"] = duckdb_bound(files)
-    return sum(files.values()) + (v.manifest.bytes if ds.source_withheld else 0)
+    return sum(files.values()) + (v.manifest.bytes if ds.withholds(v.manifest.version) else 0)
 
 
 def fleet_from_build(outs: Iterable[DatasetOut], today: dt.date) -> Fleet:

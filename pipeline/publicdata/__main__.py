@@ -1,4 +1,4 @@
-"""publicdata: register validate | draft | labels | fetch | catalogue fetch | build | gate | split | pages-cap | store pull/push | dist-push | checksums | r2 restore-gzip|shared-report | hubs | contribute | cost | measure."""
+"""publicdata: register validate | draft | labels | fetch | catalogue fetch | build | gate | split | pages-cap | store pull/push/withhold-move | dist-push | checksums | r2 restore-gzip|shared-report | hubs | contribute | cost | measure."""
 
 from __future__ import annotations
 
@@ -655,22 +655,37 @@ def cmd_rollup(args: argparse.Namespace) -> int:
 
 
 def cmd_store(args: argparse.Namespace) -> int:
-    from .r2 import pull_store, push  # noqa: PLC0415 - CLI start-up
+    from .r2 import (  # noqa: PLC0415 - CLI start-up
+        RAW_BUCKET,
+        WITHHELD_PREFIX,
+        check_withheld,
+        is_source,
+        pull_store,
+        push,
+        withhold_move,
+    )
+    from .register import load, withholding  # noqa: PLC0415 - CLI start-up
 
     store_dir = Path(args.store)
+    datasets = load(REGISTER)
+    withheld = withholding(datasets)
+    if args.sub == "withhold-move":
+        affected = [d.slug for d in datasets if d.source_withheld]
+        return 1 if withhold_move(store_dir, affected, withheld, apply=args.apply) else 0
     if args.sub == "pull" and args.rolling:
-        from .register import load  # noqa: PLC0415 - CLI start-up
-
         # A rolling source or a feed is compared with its newest fetch, which the fetch reads.
         want = ("feed",) if args.feeds else ("rolling", "feed")
-        slugs = tuple(d.slug for d in load(REGISTER) if d.update in want)
-        n = pull_store(store_dir, only=slugs, newest=True) if slugs else 0
+        slugs = tuple(d.slug for d in datasets if d.update in want)
+        n = pull_store(store_dir, only=slugs, newest=True, withheld=withheld) if slugs else 0
         print(f"store pull: {n} file(s) of the newest fetches")
     elif args.sub == "pull":
         cached = _cached_versions(store_dir, Path(args.cache)) if args.cache else set()
-        n = pull_store(store_dir, only=_with_layers(args.only, store_dir), skip=cached)
+        wanted = _with_layers(args.only, store_dir)
+        n = pull_store(store_dir, only=wanted, skip=cached, withheld=withheld)
         print(f"store pull: {n} file(s), {len(cached)} version(s) already built in the cache")
     else:
+        # Before anything goes up, as dist-push checks it.
+        check_withheld(store_dir, withheld)
         # A run that failed before its PR can leave bytes under a version main never took.
         committed = _committed_versions(store_dir)
         n = 0
@@ -683,7 +698,7 @@ def cmd_store(args: argparse.Namespace) -> int:
 
             n += push(
                 rec.parent,
-                "publicdata-raw",
+                RAW_BUCKET,
                 f"{slug}/",
                 immutable=lambda _key: False,
                 include=is_read,
@@ -695,7 +710,25 @@ def cmd_store(args: argparse.Namespace) -> int:
             def immutable(_key: str, v: tuple[str, str] = v) -> bool:
                 return v in committed
 
-            n += push(vdir, "publicdata-raw", f"{v[0]}/{v[1]}/", immutable=immutable)
+            prefix = f"{v[0]}/{v[1]}/"
+            if not withheld(*v):
+                n += push(vdir, RAW_BUCKET, prefix, immutable=immutable)
+                continue
+            # A withheld publisher's file never goes to the key the site serves.
+            n += push(
+                vdir,
+                RAW_BUCKET,
+                WITHHELD_PREFIX + prefix,
+                immutable=immutable,
+                include=is_source,
+            )
+            n += push(
+                vdir,
+                RAW_BUCKET,
+                prefix,
+                immutable=immutable,
+                include=lambda key: not is_source(key),
+            )
         print(f"store push: {n} file(s)")
     return 0
 
@@ -786,8 +819,8 @@ def cmd_spine_mirror(args: argparse.Namespace) -> int:
 
 
 def cmd_dist_push(args: argparse.Namespace) -> int:
-    from .r2 import check_sources, dated_file, push  # noqa: PLC0415 - CLI start-up
-    from .register import load  # noqa: PLC0415 - CLI start-up
+    from .r2 import check_sources, check_withheld, dated_file, push  # noqa: PLC0415 - CLI start-up
+    from .register import load, withholding  # noqa: PLC0415 - CLI start-up
     from .serialise.profile import layout  # noqa: PLC0415 - CLI start-up
 
     bad = [x for x in args.replace if not VERSION_PREFIX.match(x)]
@@ -795,7 +828,11 @@ def cmd_dist_push(args: argparse.Namespace) -> int:
         print(f"dist push: --replace takes d/<slug>/v/<date>/ prefixes only, not {bad}")
         return 2
 
-    # Before anything goes up, so a version whose source the site cannot serve is never published.
+    # Before anything goes up, so no manifest is published while an older deployment would serve
+    # the file beside it that the register withholds.
+    datasets = load(REGISTER)
+    check_withheld(STORE, withholding(datasets))
+    # And so a version whose source the site cannot serve is never published.
     found = check_sources([Path(args.large)])
     expect = _absent(args.expect)
     queries = (Path(args.large) / "_q").is_dir() or any(k.startswith("_q/") for k in expect)
@@ -806,7 +843,7 @@ def cmd_dist_push(args: argparse.Namespace) -> int:
         immutable=dated_file,
         expect=expect,
         include=dated_file if args.dated_only else lambda _key: True,
-        layouts={ds.slug: layout(ds) for ds in load(REGISTER)} if queries else None,
+        layouts={ds.slug: layout(ds) for ds in datasets} if queries else None,
     )
     print(
         f"dist push: {n} file(s){' (replacing under ' + ', '.join(args.replace) + ')' if args.replace else ''}"
@@ -1473,7 +1510,7 @@ def main(argv: Sequence[str] | None = None) -> int:  # noqa: PLR0915 - the parse
     ro.add_argument("--dry-run", action="store_true", help="write rollups locally, push none")
     ro.set_defaults(fn=cmd_rollup)
     st = sub.add_parser("store")
-    st.add_argument("sub", choices=["pull", "push"])
+    st.add_argument("sub", choices=["pull", "push", "withhold-move"])
     st.add_argument("--store", default=str(STORE))
     st.add_argument(
         "--only", nargs="*", default=[], help="dataset slugs to pull, such as catalogue"
@@ -1485,6 +1522,11 @@ def main(argv: Sequence[str] | None = None) -> int:  # noqa: PLR0915 - the parse
         help="pull only the newest fetch of each rolling source and feed, as the fetch reads it",
     )
     st.add_argument("--feeds", action="store_true", help="with --rolling, the feeds alone")
+    st.add_argument(
+        "--apply",
+        action="store_true",
+        help="with withhold-move, move the files; without it they are only listed",
+    )
     st.set_defaults(fn=cmd_store)
     dp = sub.add_parser("dist-push")
     dp.add_argument("--large", default=str(ROOT / "dist-large"))

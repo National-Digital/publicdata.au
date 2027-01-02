@@ -202,7 +202,7 @@ def source_name(ds: Dataset, m: store.Manifest) -> str:
     Its bytes stay in the raw store, which the /d/ function serves it from, so no built tree
     holds it.
     """
-    return "" if ds.source_withheld else f"source.{m.ext}"
+    return "" if ds.withholds(m.version) else f"source.{m.ext}"
 
 
 def _with_source(files: dict[str, int], ds: Dataset, m: store.Manifest) -> dict[str, int]:
@@ -363,8 +363,8 @@ def version_manifest(  # noqa: PLR0913 - the parts of one version's manifest, na
     # keyed_json leaves out the spine pin, the fetch's record of the layers it joins, so it never
     # enters what is published.
     man: dict[str, object] = json.loads(m.keyed_json())
-    if ds.source_withheld:
-        man["source_withheld"] = ds.source_withheld
+    if why := ds.withholds(m.version):
+        man["source_withheld"] = why
     man["rows"] = tbl.rows
     man["fields"] = len(ds.fields)
     man["unknown_upstream_columns"] = tbl.unknown_columns
@@ -817,7 +817,7 @@ def _datapackage(dout: DatasetOut) -> JSONObject:
                 "description": "W3C CSV on the Web metadata for data.csv.",
             }
         )
-    if not ds.source_withheld:
+    if not ds.withholds(m.version):
         resources.append(
             {
                 "name": "source",

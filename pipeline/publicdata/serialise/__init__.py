@@ -242,6 +242,10 @@ def _since(f: Field) -> JSONObject:
     if not f.since:
         return {}
     note = f"The source first carries this column in version {f.since}. It is null in every earlier version."
+    if f.by_date:
+        note = (
+            f"This field holds values from version {f.since}. It is null in every earlier version."
+        )
     return {"publicdata:since": {"version": f.since, "note": note}}
 
 
@@ -253,6 +257,8 @@ def _until(f: Field, version: str) -> JSONObject:
     if not f.until or version < f.until:
         return {}
     note = f"The source stopped carrying this column in version {f.until}. It is null from that version on."
+    if f.by_date:
+        note = f"This field holds values in versions before {f.until}. It is null from that version on."
     return {"publicdata:until": {"version": f.until, "note": note}}
 
 

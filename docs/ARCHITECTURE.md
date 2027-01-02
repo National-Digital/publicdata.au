@@ -559,8 +559,21 @@ that waits.
 
 A dataset missing from `latest.json` (the register withheld it)
 answers 410 for every file R2 still holds, `latest/` included, and so does each path in
-`withheld.json`, the publisher's files of an entry with `source_withheld`, which the build stops
-writing but R2 kept. Query copies (`_q/<slug>/<version>.parquet`) go to `publicdata-dist` alone:
+`withheld.json`, the publisher's files of each version an entry's `source_withheld` covers, which
+the build stops writing but R2 kept. The `/d/` function also refuses the raw store's copy when the
+version's manifest has `source_withheld`, so that does not depend on `withheld.json` being read.
+
+The checks above belong to the code a deployment was built with, and every deployment, a preview
+or an older production one, reads the same `publicdata-raw`. So a withheld version's publisher's
+file is kept at `_withheld/<slug>/<version>/source.<ext>`, a key no deployment's `/d/` function
+can form, since each reads `<slug>/<date>/source.<ext>` alone. `store push` writes it there and
+nowhere else. `store pull` reads it there, and from the ordinary key while it has not been moved.
+`publicdata store withhold-move` lists the files still at an ordinary key, and with `--apply` it
+copies each one, checks the copy against the manifest's SHA-256 and deletes the original.
+`dist-push`, which is how every manifest reaches R2, and `store push` upload nothing while a
+committed, withheld version has a file at its ordinary key.
+
+Query copies (`_q/<slug>/<version>.parquet`) go to `publicdata-dist` alone:
 split moves every one into the R2 tree whatever its size, no route or page reaches them, and
 nothing links them. They are stored as plain bytes, never gzipped, so a reader can take byte
 ranges. Beside each copy R2 holds a record of the layout it follows
@@ -1219,7 +1232,8 @@ votable record ids so the vote endpoint reads one small file per check.
 [ADR 0006](adr/0006-no-circumventing-bot-checks.md) record why.
 
 `store/<slug>/<version>/manifest.json` is committed. The bytes beside it (`source.<ext>`) are
-not; they live in the R2 bucket `publicdata-raw` under the same path and are pulled by hash
+not; they live in the R2 bucket `publicdata-raw` under the same path, or under `_withheld/` for
+a file the register withholds, and are pulled by hash
 before every build (`publicdata store pull`). No built tree holds them: the `/d/` function serves
 a version's `source.<ext>` from `publicdata-raw`, only once that version's manifest is published,
 and `dist-push` stops the deploy if a published version's file is missing there, listing only

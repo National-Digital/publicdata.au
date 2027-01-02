@@ -13,7 +13,7 @@ from .spine import LAYERS, SOURCE_PREFIX
 from .topics import TOPICS
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
+    from collections.abc import Callable, Iterable, Mapping
 
     # An entry as the YAML holds it, before parse checks it. A value parse converts with str()
     # or checks itself is an object; the rest are what the register's format writes there.
@@ -82,6 +82,7 @@ if TYPE_CHECKING:
         was: list[object]
         since: object
         until: object
+        by_date: bool
 
     class RawUnpivot(TypedDict, total=False):
         headers: object
@@ -337,6 +338,8 @@ class Field:
     since: str = ""
     # The first version whose source no longer carries the column; it and later ones hold null.
     until: str = ""
+    # since and until also empty the field where the source has its column.
+    by_date: bool = False
 
     @property
     def display(self) -> str:
@@ -628,6 +631,8 @@ class Dataset:
     # Why the publisher's own file is not republished beside each version, as when it carries a
     # column that omit leaves out for its terms. Empty republishes it.
     source_withheld: str = ""
+    # The first version source_withheld applies to; empty applies it to every version.
+    source_withheld_since: str = ""
     # The search phrase the collection page targets, given on the entry that carries the
     # collection description, so a collection and its largest table never target one phrase.
     collection_search_title: str = ""
@@ -674,6 +679,10 @@ class Dataset:
     def gone(self) -> tuple[TableSpec, ...]:
         """The tables this version's release no longer carries."""
         return tuple(t for t in self.every if t not in self.tables)
+
+    def withholds(self, version: str) -> str:
+        """Why this version's publisher file is not republished, or "" when it is."""
+        return self.source_withheld if version >= self.source_withheld_since else ""
 
     def at(self, version: str) -> Dataset:
         """The entry as a version holds it: a database without the tables dropped by then."""
@@ -937,7 +946,7 @@ def parse(raw: RawEntry, ctx: str) -> Dataset:  # noqa: C901, PLR0912, PLR0915 -
         rebuild=_rebuild(raw.get("rebuild", 0), ctx),
         query=_bool(raw.get("query", True), f"{ctx}.query") and kind == "table",
         omit=_omit(raw.get("omit"), fields, ctx),
-        source_withheld=str(raw.get("source_withheld", "")).strip(),
+        **_source_withheld(raw.get("source_withheld"), ctx),
         kind=kind,
         **(_database(raw, ctx) if kind == "database" else {}),
         **_update(raw, fields, key, ctx, kind=kind, geometry=geometry),
@@ -1209,6 +1218,23 @@ def _period(
 LABEL_MAX = 60
 
 
+class _Withheld(TypedDict):
+    source_withheld: str
+    source_withheld_since: str
+
+
+def _source_withheld(v: object, ctx: str) -> _Withheld:
+    """A reason for every version, or {since, reason} for the versions from a date on."""
+    if v is None or isinstance(v, str):
+        return {"source_withheld": (v or "").strip(), "source_withheld_since": ""}
+    if isinstance(v, dict) and set(v) == {"since", "reason"} and isinstance(v["reason"], str):
+        since, reason = str(v["since"]), v["reason"].strip()
+        if DATE_RE.match(since) and reason:
+            return {"source_withheld": reason, "source_withheld_since": since}
+    msg = f"{ctx}: source_withheld is the reason, or since (a version date, YYYY-MM-DD) and reason"
+    raise RegisterError(msg)
+
+
 def _span(f: RawField, fctx: str) -> tuple[str, str]:
     """A field's since and until: the versions whose source carries its column."""
     since = str(f.get("since") or "")
@@ -1221,6 +1247,14 @@ def _span(f: RawField, fctx: str) -> tuple[str, str]:
         msg = f"{fctx}: until '{until}' is not after since '{since}'"
         raise RegisterError(msg)
     return since, until
+
+
+def _by_date(f: RawField, fctx: str) -> bool:
+    v = f.get("by_date", False)
+    if not isinstance(v, bool) or (v and not (f.get("since") or f.get("until"))):
+        msg = f"{fctx}: by_date is true or false, and needs a since or an until"
+        raise RegisterError(msg)
+    return v
 
 
 def _fields(raw: list[RawField], ctx: str) -> list[Field]:
@@ -1257,6 +1291,7 @@ def _fields(raw: list[RawField], ctx: str) -> list[Field]:
                 was=tuple(str(v) for v in f.get("was") or ()),
                 since=since,
                 until=until,
+                by_date=_by_date(f, fctx),
             )
         )
     labels = [f.display for f in fields]
@@ -1733,6 +1768,12 @@ def load_grants(root: Path = GRANTS_DIR) -> dict[str, Grant]:
             raise RegisterError(msg)
         out[g.id] = g
     return out
+
+
+def withholding(datasets: Iterable[Dataset]) -> Callable[[str, str], bool]:
+    """Whether the register withholds the publisher's file of a dataset's version."""
+    by_slug = {ds.slug: ds for ds in datasets}
+    return lambda slug, version: slug in by_slug and bool(by_slug[slug].withholds(version))
 
 
 def load(register_dir: Path) -> list[Dataset]:

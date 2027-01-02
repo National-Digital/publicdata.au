@@ -148,6 +148,12 @@ GZIP_LEVEL = 6
 GZIP_MAGIC = b"\x1f\x8b"
 
 
+RAW_BUCKET = "publicdata-raw"
+# Withheld publishers' files. Every deployment of /d/ reads <slug>/<date>/source.<ext> alone, with
+# the slug in [a-z0-9-], so none of them can form a key that starts with an underscore.
+WITHHELD_PREFIX = "_withheld/"
+# The slashes in <slug>/<date>/<file>.
+RAW_DEPTH = 2
 # The query layer's own files, which it reads by range.
 NEVER_GZIPPED = ("_q/",)
 
@@ -522,13 +528,14 @@ def check_partitions(
         )
 
 
-def pull_store(
+def pull_store(  # noqa: PLR0913 - the options are named at each call
     store: Path,
-    bucket: str = "publicdata-raw",
+    bucket: str = RAW_BUCKET,
     only: tuple[str, ...] = (),
     skip: AbstractSet[tuple[str, str]] = frozenset(),
     *,
     newest: bool = False,
+    withheld: Callable[[str, str], bool] = lambda _slug, _version: False,
 ) -> int:
     """Fetch every source file a committed manifest names and is missing locally.
 
@@ -555,8 +562,10 @@ def pull_store(
             if dest.exists() and st.sha256_file(dest) == sha:
                 continue
             key = f"{m.dataset}/{m.version}/{dest.name}"
+            # history.parquet stays where it is; only the publisher's file has a second place.
+            get = _download_withheld if withheld(m.dataset, m.version) else _download_checked
             try:
-                _download_checked(s3, bucket, key, dest, sha)
+                key = get(s3, bucket, key, dest, sha)
             except Exception as e:
                 if not newest:
                     raise
@@ -591,11 +600,131 @@ def _pull_reads(s3: S3Client, bucket: str, store: Path, newest: list[Path]) -> i
     return n
 
 
-def _download_checked(s3: S3Client, bucket: str, key: str, dest: Path, sha256: str) -> None:
+def _download_checked(s3: S3Client, bucket: str, key: str, dest: Path, sha256: str) -> str:
+    """Fetch key to dest and check its bytes. Returns the key."""
     s3.download_file(bucket, key, str(dest))
     if st.sha256_file(dest) != sha256:
         msg = f"{dest}: sha256 does not match the manifest"
         raise ValueError(msg)
+    return key
+
+
+def is_source(key: str) -> bool:
+    """Whether a raw store key is a publisher's file."""
+    return key.rsplit("/", 1)[-1].startswith("source.")
+
+
+def _download_withheld(s3: S3Client, bucket: str, key: str, dest: Path, sha256: str) -> str:
+    """_download_checked for a withheld version: its publisher's file is under WITHHELD_PREFIX.
+
+    The ordinary key is read while the file has not been moved.
+    """
+    from botocore.exceptions import ClientError  # noqa: PLC0415 - the deploy extra
+
+    if not is_source(key):
+        return _download_checked(s3, bucket, key, dest, sha256)
+    try:
+        return _download_checked(s3, bucket, WITHHELD_PREFIX + key, dest, sha256)
+    except ClientError as e:
+        if not _missing(e):
+            raise
+    return _download_checked(s3, bucket, key, dest, sha256)
+
+
+def check_withheld(
+    store: Path, withheld: Callable[[str, str], bool], bucket: str = RAW_BUCKET
+) -> None:
+    """Stop when a withheld version still has its publisher's file at the ordinary key.
+
+    Every deployment of the site, however old, serves that key once the version's manifest is
+    published, whatever the register says today.
+    """
+    s3 = client()
+    versions = [
+        (p.parts[-3], p.parts[-2])
+        for p in sorted(store.glob("*/*/manifest.json"))
+        if withheld(p.parts[-3], p.parts[-2])
+    ]
+    found = sorted(
+        k for slug, version in versions for k in _etags(s3, bucket, f"{slug}/{version}/source.")
+    )
+    if found:
+        sys.exit(
+            f"{len(found)} publisher's file(s) withheld by the register are still at a key the site "
+            f"serves, e.g. {', '.join(found[:5])}; nothing was uploaded. Run `publicdata store "
+            "withhold-move`, check what it lists, then run it with --apply"
+        )
+
+
+def withhold_move(
+    store: Path,
+    slugs: Iterable[str],
+    withheld: Callable[[str, str], bool],
+    *,
+    apply: bool = False,
+    bucket: str = RAW_BUCKET,
+) -> int:
+    """Move each withheld publisher's file in the raw store under WITHHELD_PREFIX.
+
+    A key is deleted only once the copy's bytes match the SHA-256 in the version's manifest: the
+    committed one, or for a fetch that is not merged yet, the one the raw store holds beside it.
+    Without apply it only lists. Returns how many could not be moved.
+    """
+    s3 = client()
+    todo = [
+        (key, size)
+        for slug in sorted(slugs)
+        for key, (size, _) in sorted(_listing(s3, bucket, f"{slug}/").items())
+        if key.count("/") == RAW_DEPTH and is_source(key) and withheld(slug, key.split("/")[1])
+    ]
+    failed = 0
+    for key, size in todo:
+        dest = WITHHELD_PREFIX + key
+        if not apply:
+            print(f"would move {bucket}/{key} to {dest} ({size} bytes)")  # noqa: T201 - the run's log
+            continue
+        try:
+            slug, version, _ = key.split("/")
+            want = _manifest_sha256(s3, bucket, store, slug, version)
+            if not _holds(s3, bucket, dest, want):
+                s3.copy_object(Bucket=bucket, Key=dest, CopySource={"Bucket": bucket, "Key": key})
+            if not _holds(s3, bucket, dest, want):
+                failed += 1
+                why = "the copy does not match the manifest's sha256"
+                print(f"withhold-move: {key} kept, {why}", file=sys.stderr)  # noqa: T201 - the run's log
+                continue
+            s3.delete_object(Bucket=bucket, Key=key)
+        except Exception as e:  # noqa: BLE001 - one bad object must not stop the rest
+            failed += 1
+            print(f"withhold-move: {key} kept, {e}", file=sys.stderr)  # noqa: T201 - the run's log
+            continue
+        print(f"moved {bucket}/{key} to {dest} ({size} bytes)")  # noqa: T201 - the run's log
+    done = len(todo) - failed
+    print(f"withhold-move: {done} file(s) {'moved' if apply else 'to move'}, {failed} failed")  # noqa: T201 - the run's log
+    return failed
+
+
+def _manifest_sha256(s3: S3Client, bucket: str, store: Path, slug: str, version: str) -> str:
+    local = st.version_dir(store, slug, version) / "manifest.json"
+    if local.exists():
+        return st.Manifest.read(local).sha256
+    body = s3.get_object(Bucket=bucket, Key=f"{slug}/{version}/manifest.json")["Body"].read()
+    return str(json.loads(body)["sha256"])
+
+
+def _holds(s3: S3Client, bucket: str, key: str, sha256: str) -> bool:
+    """Whether the object at key, read in full, has these bytes. A missing one does not."""
+    from botocore.exceptions import ClientError  # noqa: PLC0415 - the deploy extra
+
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp) / "object"
+        try:
+            s3.download_file(bucket, key, str(dest))
+        except ClientError as e:
+            if not _missing(e):
+                raise
+            return False
+        return st.sha256_file(dest) == sha256
 
 
 def downloader(bucket: str) -> Callable[[str, Path], bool]:
@@ -828,7 +957,7 @@ def source_keys(root: Path) -> dict[str, str]:
     return out
 
 
-def check_sources(roots: list[Path], bucket: str = "publicdata-raw") -> int:
+def check_sources(roots: list[Path], bucket: str = RAW_BUCKET) -> int:
     """Check every version under the roots has its publisher's file in the raw store.
 
     The raw store is where the site serves the file from. Returns how many were checked.

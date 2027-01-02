@@ -80,6 +80,7 @@ if TYPE_CHECKING:
         sample: Sample | None
         omit: dict[str, str]
         source_withheld: str
+        source_withheld_since: str
         collection_search_title: str
         place_field: str
         rebuild: int
@@ -140,6 +141,7 @@ SLOW_TESTS = {
     "test_hubs.py::test_the_hubs_command_writes_the_record_as_it_goes",
     "test_register.py::test_label_drafts_reuse_the_register_then_read_the_name",
     "test_register.py::test_real_register_loads",
+    "test_site_and_gate.py::test_a_source_withheld_from_a_date_keeps_the_versions_before",
     "test_site_and_gate.py::test_a_withheld_source_is_left_out_listed_and_not_expected",
     "test_site_and_gate.py::test_bibtex_protects_the_institutional_author_and_the_title",
     "test_site_and_gate.py::test_catalog_modified_moves_with_the_newest_release",

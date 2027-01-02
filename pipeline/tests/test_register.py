@@ -687,3 +687,32 @@ def test_backfill_from_needs_a_named_release_dated_by_its_name() -> None:
     bad["source"]["manual"] = True
     with pytest.raises(RegisterError, match="downloads"):
         parse(bad, "x")
+
+
+def test_by_date_is_refused_without_a_since_or_an_until() -> None:
+    field: RawField = {"name": "a", "source": "A", "by_date": True}
+    with pytest.raises(RegisterError, match="needs a since or an until"):
+        parse(_raw(fields=[field]), "x")
+    spans: tuple[RawField, ...] = ({"since": "2026-12-04"}, {"until": "2026-12-04"})
+    for span in spans:
+        assert parse(_raw(fields=[{**field, **span}]), "x").fields[0].by_date
+
+
+def test_source_withheld_is_a_reason_or_a_date_and_a_reason() -> None:
+    plain = parse(_raw(source_withheld=" Its terms. "), "x")
+    assert plain.withholds("1900-01-01") == "Its terms."
+    dated = parse(_raw(source_withheld={"since": "2026-12-04", "reason": "Why."}), "x")
+    assert (dated.withholds("2026-12-03"), dated.withholds("2026-12-04")) == ("", "Why.")
+    assert parse(_raw(), "x").withholds("2026-12-04") == ""
+    for bad in (
+        True,
+        ["Why."],
+        {"since": "2026-12-04"},
+        {"reason": "Why."},
+        {"since": "December", "reason": "Why."},
+        {"since": "2026-12-04", "reason": " "},
+        {"since": "2026-12-04", "reason": ["Why."]},
+        {"since": "2026-12-04", "reason": "Why.", "until": "2027-01-01"},
+    ):
+        with pytest.raises(RegisterError, match="source_withheld is the reason"):
+            parse(_raw(source_withheld=bad), "x")

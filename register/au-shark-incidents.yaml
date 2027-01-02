@@ -92,6 +92,17 @@ fields:
   label: Incident (m)onth
   source: Incident.month
   type: integer
+  until: '2026-12-04'
+  by_date: true
+  description: The month as a number from 1 to 12, as the publisher wrote it before the version of 2026-12-04.
+    It is empty from that version on, where incident_month_name holds the month.
+- name: incident_month_name
+  label: Incident month name
+  source: Incident.month
+  type: string
+  since: '2026-12-04'
+  by_date: true
+  description: The month's name, such as January, as the publisher writes it from the version of 2026-12-04.
 - name: incident_year
   label: Incident year
   source: Incident.year
@@ -152,8 +163,10 @@ fields:
   type: string
 - name: provoked_unprovoked
   label: Provoked or unprovoked
-  source: Provoked/unprovoked
+  source: Provoked.unprovoked
   type: string
+  was:
+  - Provoked/unprovoked
 - name: provocative_act
   label: Provocative act
   source: Provocative.act
@@ -166,6 +179,14 @@ fields:
   label: Victim activity
   source: Victim.activity
   type: string
+- name: former_victim_activity
+  label: Former victim activity
+  source: Former.Victim.activity
+  type: string
+  since: '2026-12-04'
+  description: The activity under the database's earlier categories, such as boarding where victim_activity
+    now gives surfing, surf ski or body boarding. In most records it matches what victim_activity held
+    in the version of 2026-09-03. Blank where the publisher gives none.
 - name: fish_speared
   label: Fish speared?
   source: Fish.speared?
@@ -325,3 +346,10 @@ fields:
   label: Reference
   source: Reference
   type: string
+omit:
+  Notes: The publisher's free-form working notes, with no stated definition or content rule.
+source_withheld:
+  since: '2026-12-04'
+  reason: The publisher's own file is not kept beside this version; the converted files hold every column
+    listed here.
+rebuild: 1

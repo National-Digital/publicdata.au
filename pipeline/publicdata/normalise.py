@@ -724,7 +724,7 @@ def normalise(ds: Dataset, m: Manifest, data: bytes) -> Table:  # noqa: C901, PL
     absent = {
         f.name
         for f in own
-        if f.source not in upstream
+        if (f.by_date or f.source not in upstream)
         and ((f.since and m.version < f.since) or (f.until and m.version >= f.until))
     }
     missing = [f.source for f in own if f.source not in upstream and f.name not in absent]
