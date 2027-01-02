@@ -757,9 +757,11 @@ A plan job lists the versions the cache cannot serve, those with no entry and th
 would grow (`publicdata shards`), and packs their datasets by source bytes into at most four
 shard jobs; a dataset larger than a share builds alone, and a few small changes build in one job.
 Each shard pulls only the cache entries its datasets key to (`cache pull --only`), builds its datasets without pages (`build --no-site`, `gate --versions-only`), pushes their dated files to R2 (`dist-push --dated-only`) and
-hands over the cache entries it wrote, with the version files a preview serves. The deploy job
-then builds the whole site from the cache those entries filled, links the preview files in with
-`build --built`, and pushes the pages. A deploy therefore takes about as long as its largest
+hands over the cache entries it wrote. On a pull request it also hands over the version files the
+preview serves from Pages and the Parquet of those over the Pages limit; the other files over the
+limit stay in the shard, whose gate has checked them, since a preview never publishes them. The
+deploy job then builds the whole site from the cache those entries filled, links the handed-over
+files in with `build --built`, and pushes the pages. A deploy therefore takes about as long as its largest
 dataset takes to build.
 
 ### Checking a code change

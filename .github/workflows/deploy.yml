@@ -264,8 +264,8 @@ jobs:
           REPLACE: ${{ github.event.inputs.replace }}
         run: python -m publicdata dist-push --large "$DIST_LARGE" --expect absent.json --dated-only ${REPLACE:+--replace $REPLACE}
       # The cache entries this build wrote or grew, and on a pull request the version files its
-      # preview serves from Pages, its Parquet and SQLite included, which no cache entry keeps.
-      # A production build pushed those to R2 above.
+      # preview serves from Pages and the Parquet of the ones over the Pages limit, which no cache
+      # entry keeps. A production build pushed those to R2 above.
       - name: Pack the build
         env:
           JOB_INDEX: ${{ strategy.job-index }}
@@ -279,8 +279,8 @@ jobs:
           mkdir -p "$DIST_LARGE/d"
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
             (cd "$DIST" && find d -path '*/v/*' -type f ! -name 'index.*' ! -name manifest.json ! -name schema.json ! -name schema.sql) > built.txt
-            # The split moved files over the Pages limit here, and the deploy draws figures from their Parquet.
-            (cd "$DIST_LARGE" && find d -path '*/v/*' -type f ! -name 'index.*' ! -name manifest.json ! -name schema.json ! -name schema.sql) > built-large.txt
+            # Over the Pages limit, so never deployed: the deploy reads only their Parquet, and all of them overfill its disk.
+            (cd "$DIST_LARGE" && find d -path '*/v/*' -type f -name '*.parquet') > built-large.txt
           fi
           tar -I 'zstd -T0' -cf /mnt/work/shard/built.tar.zst -C "$DIST" -T built.txt -C "$DIST_LARGE" -T built-large.txt
           echo "Shard $JOB_INDEX: $(wc -l < entries.txt) cache entries, $(cat built.txt built-large.txt | wc -l) preview files, $SLUGS" >> "$GITHUB_STEP_SUMMARY"
