@@ -348,4 +348,8 @@ fields:
   type: string
 omit:
   Notes: The publisher's free-form working notes, with no stated definition or content rule.
+source_withheld:
+  since: '2026-12-04'
+  reason: The publisher's own file is not kept beside this version; the converted files hold every column
+    listed here.
 rebuild: 1
