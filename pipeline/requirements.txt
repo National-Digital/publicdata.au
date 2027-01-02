@@ -51,7 +51,7 @@ platformdirs==4.12.3
 pluggy==1.6.0
 pmtiles==3.8.1
 protobuf==7.36.2
-pyarrow==25.0.1
+pyarrow==26.0.1
 pyarrow-stubs==20.0.0.20260819
 pygments==2.21.0
 pytest-xdist==3.8.0
