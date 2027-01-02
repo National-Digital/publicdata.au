@@ -658,7 +658,10 @@ rule carries `# nolint: <linter>. <reason>`.
   pages and the version's manifest repeat it, so it is written for a reader. A
   string applies to every version. `since` (a version date) with `reason` applies it from that
   version on, and the versions before keep serving their `source.<ext>`. The converted files are
-  not changed by it, and the raw store keeps the file either way.
+  not changed by it, and the raw store keeps the file either way, under `_withheld/` (see
+  "Withheld files" in `docs/ARCHITECTURE.md`). Adding it to an entry whose files are already
+  stored means a maintainer runs `publicdata store withhold-move --apply`; until then the deploy
+  and the fetch upload nothing.
 - `by_date: true` on a field makes its `since` and `until` apply even where the source has the
   column, for a column whose values a publisher starts writing in a form the field's type cannot
   hold. One field ends with `until` and another, reading the same column, starts with `since` on the

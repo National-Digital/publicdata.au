@@ -13,7 +13,7 @@ from .spine import LAYERS, SOURCE_PREFIX
 from .topics import TOPICS
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
+    from collections.abc import Callable, Iterable, Mapping
 
     # An entry as the YAML holds it, before parse checks it. A value parse converts with str()
     # or checks itself is an object; the rest are what the register's format writes there.
@@ -1768,6 +1768,12 @@ def load_grants(root: Path = GRANTS_DIR) -> dict[str, Grant]:
             raise RegisterError(msg)
         out[g.id] = g
     return out
+
+
+def withholding(datasets: Iterable[Dataset]) -> Callable[[str, str], bool]:
+    """Whether the register withholds the publisher's file of a dataset's version."""
+    by_slug = {ds.slug: ds for ds in datasets}
+    return lambda slug, version: slug in by_slug and bool(by_slug[slug].withholds(version))
 
 
 def load(register_dir: Path) -> list[Dataset]:
