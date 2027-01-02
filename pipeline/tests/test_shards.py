@@ -1,6 +1,12 @@
 import json
+import os
 import shutil
+import subprocess
+from pathlib import Path
 from typing import TYPE_CHECKING
+
+import pytest
+import yaml
 
 from publicdata import shards
 from publicdata.__main__ import main
@@ -8,7 +14,8 @@ from publicdata.register import load
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
-    from pathlib import Path
+
+DEPLOY = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "deploy.yml"
 
 
 def test_small_changes_build_in_one_job() -> None:
@@ -96,3 +103,77 @@ def test_a_version_whose_writer_changed_is_still_to_build(
     meta.write_text(json.dumps(m))
     w = shards.weights(load(register_dir), fixture_store, cache)
     assert sum(1 for v in w.values() if v) == 1
+
+
+def _files(root: Path) -> dict[str, bytes]:
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def _pack_script() -> str:
+    jobs = yaml.safe_load(DEPLOY.read_text(encoding="utf-8"))["jobs"]
+    return next(str(s["run"]) for s in jobs["shard"]["steps"] if s.get("name") == "Pack the build")
+
+
+@pytest.mark.skipif(not (shutil.which("zstd") and shutil.which("bash")), reason="needs zstd")
+def test_a_preview_builds_the_same_site_from_what_a_shard_hands_over(
+    fixture_store: Path, tmp_path: Path, register_dir: Path
+) -> None:
+    every = [d.slug for d in load(register_dir) if d.publishable]
+    shard, large, cache = tmp_path / "shard", tmp_path / "large", tmp_path / "cache"
+    (tmp_path / "start").touch()
+    _build(fixture_store, shard, cache, *every)
+    # A 4 KiB limit stands in for the Pages one; it also flags unrouted files, which stay put.
+    main(["split", "--out", str(shard), "--large", str(large), "--limit-mib", str(4 / 1024)])
+    moved = set(_files(large))
+    script = _pack_script().replace("/mnt/work/shard", str(tmp_path / "pack"))
+    env = {
+        **os.environ,
+        "DIST": str(shard),
+        "DIST_LARGE": str(large),
+        "BUILD_CACHE": str(cache),
+        "RUNNER_TEMP": str(tmp_path),
+        "GITHUB_EVENT_NAME": "pull_request",
+        "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"),
+        "JOB_INDEX": "0",
+        "SLUGS": " ".join(every),
+    }
+    bash, tar = str(shutil.which("bash")), str(shutil.which("tar"))
+    run = [bash, "-eo", "pipefail", "-c", script]
+    subprocess.run(run, cwd=tmp_path, env=env, check=True)  # noqa: S603 - the workflow's own step
+    handed = tmp_path / "handed"
+    handed.mkdir()
+    archive = str(tmp_path / "pack" / "built.tar.zst")
+    unpack = [tar, "-C", str(handed), "-I", "zstd", "-xf", archive]
+    subprocess.run(unpack, check=True)  # noqa: S603 - the test's own archive
+
+    # The version files over the limit that a shard used to hand over and no longer does.
+    unpacked = ("manifest.json", "schema.json", "schema.sql")
+    left = {
+        r
+        for r in moved
+        if r.startswith("d/")
+        and "/v/" in r
+        and not r.endswith(".parquet")
+        and not (name := r.rsplit("/", 1)[1]).startswith("index.")
+        and name not in unpacked
+    }
+    assert any(r.endswith(".parquet") for r in moved)
+    assert left
+    assert not left & set(_files(handed))
+
+    everything = tmp_path / "everything"
+    shutil.copytree(handed, everything)
+    for rel in left:
+        (everything / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(large / rel, everything / rel)
+    was = _build(fixture_store, tmp_path / "before", cache, built=(everything,))
+    absent = _build(fixture_store, tmp_path / "after", cache, built=(handed,))
+    before, after = _files(tmp_path / "before"), _files(tmp_path / "after")
+    # Only the files left behind differ, so what Pages is sent is the same.
+    assert set(before) - set(after) == left
+    assert [r for r in after if after[r] != before[r]] == []
+    assert set(absent) - set(was) == left
+    assert (
+        main(["gate", str(tmp_path / "after"), "--absent", str(tmp_path / "after.absent.json")])
+        == 0
+    )
